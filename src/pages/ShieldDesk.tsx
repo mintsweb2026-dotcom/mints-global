@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Shield, Maximize2, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { SEO } from '../components/SEO';
 import { trackEvent } from '../lib/analytics';
 
@@ -72,6 +73,7 @@ const FAQS = [
 ];
 
 export function ShieldDesk() {
+  const { t } = useTranslation();
   const [previewOpen, setPreviewOpen] = useState(false);
 
   useEffect(() => {
@@ -101,13 +103,13 @@ export function ShieldDesk() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
             <span className="inline-block text-xs font-mono uppercase tracking-widest px-3 py-1 rounded bg-[#E4EBDD] text-[#10251B] font-semibold mb-5">
-              Security Operations · Controlled Pilot
+              {t('shielddeskPage.badge', 'Security Operations · Controlled Pilot')}
             </span>
             <h1 className="font-display font-bold text-4xl md:text-6xl text-[#191D19] tracking-tight mb-5 leading-[1.05]">
-              ShieldDesk
+              {t('shielddeskPage.title', 'ShieldDesk')}
             </h1>
             <p className="text-lg text-[#616860] leading-relaxed mb-8">
-              An AI-assisted Security Operations Centre (SOC) and remediation platform that helps security teams detect threats, investigate incidents, contain endpoints and maintain verifiable compliance records from one interface.
+              {t('shielddeskPage.subtitle', 'An AI-assisted Security Operations Centre (SOC) and remediation platform that helps security teams detect threats, investigate incidents, contain endpoints and maintain verifiable compliance records from one interface.')}
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -115,13 +117,13 @@ export function ShieldDesk() {
                 onClick={() => trackEvent('shielddesk_early_access_click')}
                 className="px-7 h-12 rounded-lg bg-[#10251B] text-white font-semibold text-sm inline-flex items-center gap-2 hover:bg-[#42633A] transition-colors"
               >
-                Request early access <ArrowRight size={16} />
+                {t('shielddeskPage.earlyAccess', 'Request early access')} <ArrowRight size={16} className="rtl:rotate-180" />
               </Link>
               <Link
                 to="/products/shielddesk/request-demo"
                 className="px-7 h-12 rounded-lg border border-[#DDE3DC] bg-[#F8F8F4] text-[#191D19] font-semibold text-sm inline-flex items-center gap-2 hover:border-[#42633A] transition-colors"
               >
-                Request demo
+                {t('shielddeskPage.requestDemo', 'Request demo')}
               </Link>
             </div>
           </div>

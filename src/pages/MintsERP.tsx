@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Check, Shield, Maximize2, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { SEO } from '../components/SEO';
 import { trackEvent } from '../lib/analytics';
 
@@ -43,6 +44,7 @@ const FAQS = [
 ];
 
 export function MintsERP() {
+  const { t } = useTranslation();
   const [previewOpen, setPreviewOpen] = useState(false);
 
   useEffect(() => {
@@ -72,13 +74,13 @@ export function MintsERP() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
             <span className="inline-block text-xs font-mono uppercase tracking-widest px-3 py-1 rounded bg-[#E4EBDD] text-[#10251B] font-semibold mb-5">
-              Active Production · erp.mintsglobal.ae
+              {t('erpPage.badge', 'Active Production · erp.mintsglobal.ae')}
             </span>
             <h1 className="font-display font-bold text-4xl md:text-6xl text-[#191D19] tracking-tight mb-5 leading-[1.05]">
-              Mints ERP
+              {t('erpPage.title', 'Mints ERP')}
             </h1>
             <p className="text-lg text-[#616860] leading-relaxed mb-8">
-              Manage HR, sales, finance, projects and support from one integrated business management platform. Mints ERP connects your teams and automates everyday operations.
+              {t('erpPage.subtitle', 'Manage HR, sales, finance, projects and support from one integrated business management platform. Mints ERP connects your teams and automates everyday operations.')}
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -86,7 +88,7 @@ export function MintsERP() {
                 onClick={() => trackEvent('erp_demo_click')}
                 className="px-7 h-12 rounded-lg bg-[#10251B] text-white font-semibold text-sm inline-flex items-center gap-2 hover:bg-[#42633A] transition-colors"
               >
-                Request a demonstration <ArrowRight size={16} />
+                {t('erpPage.requestDemo', 'Request a demonstration')} <ArrowRight size={16} className="rtl:rotate-180" />
               </Link>
               <a
                 href="https://erp.mintsglobal.ae/"
@@ -94,7 +96,7 @@ export function MintsERP() {
                 rel="noopener noreferrer"
                 className="px-7 h-12 rounded-lg border border-[#DDE3DC] bg-[#F8F8F4] text-[#191D19] font-semibold text-sm inline-flex items-center gap-2 hover:border-[#42633A] transition-colors"
               >
-                Visit Mints ERP <ArrowUpRight size={16} />
+                {t('erpPage.visitLive', 'Visit Mints ERP')} <ArrowUpRight size={16} />
               </a>
             </div>
           </div>

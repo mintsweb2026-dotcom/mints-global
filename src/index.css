@@ -44,7 +44,7 @@
   --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  --font-arabic: 'Cairo', sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
   --font-german: 'Plus Jakarta Sans', 'Inter', sans-serif;
 
   --animate-bob: bob 2s ease-in-out infinite;

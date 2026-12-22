@@ -126,7 +126,14 @@ export function Footer() {
             <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link to="/terms-of-service" className="hover:text-white transition-colors">Terms of Service</Link>
             <Link to="/impressum" className="hover:text-white transition-colors">Impressum</Link>
-            <Link to="/trust" className="hover:text-white transition-colors">Security & Trust</Link>
+            <Link to="/trust" className="hover:text-white transition-colors">Security &amp; Trust</Link>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('open-cookie-preferences'))}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              Cookie Preferences
+            </button>
           </div>
         </div>
       </div>

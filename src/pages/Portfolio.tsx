@@ -189,24 +189,24 @@ export function Work() {
   return (
     <div className="w-full">
       <SEO 
-        title="Our Work | Digital Agency Case Studies in Dubai | Mints Global" 
-        description="Explore real client work from Mints Global — 250+ projects delivered across web design, performance marketing, SEO & cybersecurity."
-        keywords={["agency portfolio", "digital marketing case studies", "software development projects", "cyber security work", "Mints Global portfolio"]}
+        title="Client Projects & Case Studies | Mints Global" 
+        description="Explore selected branding, web development, software engineering and photography projects delivered by Mints Global."
+        keywords={["agency portfolio", "digital marketing case studies", "software development projects", "cybersecurity work", "Mints Global portfolio"]}
         canonical="/work"
-        ogTitle="Our Work | Digital Agency Case Studies in Dubai | Mints Global"
-        ogDescription="Explore real client work from Mints Global — 250+ projects delivered across web design, performance marketing, SEO & cybersecurity."
+        ogTitle="Client Projects & Case Studies | Mints Global"
+        ogDescription="Explore selected branding, web development, software engineering and photography projects delivered by Mints Global."
         ogType="website"
         ogImage="https://www.mintsglobal.ae/images/og/mints-global-work-portfolio-og.jpg"
-        twitterTitle="Our Work | Digital Agency Case Studies in Dubai | Mints Global"
-        twitterDescription="Explore real client work from Mints Global — 250+ projects delivered across web design, performance marketing, SEO & cybersecurity."
+        twitterTitle="Client Projects & Case Studies | Mints Global"
+        twitterDescription="Explore selected branding, web development, software engineering and photography projects delivered by Mints Global."
         twitterImage="https://www.mintsglobal.ae/images/og/mints-global-work-portfolio-og.jpg"
         rawTitle={true}
       />
-      <section className="max-w-7xl mx-auto px-6 lg:px-8 py-20 pb-10">
-        <h1 className="font-display text-4xl md:text-5xl lg:text-7xl font-black mb-8 leading-tight uppercase">
-          OUR <br/><span className="text-olive-500">WORK.</span>
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-16 pb-6 md:pb-10">
+        <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight">
+          Our <span className="text-[#42633A]">Work</span>
         </h1>
-        <p className="text-brand-white-70 max-w-2xl text-lg mb-8">
+        <p className="text-[#616860] max-w-2xl text-base md:text-lg mb-6 md:mb-8">
           Explore our selected portfolio of digital marketing campaigns, secure platforms, and software solutions.
         </p>
 
@@ -243,7 +243,7 @@ export function Work() {
                 placeholder="Search projects..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full bg-white border border-[#E4E4E4] rounded-full py-2.5 px-5 text-sm text-[#182012] placeholder:text-[#859177] focus:outline-none focus:border-olive-500 focus:ring-2 focus:ring-olive-500/20 transition-all shadow-sm"
+                className="w-full bg-white border border-[#E4E4E4] rounded-full py-2.5 px-5 text-base md:text-sm text-[#182012] placeholder:text-[#859177] focus:outline-none focus:border-olive-500 focus:ring-2 focus:ring-olive-500/20 transition-all shadow-sm"
               />
             </div>
           </div>

@@ -15,6 +15,8 @@ export type EnquiryType =
 
 export interface EnquiryConfig {
   type: EnquiryType;
+  code: string;
+  label: string;
   heading: string;
   subheading: string;
   department: 'sales' | 'engineering' | 'cybersecurity' | 'erp-product' | 'shielddesk-product' | 'executive' | 'emergency';
@@ -29,6 +31,8 @@ export interface EnquiryConfig {
 export const ENQUIRY_CONFIGS: Record<EnquiryType, EnquiryConfig> = {
   'General Enquiry': {
     type: 'General Enquiry',
+    code: 'GENERAL_ENQUIRY',
+    label: 'General enquiry',
     heading: "Let's discuss your project.",
     subheading: "Tell us what you need and we'll connect you with the right person at Mints Global.",
     department: 'sales',
@@ -38,6 +42,8 @@ export const ENQUIRY_CONFIGS: Record<EnquiryType, EnquiryConfig> = {
   },
   'Digital Marketing': {
     type: 'Digital Marketing',
+    code: 'DIGITAL_MARKETING',
+    label: 'Digital marketing',
     heading: "Let's discuss your marketing goals.",
     subheading: 'Share your campaign objectives, target markets and timeline with our growth team.',
     department: 'sales',
@@ -47,6 +53,8 @@ export const ENQUIRY_CONFIGS: Record<EnquiryType, EnquiryConfig> = {
   },
   'Branding & Creative': {
     type: 'Branding & Creative',
+    code: 'BRANDING_CREATIVE',
+    label: 'Branding & creative',
     heading: "Let's discuss your brand project.",
     subheading: 'Tell us about your brand identity, packaging or studio photography requirements.',
     department: 'sales',
@@ -56,6 +64,8 @@ export const ENQUIRY_CONFIGS: Record<EnquiryType, EnquiryConfig> = {
   },
   'Website Development': {
     type: 'Website Development',
+    code: 'WEBSITE_DEVELOPMENT',
+    label: 'Website development',
     heading: "Let's discuss your website.",
     subheading: 'Share your site goals, content needs and target launch window.',
     department: 'engineering',
@@ -65,6 +75,8 @@ export const ENQUIRY_CONFIGS: Record<EnquiryType, EnquiryConfig> = {
   },
   'Software Development': {
     type: 'Software Development',
+    code: 'SOFTWARE_DEVELOPMENT',
+    label: 'Software development',
     heading: "Let's discuss your software project.",
     subheading: 'Tell us about the application, integrations or internal workflows you want to build.',
     department: 'engineering',
@@ -74,6 +86,8 @@ export const ENQUIRY_CONFIGS: Record<EnquiryType, EnquiryConfig> = {
   },
   'Cybersecurity': {
     type: 'Cybersecurity',
+    code: 'CYBERSECURITY',
+    label: 'Cybersecurity',
     heading: 'Discuss your cybersecurity requirements.',
     subheading: 'Share your environment scope, compliance goals or advisory needs.',
     department: 'cybersecurity',
@@ -83,6 +97,8 @@ export const ENQUIRY_CONFIGS: Record<EnquiryType, EnquiryConfig> = {
   },
   'Security Assessment': {
     type: 'Security Assessment',
+    code: 'SECURITY_ASSESSMENT',
+    label: 'Security assessment',
     heading: 'Request a security assessment.',
     subheading: 'Outline the applications, cloud environments or infrastructure you would like assessed.',
     department: 'cybersecurity',
@@ -92,6 +108,8 @@ export const ENQUIRY_CONFIGS: Record<EnquiryType, EnquiryConfig> = {
   },
   'Mints ERP Demo': {
     type: 'Mints ERP Demo',
+    code: 'MINTS_ERP_DEMO',
+    label: 'Product demonstration',
     heading: 'Request a Mints ERP demo',
     subheading: 'See how Mints ERP unifies HR, sales CRM, finance, projects and helpdesk for your organisation.',
     department: 'erp-product',
@@ -104,6 +122,8 @@ export const ENQUIRY_CONFIGS: Record<EnquiryType, EnquiryConfig> = {
   },
   'ShieldDesk Early Access': {
     type: 'ShieldDesk Early Access',
+    code: 'SHIELDDESK_EARLY_ACCESS',
+    label: 'Early access',
     heading: 'Request ShieldDesk early access',
     subheading: 'Join controlled early access for ShieldDesk vulnerability management and remediation verification.',
     department: 'shielddesk-product',
@@ -116,6 +136,8 @@ export const ENQUIRY_CONFIGS: Record<EnquiryType, EnquiryConfig> = {
   },
   'ShieldDesk Demo': {
     type: 'ShieldDesk Demo',
+    code: 'SHIELDDESK_DEMO',
+    label: 'Product demonstration',
     heading: 'Request a ShieldDesk demo',
     subheading: 'Walk through vulnerability triage, approval workflows and retest verification with our security team.',
     department: 'shielddesk-product',
@@ -128,6 +150,8 @@ export const ENQUIRY_CONFIGS: Record<EnquiryType, EnquiryConfig> = {
   },
   'Consultancy': {
     type: 'Consultancy',
+    code: 'CONSULTANCY',
+    label: 'Consultancy',
     heading: 'Request advisory & consultancy.',
     subheading: 'Tell us about your technical, security or digital strategy challenge.',
     department: 'executive',
@@ -137,6 +161,8 @@ export const ENQUIRY_CONFIGS: Record<EnquiryType, EnquiryConfig> = {
   },
   'Partnership': {
     type: 'Partnership',
+    code: 'PARTNERSHIP',
+    label: 'Partnership',
     heading: 'Explore a partnership.',
     subheading: 'Share how your organisation would like to collaborate with Mints Global.',
     department: 'executive',
@@ -146,6 +172,8 @@ export const ENQUIRY_CONFIGS: Record<EnquiryType, EnquiryConfig> = {
   },
   'Emergency Incident Response': {
     type: 'Emergency Incident Response',
+    code: 'EMERGENCY_RESPONSE',
+    label: 'Emergency incident response',
     heading: 'Emergency Incident Response',
     subheading: 'Active security incidents are handled through our dedicated incident triage channel.',
     department: 'emergency',

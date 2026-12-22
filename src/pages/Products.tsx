@@ -6,9 +6,10 @@ export function Products() {
   return (
     <div className="w-full bg-white text-[#191D19]">
       <SEO
-        title="Products | Mints ERP & ShieldDesk | Mints Global"
-        description="Explore software platforms built by Mints Global: Mints ERP for enterprise operations and ShieldDesk for vulnerability and remediation management."
+        title="Business Software & Security Products | Mints Global"
+        description="Explore software platforms built by Mints Global: Mints ERP for integrated business management and ShieldDesk for AI-assisted SOC and security remediation."
         canonical="/products"
+        rawTitle={true}
       />
 
       <section className="max-w-[1440px] mx-auto px-5 md:px-[5vw] py-16 md:py-24">

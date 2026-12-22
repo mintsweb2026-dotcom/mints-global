@@ -4,15 +4,32 @@ import { ChevronRight, Home } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import { getPostBySlug } from '../data/posts';
+import { projects as staticProjects, getProjectSlug } from '../data/projects';
+import { JsonLd } from './JsonLd';
 
-// Using raw script tag for structured data to avoid react-helmet issues with multiple instances
-const JsonLd = ({ data }: { data: object }) => {
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
-  );
+const ROUTE_LABELS: Record<string, string> = {
+  'mints-erp': 'Mints ERP',
+  'shielddesk': 'ShieldDesk',
+  'request-demo': 'Request a demo',
+  'early-access': 'Early access',
+  'cyber-security': 'Cybersecurity',
+  'erp-solutions': 'ERP solutions',
+  'crm-development': 'CRM development',
+  'seo': 'SEO',
+  'smm': 'Social media marketing',
+  'ot-iot-security': 'OT/IoT security',
+  'emergency-response': 'Emergency response',
+  'compliance-grc': 'Compliance & GRC',
+  'trust': 'Security & Trust Centre',
+  'security': 'Security & Trust Centre',
+  'products': 'Products',
+  'digital-marketing': 'Digital marketing',
+  'software-development': 'Software development',
+  'work': 'Work',
+  'blog': 'Insights',
+  'about': 'About',
+  'contact': 'Contact',
+  'services': 'Services',
 };
 
 export function Breadcrumbs() {
@@ -43,24 +60,28 @@ export function Breadcrumbs() {
 
   // Format path segments for display
   const formatPath = (path: string, index: number, allPaths: string[]) => {
-    // If we're inside a blog post, use the actual post title instead of slug
     if (index > 0 && allPaths[index - 1] === 'blog' && postTitle) {
       return postTitle;
     }
 
-    // Check if there's a translation for this specific path
+    if (index > 0 && allPaths[index - 1] === 'work') {
+      const matchedProject = staticProjects.find(
+        (p) => p._id === path || getProjectSlug(p).toLowerCase() === path.toLowerCase()
+      );
+      if (matchedProject) return matchedProject.title;
+    }
+
+    const mapped = ROUTE_LABELS[path.toLowerCase()];
+    if (mapped) return mapped;
+
     const translationKey = `nav.${path.replace(/-/g, '')}`;
     const translated = t(translationKey);
-    
-    // If not translated (equals key), format it nicely
-    if (translated === translationKey) {
-      return path
-        .split('-')
-        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(' ');
-    }
-    
-    return translated;
+    if (translated !== translationKey) return translated;
+
+    return path
+      .split('-')
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ');
   };
 
   const breadcrumbSchema = {

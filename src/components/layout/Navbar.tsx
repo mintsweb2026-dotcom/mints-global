@@ -141,15 +141,15 @@ export function Navbar({
     <>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-200',
-          isTransparent
-            ? 'bg-gradient-to-b from-[#0B100D]/75 to-transparent py-4 border-b border-transparent'
-            : 'bg-white/95 backdrop-blur-md py-3.5 border-b border-[#DDE3DC]'
+          'fixed top-0 left-0 right-0 z-[55] transition-all duration-200',
+          isTransparent && !mobileMenuOpen
+            ? 'bg-gradient-to-b from-[#0B100D]/75 to-transparent py-3.5 md:py-4 border-b border-transparent'
+            : 'bg-white/95 backdrop-blur-md py-3 md:py-3.5 border-b border-[#DDE3DC]'
         )}
       >
-        <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw] flex items-center justify-between gap-4 relative">
-          <Link to="/" className="z-50 hover:opacity-85 transition-opacity shrink-0" aria-label="Mints Global — Home">
-            <Logo variant={isTransparent ? 'light' : 'dark'} className="text-[2.4rem] md:text-[2.75rem]" />
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-5 md:px-[5vw] flex items-center justify-between gap-4 relative">
+          <Link to="/" onClick={() => setMobileMenuOpen(false)} className="z-50 hover:opacity-85 transition-opacity shrink-0" aria-label="Mints Global — Home">
+            <Logo variant={isTransparent && !mobileMenuOpen ? 'light' : 'dark'} className="text-[2.1rem] sm:text-[2.4rem] md:text-[2.75rem]" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -428,7 +428,7 @@ export function Navbar({
             <button
               type="button"
               className={cn(
-                'lg:hidden z-50 p-2 rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#42633A] cursor-pointer',
+                'lg:hidden z-50 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#42633A] cursor-pointer',
                 mobileMenuOpen
                   ? 'text-[#191D19]'
                   : isTransparent
@@ -453,7 +453,8 @@ export function Navbar({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-white flex flex-col pt-20 pb-8 px-6 overflow-y-auto"
+            className="fixed inset-0 z-[50] bg-white flex flex-col pt-20 pb-8 px-5 overflow-y-auto"
+            style={{ paddingBottom: 'max(2rem, env(safe-area-inset-bottom))' }}
           >
             <nav aria-label="Mobile Navigation" className="flex flex-col w-full max-w-md mx-auto">
               <MobileAccordion

@@ -5,15 +5,15 @@ import { SEO } from '../components/SEO';
 import { trackEvent } from '../lib/analytics';
 
 const MODULES = [
-  { name: 'Human Resources & Attendance', desc: 'Employee directory, org tree, real-time clock-in/out, weekly timesheet matrix and leave planner.' },
-  { name: 'Sales CRM & Client Portal', desc: 'Visual deal pipeline Kanban, lead-to-quotation tracking and dedicated external client portal.' },
-  { name: 'Projects & Gantt Timelines', desc: 'Multi-day Gantt charts, capacity heatmaps, task boards and live time tracking.' },
-  { name: 'Finance Treasury & Invoicing', desc: 'Client billing suite, invoice ledger, expense tracking and downloadable PDF invoices.' },
-  { name: 'Automated Workflow Builder', desc: 'Conditional approval rules and automated webhook alerts for leave, attendance and onboarding.' },
-  { name: 'IT/HR Helpdesk & Mail Room', desc: 'Support ticketing Kanban and internal corporate memo client.' },
-  { name: 'Corporate Chat & Cloud Drive', desc: 'Department chat rooms and RBAC-protected document explorer.' },
-  { name: 'Global Command Palette', desc: 'Keyboard-first Ctrl+K workspace navigation with Olive Dark and Sage Light themes.' },
-  { name: 'Security & Audit Trails', desc: 'Role-based access control (RBAC), server-side token verification and admin audit logs.' },
+  { name: 'HR and timesheets', desc: 'Employee directory, org tree, attendance tracking, timesheets and leave planning.' },
+  { name: 'Sales pipeline management', desc: 'Deal pipeline tracking, lead-to-quotation workflows and an external client portal.' },
+  { name: 'Projects and Gantt timelines', desc: 'Multi-day project schedules, task boards, capacity planning and time tracking.' },
+  { name: 'Finance management', desc: 'Client billing, invoice ledger, expense tracking and downloadable PDF invoices.' },
+  { name: 'Workflow automation', desc: 'Conditional approval rules and automated alerts for leave, attendance and onboarding.' },
+  { name: 'IT and HR helpdesk', desc: 'Support ticket tracking and an internal corporate memo room.' },
+  { name: 'Team chat and Cloud Drive', desc: 'Department chat channels and permission-controlled document storage.' },
+  { name: 'Command palette (Ctrl+K)', desc: 'Fast keyboard navigation across modules with dark and light themes.' },
+  { name: 'Role-based access control', desc: 'Permission controls, server-side token verification and admin audit logs.' },
 ];
 
 const WORKFLOWS = [
@@ -78,7 +78,7 @@ export function MintsERP() {
               Mints ERP
             </h1>
             <p className="text-lg text-[#616860] leading-relaxed mb-8">
-              An integrated enterprise resource planning command centre uniting HR, attendance, CRM pipelines, Gantt project tracking, finance treasury, automated workflows and RBAC governance.
+              Manage HR, sales, finance, projects and support from one integrated business management platform. Mints ERP connects your teams and automates everyday operations.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link

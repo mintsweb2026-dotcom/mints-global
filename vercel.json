@@ -2,15 +2,17 @@
   "version": 2,
   "outputDirectory": "dist/client",
   "cleanUrls": true,
-  "routes": [
-    { "handle": "filesystem" },
-    { "src": "/.*", "dest": "/index.html" }
-  ],
   "redirects": [
     {
       "source": "/ot-security-article-path",
       "destination": "/blog/ot-security",
       "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!assets/|images/|executives/|fonts/|\\.well-known/|favicon|apple-touch-icon|web-app-manifest|site\\.webmanifest|robots\\.txt|sitemap\\.xml).*)",
+      "destination": "/index.html"
     }
   ]
 }

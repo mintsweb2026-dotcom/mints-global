@@ -9,7 +9,6 @@ import { fileURLToPath } from 'url';
 import { collection, getDocs } from 'firebase/firestore';
 
 // Dynamically import local modules after dotenv has loaded env variables
-const { db } = await import('../src/lib/firebase');
 const { getPosts } = await import('../src/data/posts');
 const { projects: staticProjects, getProjectSlug } = await import('../src/data/projects');
 
@@ -45,7 +44,10 @@ const staticRoutes = [
   { url: '/cyber-security/emergency-response', changefreq: 'monthly', priority: 0.7 },
   { url: '/products', changefreq: 'monthly', priority: 0.8 },
   { url: '/products/mints-erp', changefreq: 'monthly', priority: 0.8 },
+  { url: '/products/mints-erp/request-demo', changefreq: 'monthly', priority: 0.7 },
   { url: '/products/shielddesk', changefreq: 'monthly', priority: 0.8 },
+  { url: '/products/shielddesk/early-access', changefreq: 'monthly', priority: 0.7 },
+  { url: '/products/shielddesk/request-demo', changefreq: 'monthly', priority: 0.7 },
   { url: '/trust', changefreq: 'monthly', priority: 0.6 },
   { url: '/europe-services/software-development', changefreq: 'monthly', priority: 0.7 },
   { url: '/europe-services/digital-marketing', changefreq: 'monthly', priority: 0.7 },
@@ -62,20 +64,23 @@ async function generateSitemap() {
   let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
 
   let dynamicWorks: any[] = [];
-  try {
-    const worksSnapshot = await getDocs(collection(db, 'works'));
-    dynamicWorks = worksSnapshot.docs.map(doc => {
-      const data = doc.data();
-      return {
-        _id: doc.id,
-        slug: data.slug,
-        title: data.title,
-        client: data.client,
-        updatedAt: data.updatedAt ? new Date(data.updatedAt.toDate()).toISOString() : new Date().toISOString()
-      };
-    });
-  } catch (err) {
-    console.error('Error fetching dynamic works:', err);
+  if (process.env.VITE_FIREBASE_API_KEY) {
+    try {
+      const { db } = await import('../src/lib/firebase');
+      const worksSnapshot = await getDocs(collection(db, 'works'));
+      dynamicWorks = worksSnapshot.docs.map(doc => {
+        const data = doc.data();
+        return {
+          _id: doc.id,
+          slug: data.slug,
+          title: data.title,
+          client: data.client,
+          updatedAt: data.updatedAt ? new Date(data.updatedAt.toDate()).toISOString() : new Date().toISOString()
+        };
+      });
+    } catch (err) {
+      console.error('Error fetching dynamic works:', err);
+    }
   }
 
   const allProjects = [...dynamicWorks, ...staticProjects];

@@ -389,6 +389,9 @@ export const STATIC_POSTS: BlogPost[] = [
 ];
 
 export const getPosts = async (): Promise<BlogPost[]> => {
+  if (!import.meta.env.VITE_FIREBASE_API_KEY) {
+    return STATIC_POSTS;
+  }
   try {
     const { collection, getDocs, query, orderBy } = await import('firebase/firestore');
     const { db } = await import('../lib/firebase');

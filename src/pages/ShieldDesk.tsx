@@ -90,8 +90,8 @@ export function ShieldDesk() {
   return (
     <div className="w-full bg-white text-[#191D19]">
       <SEO
-        title="ShieldDesk | Autonomous SOC & Remediation Platform"
-        description="ShieldDesk helps security teams detect threats, investigate incidents, contain attacks and verify compliance evidence from a single web interface."
+        title="ShieldDesk | AI-Assisted SOC & Security Remediation"
+        description="ShieldDesk helps security teams investigate incidents, prioritise vulnerabilities, manage remediation and verify security improvements through evidence-based workflows."
         canonical="/products/shielddesk"
         rawTitle={true}
       />

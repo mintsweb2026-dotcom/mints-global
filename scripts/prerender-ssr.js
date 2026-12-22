@@ -46,8 +46,19 @@ async function runPrerender() {
     }
   }
 
-  // Ensure legal/standalone routes like /impressum are always pre-rendered
-  const extraRoutes = ['/impressum'];
+  // Ensure all required public routes (including product enquiry & trust routes) are always pre-rendered
+  const extraRoutes = [
+    '/products',
+    '/products/mints-erp',
+    '/products/mints-erp/request-demo',
+    '/products/shielddesk',
+    '/products/shielddesk/early-access',
+    '/products/shielddesk/request-demo',
+    '/trust',
+    '/security',
+    '/cyber-security/emergency-response',
+    '/impressum',
+  ];
   for (const r of extraRoutes) {
     if (!routes.includes(r)) routes.push(r);
   }
@@ -60,52 +71,7 @@ async function runPrerender() {
     try {
       let { html, helmet } = render(route);
 
-      // Extract SEO head tags that React rendered inline
-      let extractedHeadTags = [];
-
-      // Extract title
-      const titleMatch = html.match(/<title[^>]*>([^<]+)<\/title>/i);
-      if (titleMatch) {
-        extractedHeadTags.push(titleMatch[0]);
-        html = html.replace(titleMatch[0], '');
-      }
-
-      // Extract description
-      const descMatch = html.match(/<meta[^>]*name="description"[^>]*\/?>/i);
-      if (descMatch) {
-        extractedHeadTags.push(descMatch[0]);
-        html = html.replace(descMatch[0], '');
-      }
-
-      // Extract keywords
-      const kwMatch = html.match(/<meta[^>]*name="keywords"[^>]*\/?>/i);
-      if (kwMatch) {
-        extractedHeadTags.push(kwMatch[0]);
-        html = html.replace(kwMatch[0], '');
-      }
-
-      // Extract canonical
-      const canonicalMatch = html.match(/<link[^>]*rel="canonical"[^>]*\/?>/i);
-      if (canonicalMatch) {
-        extractedHeadTags.push(canonicalMatch[0]);
-        html = html.replace(canonicalMatch[0], '');
-      }
-
-      // Extract JSON-LD scripts
-      const jsonLdMatches = html.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/gi) || [];
-      jsonLdMatches.forEach(jsonLd => {
-        extractedHeadTags.push(jsonLd);
-        html = html.replace(jsonLd, '');
-      });
-
-      // Extract Open Graph tags
-      const ogMatches = html.match(/<meta[^>]*property="og:[^"]+"[^>]*\/?>/gi) || [];
-      ogMatches.forEach(og => {
-        extractedHeadTags.push(og);
-        html = html.replace(og, '');
-      });
-
-      const headContent = [...extractedHeadTags, helmet || ''].join('\n');
+      const headContent = helmet || '';
 
       // Replace app-html placeholder
       let pageHtml = template.includes('<!--app-html-->')
@@ -116,10 +82,10 @@ async function runPrerender() {
       if (headContent) {
         // Remove default title/desc if custom head tags were extracted
         if (headContent.includes('<title')) {
-          pageHtml = pageHtml.replace(/<title>Best Digital Marketing Agency Dubai \| Mints Global<\/title>/g, '');
+          pageHtml = pageHtml.replace(/<title[^>]*>[\s\S]*?<\/title>/gi, '');
         }
         if (headContent.includes('name="description"')) {
-          pageHtml = pageHtml.replace(/<meta name="description" content="Mints Global is Dubai's best digital marketing agency delivering ROI-driven marketing, software development & cybersecurity solutions\. Get a free consultation today!" \/>/g, '');
+          pageHtml = pageHtml.replace(/<meta[^>]*name="description"[^>]*\/?>/gi, '');
         }
 
         if (pageHtml.includes('<!--app-head-->')) {

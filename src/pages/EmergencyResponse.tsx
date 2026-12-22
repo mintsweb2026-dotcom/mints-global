@@ -193,7 +193,7 @@ export function EmergencyResponse() {
                         required
                         value={organisation}
                         onChange={(e) => setOrganisation(e.target.value)}
-                        className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                        className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
                       />
                     </div>
                     <div>
@@ -206,7 +206,7 @@ export function EmergencyResponse() {
                         required
                         value={contactName}
                         onChange={(e) => setContactName(e.target.value)}
-                        className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                        className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
                       />
                     </div>
                   </div>
@@ -223,7 +223,7 @@ export function EmergencyResponse() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+971 50 000 0000"
-                        className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                        className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
                       />
                     </div>
                     <div>
@@ -235,7 +235,7 @@ export function EmergencyResponse() {
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                        className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
                       />
                     </div>
                   </div>
@@ -249,7 +249,7 @@ export function EmergencyResponse() {
                         id="er-category"
                         value={category}
                         onChange={(e) => setCategory(e.target.value)}
-                        className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                        className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
                       >
                         {INCIDENT_CATEGORIES.map((c) => (
                           <option key={c} value={c}>{c}</option>
@@ -264,7 +264,7 @@ export function EmergencyResponse() {
                         id="er-method"
                         value={preferredMethod}
                         onChange={(e) => setPreferredMethod(e.target.value)}
-                        className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                        className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
                       >
                         <option value="Telephone">Telephone call</option>
                         <option value="WhatsApp">WhatsApp call / message</option>
@@ -284,7 +284,7 @@ export function EmergencyResponse() {
                       value={summary}
                       onChange={(e) => setSummary(e.target.value)}
                       placeholder="Briefly describe what was observed and when it began (do not include credentials or sensitive data)."
-                      className="w-full p-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                      className="w-full p-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
                     />
                   </div>
 

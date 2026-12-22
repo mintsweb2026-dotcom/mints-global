@@ -1,8 +1,11 @@
+import { Helmet } from 'react-helmet-async';
+
 export function JsonLd({ data }: { data: object }) {
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data, null, 0) }}
-    />
+    <Helmet>
+      <script type="application/ld+json">
+        {JSON.stringify(data, null, 0)}
+      </script>
+    </Helmet>
   );
 }

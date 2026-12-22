@@ -1,464 +1,590 @@
-import { useState, useEffect } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import { motion, AnimatePresence } from 'motion/react';
-import { useTranslation } from 'react-i18next';
-import { ArrowLeft, ArrowRight, CheckCircle2, Mail, MapPin, Phone, Loader2 } from 'lucide-react';
+import { useState, useEffect, FormEvent } from 'react';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
+import {
+  Mail, MapPin, Phone, MessageCircle, ShieldAlert, CheckCircle2, ChevronDown, ChevronUp, Loader2, ArrowRight,
+} from 'lucide-react';
 import { sendEmail } from '../lib/emailService';
 import { SEO } from '../components/SEO';
 import { JsonLd } from '../components/JsonLd';
 import { SEO_DATA } from '../lib/seo-data';
+import { COMPANY_INFO } from '../lib/company';
+import { ENQUIRY_CONFIGS, EnquiryType, resolveEnquiryType } from '../lib/enquiry';
+import { trackEvent } from '../lib/analytics';
+import { useTranslation } from 'react-i18next';
+
+const SERVICE_OPTIONS: EnquiryType[] = [
+  'General Enquiry',
+  'Digital Marketing',
+  'Branding & Creative',
+  'Website Development',
+  'Software Development',
+  'Cybersecurity',
+  'Security Assessment',
+  'Mints ERP Demo',
+  'ShieldDesk Early Access',
+  'Consultancy',
+  'Partnership',
+];
 
 const contactPageSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
+  '@context': 'https://schema.org',
+  '@graph': [
     {
-      "@type": ["LocalBusiness", "ProfessionalService"],
-      "@id": "https://www.mintsglobal.ae/#localbusiness",
-      "name": "Mints Global Dubai",
-      "url": "https://www.mintsglobal.ae",
-      "logo": "https://www.mintsglobal.ae/logo-07.webp",
-      "image": "https://www.mintsglobal.ae/images/hero-digital-agency-dubai.webp",
-      "description": "Dubai's leading digital marketing agency, enterprise software development firm, and cybersecurity consultancy.",
-      "telephone": "+971502943916",
-      "email": "info@mintsglobal.ae",
-      "priceRange": "$$",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Office #315, 3rd Floor, Bank Street Building",
-        "addressLocality": "Bur Dubai",
-        "addressRegion": "Dubai",
-        "addressCountry": "AE"
+      '@type': ['LocalBusiness', 'ProfessionalService'],
+      '@id': 'https://www.mintsglobal.ae/#localbusiness',
+      name: 'Mints Global',
+      url: COMPANY_INFO.website,
+      telephone: '+971502943916',
+      email: COMPANY_INFO.email,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Office #315, 3rd Floor, Bank Street Building',
+        addressLocality: 'Bur Dubai',
+        addressRegion: 'Dubai',
+        addressCountry: 'AE',
       },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 25.2631,
-        "longitude": 55.3006
-      },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": "09:00",
-          "closes": "18:00"
-        }
-      ],
-      "contactPoint": [
-        {
-          "@type": "ContactPoint",
-          "telephone": "+971502943916",
-          "contactType": "customer service",
-          "areaServed": "AE",
-          "availableLanguage": ["en", "ar"]
-        },
-        {
-          "@type": "ContactPoint",
-          "telephone": "+447899727950",
-          "contactType": "customer service",
-          "areaServed": "GB",
-          "availableLanguage": ["en"]
-        }
-      ],
-      "sameAs": [
-        "https://www.instagram.com/mints.global/",
-        "https://www.linkedin.com/company/mints-dubai",
-        "https://www.facebook.com/mintsglobal"
-      ]
     },
     {
-      "@type": "ContactPage",
-      "@id": "https://www.mintsglobal.ae/contact#webpage",
-      "url": "https://www.mintsglobal.ae/contact",
-      "name": "Contact Mints Global | Digital Marketing Agency Dubai",
-      "isPartOf": {
-        "@id": "https://www.mintsglobal.ae/#website"
-      },
-      "about": {
-        "@id": "https://www.mintsglobal.ae/#localbusiness"
-      },
-      "description": "Get in touch with Mints Global, Dubai’s results-driven digital agency. Discuss SEO, performance marketing, software engineering, and cybersecurity."
+      '@type': 'ContactPage',
+      '@id': 'https://www.mintsglobal.ae/contact#webpage',
+      url: 'https://www.mintsglobal.ae/contact',
+      name: 'Contact Mints Global | Dubai, UAE',
+      isPartOf: { '@id': 'https://www.mintsglobal.ae/#website' },
     },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.mintsglobal.ae/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Contact",
-          "item": "https://www.mintsglobal.ae/contact"
-        }
-      ]
-    }
-  ]
+  ],
 };
 
-const contactSchema = z.object({
-  name: z.string().min(2, 'Name is required'),
-  email: z.string().email('Invalid email address'),
-  company: z.string().max(50, 'Company name must not exceed 50 characters').optional(),
-  services: z.array(z.string()).min(1, 'Select at least one service'),
-  timeline: z.string().optional(),
-  budget: z.string().optional(),
-  message: z.string().min(10, 'Message must be at least 10 characters'),
-});
-
-type ContactFormData = z.infer<typeof contactSchema>;
-
-export function Contact() {
-  const [step, setStep] = useState(1);
-  const [submitAttempted, setSubmitAttempted] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
+export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryType }) {
+  const [searchParams] = useSearchParams();
   const { i18n } = useTranslation();
   const lang = (i18n.language as 'en' | 'ar' | 'de') || 'en';
   const meta = SEO_DATA.contact[lang] || SEO_DATA.contact.en;
-  
-  const { register, handleSubmit, watch, setValue, formState: { errors, isSubmitting, touchedFields } } = useForm<ContactFormData>({
-    resolver: zodResolver(contactSchema),
-    mode: 'onTouched',
-    defaultValues: {
-      services: [],
+
+  const rawParam = searchParams.get('service') || searchParams.get('type') || searchParams.get('product');
+  const resolvedInitial = resolveEnquiryType(rawParam, initialEnquiryType);
+
+  const [enquiryType, setEnquiryType] = useState<EnquiryType>(resolvedInitial);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [company, setCompany] = useState('');
+  const [country, setCountry] = useState('');
+  const [orgSize, setOrgSize] = useState('');
+  const [preferredDate, setPreferredDate] = useState('');
+  const [budget, setBudget] = useState('');
+  const [timeline, setTimeline] = useState('');
+  const [message, setMessage] = useState('');
+  const [privacyAccepted, setPrivacyAccepted] = useState(false);
+  const [showOptionalBrief, setShowOptionalBrief] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
+
+  const [formStarted, setFormStarted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    setEnquiryType(resolveEnquiryType(rawParam, initialEnquiryType));
+  }, [rawParam, initialEnquiryType]);
+
+  if (enquiryType === 'Emergency Incident Response') {
+    return <Navigate to="/cyber-security/emergency-response" replace />;
+  }
+
+  const config = ENQUIRY_CONFIGS[enquiryType];
+
+  const handleFirstInteraction = () => {
+    if (!formStarted) {
+      setFormStarted(true);
+      if (config.productId === 'mints-erp') {
+        trackEvent('erp_demo_start');
+      } else if (config.productId === 'shielddesk') {
+        trackEvent('shielddesk_early_access_start');
+      } else {
+        trackEvent('contact_form_start');
+      }
     }
-  });
+  };
 
-  const selectedServices = watch('services');
-  const watchName = watch('name');
-  const watchEmail = watch('email');
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (submitting || submitted) return;
+    setError('');
 
+    // Spam honeypot check
+    if (honeypot.trim()) {
+      setSubmitted(true);
+      return;
+    }
 
+    if (!name.trim() || name.trim().length < 2) {
+      setError('Please enter your full name.');
+      return;
+    }
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError('Please enter a valid business email address.');
+      return;
+    }
+    if (config.isProductEnquiry && !company.trim()) {
+      setError('Please enter your company name.');
+      return;
+    }
+    if (!config.isProductEnquiry && (!message.trim() || message.trim().length < 10)) {
+      setError('Please provide a short description of your project (at least 10 characters).');
+      return;
+    }
+    if (!privacyAccepted) {
+      setError('Please acknowledge the Privacy Policy before submitting.');
+      return;
+    }
 
-  const onSubmit = async (data: ContactFormData) => {
-
-
+    setSubmitting(true);
     try {
+      const details = [
+        `Department Routing: ${config.department}`,
+        config.productId ? `Product ID: ${config.productId}` : null,
+        phone.trim() ? `Telephone: ${phone.trim()}` : null,
+        country.trim() ? `Country: ${country.trim()}` : null,
+        orgSize.trim() ? `Organisation Size: ${orgSize.trim()}` : null,
+        preferredDate ? `Preferred Demo Date: ${preferredDate}` : null,
+      ]
+        .filter(Boolean)
+        .join('\n');
+
       await sendEmail({
-        name: data.name,
-        email: data.email,
-        company: data.company || 'N/A',
-        services: data.services.join(', '),
-        timeline: data.timeline || 'N/A',
-        budget: data.budget || 'N/A',
-        message: data.message,
+        name: name.trim(),
+        email: email.trim(),
+        company: company.trim() || undefined,
+        services: config.type,
+        timeline: timeline || undefined,
+        budget: budget || undefined,
+        message: `${details}\n\n${message.trim() || 'Product demonstration / early-access request.'}`,
       });
-      
-      setIsSubmitted(true);
-    } catch (err) {
-      console.error('EmailJS error:', err);
-      alert('An error occurred while sending your message. Please try again or reach out to us directly at info@mintsglobal.ae.');
+
+      setSubmitted(true);
+      if (config.productId === 'mints-erp') {
+        trackEvent('erp_demo_success');
+      } else if (config.productId === 'shielddesk') {
+        trackEvent('shielddesk_early_access_success');
+      } else {
+        trackEvent('contact_form_success', { enquiry_type: config.type });
+      }
+    } catch {
+      trackEvent('contact_form_error');
+      setError('Unable to send your request right now. Please contact us directly at info@mintsglobal.ae or +971 50 294 3916.');
+    } finally {
+      setSubmitting(false);
     }
   };
 
-  const nextStep = () => setStep((s) => Math.min(s + 1, 3));
-  const prevStep = () => {
-    setSubmitAttempted(false);
-    setStep((s) => Math.max(s - 1, 1));
-  };
+  const pageTitle = config.isProductEnquiry
+    ? `${config.heading} | Mints Global`
+    : meta.title;
 
-  const toggleService = (service: string) => {
-    const current = [...selectedServices];
-    if (current.includes(service)) {
-      setValue('services', current.filter((s) => s !== service), { shouldValidate: true });
-    } else {
-      setValue('services', [...current, service], { shouldValidate: true });
-    }
-  };
+  const canonicalPath =
+    config.type === 'Mints ERP Demo'
+      ? '/products/mints-erp/request-demo'
+      : config.type === 'ShieldDesk Early Access'
+        ? '/products/shielddesk/early-access'
+        : config.type === 'ShieldDesk Demo'
+          ? '/products/shielddesk/request-demo'
+          : '/contact';
 
   return (
-    <>
-      <SEO 
-        title="Contact Mints Global | Digital Marketing Agency Dubai"
+    <div className="w-full bg-[#F8F8F4] text-[#191D19]">
+      <SEO
+        title={pageTitle}
+        description={meta.description}
+        canonical={canonicalPath}
         rawTitle={true}
-        description="Get in touch with Mints Global, Dubai’s results-driven digital agency. Discuss SEO, performance marketing, branding & creative projects today."
-        canonical="/contact"
-        ogTitle="Contact Mints Global | Digital Marketing Agency Dubai"
-        ogDescription="Get in touch with Mints Global, Dubai’s results-driven digital agency. Discuss SEO, performance marketing, branding & creative projects today."
-        ogType="website"
-        ogImage="https://www.mintsglobal.ae/images/og/contact-mints-global.jpg"
-        twitterTitle="Contact Mints Global | Digital Marketing Agency Dubai"
-        twitterDescription="Get in touch with Mints Global, Dubai’s results-driven digital agency. Discuss SEO, performance marketing, branding & creative projects today."
-        twitterImage="https://www.mintsglobal.ae/images/og/contact-mints-global.jpg"
-        geoTarget={true}
       />
       <JsonLd data={contactPageSchema} />
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-20 w-full grid grid-cols-1 lg:grid-cols-2 gap-16">
-        
-        {/* Left Info */}
-        <div>
-          <h1 className="font-display text-4xl md:text-5xl lg:text-7xl font-black mb-8">LET'S BUILD<br/><span className="text-olive-500">TOGETHER.</span></h1>
-          <p className="text-brand-white-70 text-lg mb-12 max-w-md">
-            Tell us about your project, timeline, and goals. We'll connect you with the right experts from our team.
-          </p>
 
-          <div className="space-y-8">
-            <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-full bg-olive-900 border border-[#E4E4E4] flex items-center justify-center shrink-0">
-                <Mail className="text-olive-500" size={20} />
-              </div>
-              <div>
-                <h4 className="font-bold mb-1">Email Us</h4>
-                <p className="text-brand-white-70">info@mintsglobal.ae</p>
-              </div>
+      <section className="max-w-[1440px] mx-auto px-5 md:px-[5vw] py-14 md:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Column (~40%) */}
+          <div className="lg:col-span-5 space-y-8">
+            <div>
+              <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">
+                {config.isProductEnquiry ? 'Product Enquiry' : 'Contact Mints Global'}
+              </p>
+              <h1 className="font-display font-bold text-4xl md:text-5xl text-[#191D19] tracking-tight leading-[1.06] mb-4">
+                {config.heading}
+              </h1>
+              <p className="text-[#616860] text-base md:text-lg leading-relaxed">
+                {config.subheading}
+              </p>
             </div>
-            
-            <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-full bg-olive-900 border border-[#E4E4E4] flex items-center justify-center shrink-0">
-                <Phone className="text-olive-500" size={20} />
-              </div>
-              <div>
-                <h4 className="font-bold mb-1">Call / WhatsApp</h4>
-                <div className="flex flex-col gap-1 text-brand-white-70">
-                  <a href="https://wa.me/971502943916" className="hover:text-olive-500 transition-colors">+971 502943916</a>
-                  <a href="https://wa.me/447899727950" className="hover:text-olive-500 transition-colors">+44 7899727950</a>
+
+            <div className="border-t border-[#DDE3DC] pt-8 space-y-5 text-sm">
+              <div className="flex items-start gap-3">
+                <MapPin size={18} className="text-[#42633A] shrink-0 mt-0.5" />
+                <div>
+                  <div className="font-semibold text-[#191D19]">Dubai Office</div>
+                  <div className="text-[#616860] mt-0.5">{COMPANY_INFO.dubaiAddress}</div>
+                  <div className="text-xs text-[#616860] mt-1">{COMPANY_INFO.businessHours}</div>
                 </div>
               </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <a
+                  href={COMPANY_INFO.uaePhoneHref}
+                  onClick={() => trackEvent('telephone_click', { region: 'uae' })}
+                  className="flex items-center gap-2.5 px-4 h-11 rounded-lg bg-white border border-[#DDE3DC] text-[#191D19] font-medium hover:border-[#42633A] transition-colors"
+                >
+                  <Phone size={15} className="text-[#42633A]" />
+                  <span>Call UAE: {COMPANY_INFO.uaePhoneDisplay}</span>
+                </a>
+                <a
+                  href={COMPANY_INFO.ukPhoneHref}
+                  onClick={() => trackEvent('telephone_click', { region: 'uk' })}
+                  className="flex items-center gap-2.5 px-4 h-11 rounded-lg bg-white border border-[#DDE3DC] text-[#191D19] font-medium hover:border-[#42633A] transition-colors"
+                >
+                  <Phone size={15} className="text-[#42633A]" />
+                  <span>Call UK: {COMPANY_INFO.ukPhoneDisplay}</span>
+                </a>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a
+                  href={COMPANY_INFO.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('whatsapp_click', { source: 'contact_page' })}
+                  className="flex items-center gap-2.5 px-4 h-11 rounded-lg bg-[#E4EBDD] border border-[#DDE3DC] text-[#10251B] font-semibold hover:bg-[#DDE3DC] transition-colors"
+                >
+                  <MessageCircle size={15} className="text-[#42633A]" />
+                  <span>WhatsApp UAE</span>
+                </a>
+                <a
+                  href={`mailto:${COMPANY_INFO.email}`}
+                  onClick={() => trackEvent('email_click')}
+                  className="flex items-center gap-2.5 px-4 h-11 rounded-lg bg-white border border-[#DDE3DC] text-[#191D19] font-medium hover:border-[#42633A] transition-colors"
+                >
+                  <Mail size={15} className="text-[#42633A]" />
+                  <span>{COMPANY_INFO.email}</span>
+                </a>
+              </div>
             </div>
 
-            <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-full bg-olive-900 border border-[#E4E4E4] flex items-center justify-center shrink-0">
-                <MapPin className="text-olive-500" size={20} />
-              </div>
-              <div>
-                <h4 className="font-bold mb-1">Visit Us</h4>
-                <p className="text-brand-white-70">Bank Street Building, Bur Dubai<br/>Dubai, UAE</p>
+            <div className="p-5 rounded-xl bg-white border border-[#DDE3DC] flex items-start gap-3">
+              <ShieldAlert size={18} className="text-[#42633A] shrink-0 mt-0.5" />
+              <div className="text-sm">
+                <div className="font-semibold text-[#191D19] mb-1">Active security incident?</div>
+                <p className="text-[#616860] mb-2">
+                  Do not submit security incidents through the general sales form.
+                </p>
+                <Link to="/cyber-security/emergency-response" className="font-semibold text-[#10251B] hover:text-[#42633A] inline-flex items-center gap-1">
+                  Go to Emergency Response <ArrowRight size={14} />
+                </Link>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Right Form */}
-        <div className="bg-white border border-[#E4E4E4] shadow-lg rounded-3xl p-8 lg:p-12 relative overflow-hidden">
-          
-          {/* Progress Bar */}
-          {!isSubmitted && (
-            <div className="mb-12">
-              <div className="flex gap-2 mb-3">
-                 {[1, 2, 3].map((s) => (
-                    <button 
-                      key={s} 
-                      type="button"
-                      onClick={() => {
-                        if (s < step) setStep(s);
-                        else if (s > step) {
-                          if (step === 1 && selectedServices.length > 0) setStep(s);
-                          else if (step === 2) setStep(s);
-                        }
-                      }}
-                      disabled={s > step && step === 1 && selectedServices.length === 0}
-                      className={`h-2 flex-1 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-olive-500/50 ${
-                        step === s ? 'bg-olive-500 shadow-[0_0_15px_rgba(58,93,45,0.5)]' 
-                        : step > s ? 'bg-olive-600/80 hover:bg-olive-400 cursor-pointer' 
-                        : 'bg-[#182012]/10'
-                      }`}
-                      aria-label={s === 1 ? 'Go to Services step' : s === 2 ? 'Go to Project Details step' : 'Go to Contact Info step'}
-                    />
-                 ))}
-              </div>
-              <div className="flex justify-between px-1 text-[10px] sm:text-xs font-bold uppercase tracking-widest">
-                <span className={`text-left flex-1 transition-colors ${step >= 1 ? 'text-olive-500' : 'text-brand-white-40'}`}>Services</span>
-                <span className={`text-center flex-1 transition-colors ${step >= 2 ? 'text-olive-500' : 'text-brand-white-40'}`}>Project</span>
-                <span className={`text-right flex-1 transition-colors ${step >= 3 ? 'text-olive-500' : 'text-brand-white-40'}`}>Details</span>
-              </div>
-            </div>
-          )}
-
-          {isSubmitted ? (
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="flex flex-col items-center justify-center text-center h-full py-20"
-            >
-              <div className="w-20 h-20 bg-olive-500 rounded-full flex items-center justify-center mb-6">
-                <CheckCircle2 size={40} className="text-white" />
-              </div>
-              <h3 className="font-display text-3xl font-black mb-4 text-[#182012]">Enquiry Received!</h3>
-              <p className="text-brand-white-70 mb-8 max-w-sm">We've received your details and our team will get back to you within 24 hours.</p>
-              
-              <a 
-                href="https://wa.me/971502943916" 
-                target="_blank" 
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 bg-[#25D366] text-white px-6 py-3 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-[#20bd5a] transition-colors"
-              >
-                Chat on WhatsApp Now
-              </a>
-            </motion.div>
-          ) : (
-            <form onSubmit={handleSubmit(onSubmit)} className="min-h-[400px] flex flex-col">
-              <AnimatePresence mode="wait">
-                {step === 1 && (
-                  <motion.div 
-                    key="step1"
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -20 }}
-                    className="flex-1"
-                  >
-                    <h3 className="text-2xl font-bold mb-6 text-[#182012]">What services are you interested in?</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
-                      {['Digital Marketing', 'Software Development', 'Cyber Security', 'SEO Strategy', 'Brand Design', 'Consultancy'].map((srv) => (
-                        <button
-                          key={srv}
-                          type="button"
-                          onClick={() => toggleService(srv)}
-                          className={`text-left p-6 rounded-2xl border transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-olive-500/50 ${selectedServices.includes(srv) ? 'bg-olive-500 border-olive-500 text-white shadow-md ring-4 ring-olive-500/20' : 'bg-white/80 border-[#E4E4E4] text-[#182012] hover:border-olive-500/40 hover:bg-white'}`}
-                        >
-                          <div className={`w-5 h-5 rounded-full border mb-4 flex items-center justify-center transition-colors ${selectedServices.includes(srv) ? 'border-white bg-white' : 'border-[#182012]/30'}`}>
-                             {selectedServices.includes(srv) ? <div className="w-2.5 h-2.5 bg-olive-500 rounded-full" /> : null}
-                          </div>
-                          <span className="font-bold text-lg">{srv}</span>
-                        </button>
-                      ))}
-                    </div>
-                    {errors.services && <p className="text-red-400 mt-4 text-sm">{errors.services.message}</p>}
-                  </motion.div>
-                )}
-
-                {step === 2 && (
-                  <motion.div 
-                    key="step2"
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -20 }}
-                    className="flex-1"
-                  >
-                    <div className="mb-10">
-                       <h3 className="text-xl font-bold mb-5 text-[#182012]">When do you want to start?</h3>
-                       <div className="flex flex-wrap gap-3">
-                         {['ASAP', '1–3 Months', '3–6 Months', '6–12 Months', 'Just Exploring'].map((tl) => (
-                           <label key={tl} className={`px-6 py-3.5 rounded-full border cursor-pointer transition-all text-sm font-bold flex items-center justify-center text-center has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-olive-500/50 ${watch('timeline') === tl ? 'bg-olive-500 border-olive-500 text-white shadow-md ring-4 ring-olive-500/20' : 'bg-white/80 border-[#E4E4E4] text-[#182012] hover:border-olive-500/40 hover:bg-white mx-0'}`}>
-                             <input type="radio" value={tl} {...register('timeline')} className="sr-only" />
-                             {tl}
-                           </label>
-                         ))}
-                       </div>
-                    </div>
-
-                    <h3 className="text-xl font-bold mb-5 text-[#182012]">What is your estimated budget?</h3>
-                    <div className="grid grid-cols-1 gap-3.5">
-                      {['Under AED 10,000', 'AED 10,000 – 30,000', 'AED 30,000 – 100,000', 'AED 100,000+', 'Not Sure Yet'].map((bdg) => (
-                        <label key={bdg} className={`flex items-center gap-4 px-6 py-5 rounded-2xl border cursor-pointer transition-all has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-olive-500/50 ${watch('budget') === bdg ? 'bg-olive-500 border-olive-500 text-white shadow-md ring-4 ring-olive-500/20' : 'bg-white/80 border-[#E4E4E4] text-[#182012] hover:border-olive-500/40 hover:bg-white'}`}>
-                          <input type="radio" value={bdg} {...register('budget')} className="sr-only" />
-                          <div className={`w-5 h-5 rounded-full border flex-shrink-0 flex items-center justify-center transition-colors ${watch('budget') === bdg ? 'border-white bg-white' : 'border-[#182012]/30'}`}>
-                            {watch('budget') === bdg && <div className="w-2.5 h-2.5 bg-olive-500 rounded-full" />}
-                          </div>
-                          <span className="font-bold text-base">{bdg}</span>
-                        </label>
-                      ))}
-                    </div>
-                  </motion.div>
-                )}
-
-                {step === 3 && (
-                  <motion.div 
-                    key="step3"
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -20 }}
-                    className="flex-1"
-                  >
-                    {(() => {
-                      const nameError = errors.name && (touchedFields.name || submitAttempted);
-                      const emailError = errors.email && (touchedFields.email || submitAttempted);
-                      const companyError = errors.company && (touchedFields.company || submitAttempted);
-                      const messageError = errors.message && (touchedFields.message || submitAttempted);
-                      return (
-                        <>
-                          <h3 className="text-2xl font-bold mb-8 text-[#182012]">Tell us about yourself</h3>
-                          <div className="space-y-5">
-                            <div>
-                              <input 
-                                {...register('name')} 
-                                placeholder="Your Name *" 
-                                className={`w-full bg-white border rounded-2xl px-6 py-5 focus:outline-none focus:ring-4 transition-all placeholder:text-[#859177] text-[#182012] ${nameError ? 'border-red-500/50 focus:border-red-500 focus:ring-red-500/20' : 'border-[#E4E4E4] focus:border-olive-500 focus:ring-olive-500/20 hover:border-[#182012]/30'}`}
-                              />
-                              {nameError && <p className="text-red-400 mt-2 text-sm ml-2 font-medium">{errors.name.message}</p>}
-                            </div>
-                            <div>
-                              <input 
-                                {...register('email')} 
-                                placeholder="Work Email *" 
-                                className={`w-full bg-white border rounded-2xl px-6 py-5 focus:outline-none focus:ring-4 transition-all placeholder:text-[#859177] text-[#182012] ${emailError ? 'border-red-500/50 focus:border-red-500 focus:ring-red-500/20' : 'border-[#E4E4E4] focus:border-olive-500 focus:ring-olive-500/20 hover:border-[#182012]/30'}`}
-                              />
-                              {emailError && <p className="text-red-400 mt-2 text-sm ml-2 font-medium">{errors.email.message}</p>}
-                            </div>
-                            <div>
-                              <input 
-                                {...register('company')} 
-                                placeholder="Company Name (Optional)" 
-                                className={`w-full bg-white border rounded-2xl px-6 py-5 focus:outline-none focus:ring-4 transition-all placeholder:text-[#859177] text-[#182012] ${companyError ? 'border-red-500/50 focus:border-red-500 focus:ring-red-500/20' : 'border-[#E4E4E4] focus:border-olive-500 focus:ring-olive-500/20 hover:border-[#182012]/30'}`}
-                              />
-                              {companyError && <p className="text-red-400 mt-2 text-sm ml-2 font-medium">{errors.company.message}</p>}
-                            </div>
-                            <div>
-                              <textarea 
-                                {...register('message')} 
-                                placeholder="Project Details *" 
-                                rows={4}
-                                className={`w-full bg-white border rounded-2xl px-6 py-5 focus:outline-none focus:ring-4 transition-all placeholder:text-[#859177] resize-none text-[#182012] ${messageError ? 'border-red-500/50 focus:border-red-500 focus:ring-red-500/20' : 'border-[#E4E4E4] focus:border-olive-500 focus:ring-olive-500/20 hover:border-[#182012]/30'}`}
-                              />
-                              {messageError && <p className="text-red-400 mt-2 text-sm ml-2 font-medium">{errors.message.message}</p>}
-                            </div>
-                          </div>
-                        </>
-                      );
-                    })()}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              {/* Navigation Buttons */}
-              <div className="mt-12 flex items-center justify-between pt-8 border-t border-[#E4E4E4]">
-                 {step > 1 ? (
-                   <button type="button" onClick={prevStep} className="flex items-center gap-2 text-brand-white-70 hover:text-olive-500 font-bold p-2 -ml-2 rounded-lg hover:bg-[#182012]/5 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-olive-500/20">
-                     <ArrowLeft size={18} /> Back
-                   </button>
-                 ) : (
-                   <div /> // Spacer
-                 )}
-
-                 {step < 3 ? (
-                   <button 
-                    type="button" 
+          {/* Right Column (~60%) */}
+          <div className="lg:col-span-7">
+            <div className="bg-white border border-[#DDE3DC] rounded-xl p-6 sm:p-10">
+              {submitted ? (
+                <div className="py-12 text-center">
+                  <div className="w-12 h-12 rounded-full bg-[#E4EBDD] text-[#42633A] flex items-center justify-center mx-auto mb-4">
+                    <CheckCircle2 size={24} />
+                  </div>
+                  <h2 className="font-display font-bold text-2xl text-[#191D19] mb-2">
+                    {config.confirmationTitle}
+                  </h2>
+                  <p className="text-[#616860] text-sm max-w-md mx-auto mb-6">
+                    {config.confirmationMessage}
+                  </p>
+                  <button
+                    type="button"
                     onClick={() => {
-                      if (step === 1 && selectedServices.length === 0) return; // Basic manual validation
-                      nextStep();
-                    }} 
-                    disabled={step === 1 && selectedServices.length === 0}
-                    className="bg-[#182012] text-white px-8 py-3.5 sm:px-10 sm:py-4 rounded-full font-black flex items-center gap-2 hover:bg-olive-500 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-olive-500/50 text-base sm:text-lg shadow-lg hover:shadow-olive-500/20 hover:-translate-y-0.5 active:translate-y-0"
-                   >
-                     Continue <ArrowRight size={18} />
-                   </button>
-                 ) : (
-                   <button 
-                    type="submit" 
-                    disabled={isSubmitting}
-                    onClick={() => setSubmitAttempted(true)}
-                    className="bg-olive-500 text-white px-8 py-3.5 sm:px-10 sm:py-4 rounded-full font-black flex items-center gap-2 hover:bg-olive-400 transition-all disabled:opacity-75 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-white/50 text-base sm:text-lg shadow-lg hover:shadow-olive-500/30 hover:-translate-y-0.5 active:translate-y-0"
-                   >
-                     {isSubmitting ? (
-                       <>
-                         Processing <Loader2 size={18} className="animate-spin" />
-                       </>
-                     ) : (
-                       <>
-                         Submit Enquiry <ArrowRight size={18} />
-                       </>
-                     )}
-                   </button>
-                 )}
-              </div>
-            </form>
-          )}
-        </div>
+                      setSubmitted(false);
+                      setMessage('');
+                    }}
+                    className="text-sm font-semibold text-[#42633A] hover:text-[#10251B] cursor-pointer"
+                  >
+                    Send another enquiry
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} onFocus={handleFirstInteraction} className="space-y-5" noValidate>
+                  {/* Honeypot field */}
+                  <input
+                    type="text"
+                    name="website_url"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                    className="hidden"
+                    aria-hidden="true"
+                  />
 
-      </div>
-      <JsonLd data={contactPageSchema} />
-    </>
+                  {error && (
+                    <div role="alert" className="p-4 rounded-lg bg-red-50 border border-red-200 text-red-800 text-sm">
+                      {error}
+                    </div>
+                  )}
+
+                  {config.isProductEnquiry ? (
+                    <div className="p-4 rounded-lg bg-[#E4EBDD]/60 border border-[#DDE3DC] flex items-center justify-between gap-4">
+                      <div>
+                        <div className="text-xs font-mono uppercase tracking-wider text-[#42633A]">Selected Product</div>
+                        <div className="font-semibold text-sm text-[#10251B]">
+                          {config.productId === 'mints-erp' ? 'Mints ERP' : 'ShieldDesk'} — {config.type}
+                        </div>
+                      </div>
+                      <Link to="/contact" className="text-xs font-medium text-[#616860] hover:text-[#191D19] underline">
+                        Change enquiry type
+                      </Link>
+                    </div>
+                  ) : (
+                    <div>
+                      <label htmlFor="c-type" className="block text-sm font-medium text-[#191D19] mb-1.5">
+                        Enquiry type <span className="text-red-600">*</span>
+                      </label>
+                      <select
+                        id="c-type"
+                        value={enquiryType}
+                        onChange={(e) => setEnquiryType(e.target.value as EnquiryType)}
+                        className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                      >
+                        {SERVICE_OPTIONS.map((opt) => (
+                          <option key={opt} value={opt}>{opt}</option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                      <label htmlFor="c-name" className="block text-sm font-medium text-[#191D19] mb-1.5">
+                        Full name <span className="text-red-600">*</span>
+                      </label>
+                      <input
+                        id="c-name"
+                        type="text"
+                        required
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="c-email" className="block text-sm font-medium text-[#191D19] mb-1.5">
+                        Business email <span className="text-red-600">*</span>
+                      </label>
+                      <input
+                        id="c-email"
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                      />
+                    </div>
+                  </div>
+
+                  {config.isProductEnquiry ? (
+                    <>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                          <label htmlFor="c-company" className="block text-sm font-medium text-[#191D19] mb-1.5">
+                            Company name <span className="text-red-600">*</span>
+                          </label>
+                          <input
+                            id="c-company"
+                            type="text"
+                            required
+                            value={company}
+                            onChange={(e) => setCompany(e.target.value)}
+                            className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                          />
+                        </div>
+                        <div>
+                          <label htmlFor="c-country" className="block text-sm font-medium text-[#191D19] mb-1.5">
+                            Country
+                          </label>
+                          <input
+                            id="c-country"
+                            type="text"
+                            value={country}
+                            onChange={(e) => setCountry(e.target.value)}
+                            placeholder="e.g. United Arab Emirates"
+                            className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                          <label htmlFor="c-phone" className="block text-sm font-medium text-[#191D19] mb-1.5">
+                            Telephone number (optional)
+                          </label>
+                          <input
+                            id="c-phone"
+                            type="tel"
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
+                            className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                          />
+                        </div>
+                        {config.showOrganisationSize && (
+                          <div>
+                            <label htmlFor="c-orgsize" className="block text-sm font-medium text-[#191D19] mb-1.5">
+                              Organisation size (optional)
+                            </label>
+                            <select
+                              id="c-orgsize"
+                              value={orgSize}
+                              onChange={(e) => setOrgSize(e.target.value)}
+                              className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                            >
+                              <option value="">Select size</option>
+                              <option value="1-10">1–10 employees</option>
+                              <option value="11-50">11–50 employees</option>
+                              <option value="51-250">51–250 employees</option>
+                              <option value="250+">250+ employees</option>
+                            </select>
+                          </div>
+                        )}
+                      </div>
+
+                      {config.showPreferredDemoDate && (
+                        <div>
+                          <label htmlFor="c-date" className="block text-sm font-medium text-[#191D19] mb-1.5">
+                            Preferred demonstration date (optional)
+                          </label>
+                          <input
+                            id="c-date"
+                            type="date"
+                            value={preferredDate}
+                            onChange={(e) => setPreferredDate(e.target.value)}
+                            className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                          />
+                        </div>
+                      )}
+                    </>
+                  ) : null}
+
+                  <div>
+                    <label htmlFor="c-message" className="block text-sm font-medium text-[#191D19] mb-1.5">
+                      {config.isProductEnquiry ? 'Additional requirements (optional)' : 'Message'}{' '}
+                      {!config.isProductEnquiry && <span className="text-red-600">*</span>}
+                    </label>
+                    <textarea
+                      id="c-message"
+                      rows={4}
+                      required={!config.isProductEnquiry}
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder={
+                        config.isProductEnquiry
+                          ? 'Share team size, workflows or questions for the walkthrough.'
+                          : 'Briefly describe what you are looking to build, grow or secure.'
+                      }
+                      className="w-full p-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                    />
+                  </div>
+
+                  {/* Expandable Optional Project Brief for General Enquiries */}
+                  {!config.isProductEnquiry && (
+                    <div className="border border-[#DDE3DC] rounded-lg">
+                      <button
+                        type="button"
+                        onClick={() => setShowOptionalBrief(!showOptionalBrief)}
+                        aria-expanded={showOptionalBrief}
+                        className="w-full px-4 py-3 flex items-center justify-between text-sm font-medium text-[#191D19] hover:bg-[#F8F8F4] transition-colors cursor-pointer"
+                      >
+                        <span>Optional project details (company, telephone, budget, timeline)</span>
+                        {showOptionalBrief ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                      </button>
+                      {showOptionalBrief && (
+                        <div className="p-4 pt-2 border-t border-[#DDE3DC] grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div>
+                            <label htmlFor="c-opt-phone" className="block text-xs font-medium text-[#616860] mb-1">Telephone</label>
+                            <input
+                              id="c-opt-phone"
+                              type="tel"
+                              value={phone}
+                              onChange={(e) => setPhone(e.target.value)}
+                              className="w-full h-11 px-3 rounded-lg border border-[#DDE3DC] text-sm"
+                            />
+                          </div>
+                          <div>
+                            <label htmlFor="c-opt-company" className="block text-xs font-medium text-[#616860] mb-1">Company</label>
+                            <input
+                              id="c-opt-company"
+                              type="text"
+                              value={company}
+                              onChange={(e) => setCompany(e.target.value)}
+                              className="w-full h-11 px-3 rounded-lg border border-[#DDE3DC] text-sm"
+                            />
+                          </div>
+                          <div>
+                            <label htmlFor="c-opt-budget" className="block text-xs font-medium text-[#616860] mb-1">Estimated budget</label>
+                            <select
+                              id="c-opt-budget"
+                              value={budget}
+                              onChange={(e) => setBudget(e.target.value)}
+                              className="w-full h-11 px-3 rounded-lg border border-[#DDE3DC] bg-white text-sm"
+                            >
+                              <option value="">Select range</option>
+                              <option value="Under AED 25,000">Under AED 25,000</option>
+                              <option value="AED 25,000 - 75,000">AED 25,000 – 75,000</option>
+                              <option value="AED 75,000 - 200,000">AED 75,000 – 200,000</option>
+                              <option value="AED 200,000+">AED 200,000+</option>
+                            </select>
+                          </div>
+                          <div>
+                            <label htmlFor="c-opt-timeline" className="block text-xs font-medium text-[#616860] mb-1">Preferred timeline</label>
+                            <select
+                              id="c-opt-timeline"
+                              value={timeline}
+                              onChange={(e) => setTimeline(e.target.value)}
+                              className="w-full h-11 px-3 rounded-lg border border-[#DDE3DC] bg-white text-sm"
+                            >
+                              <option value="">Select timeline</option>
+                              <option value="Immediate (1-2 weeks)">Immediate (1–2 weeks)</option>
+                              <option value="1-2 months">1–2 months</option>
+                              <option value="Quarter / Flexible">This quarter / flexible</option>
+                            </select>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  <label className="flex items-start gap-3 text-sm text-[#616860] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={privacyAccepted}
+                      onChange={(e) => setPrivacyAccepted(e.target.checked)}
+                      className="mt-1 rounded border-[#DDE3DC] text-[#42633A] focus:ring-[#42633A]"
+                    />
+                    <span>
+                      I acknowledge the{' '}
+                      <Link to="/privacy-policy" className="underline text-[#191D19] hover:text-[#42633A]">
+                        Privacy Policy
+                      </Link>{' '}
+                      and consent to Mints Global using these details to respond to my enquiry.
+                    </span>
+                  </label>
+
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="w-full sm:w-auto px-8 h-12 rounded-lg bg-[#10251B] text-white font-semibold text-sm hover:bg-[#42633A] transition-colors disabled:opacity-50 inline-flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    {submitting && <Loader2 size={16} className="animate-spin" />}
+                    <span>{submitting ? 'Sending...' : config.isProductEnquiry ? config.heading : 'Send enquiry'}</span>
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

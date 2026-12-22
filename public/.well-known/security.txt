@@ -1,0 +1,5 @@
+Contact: mailto:info@mintsglobal.ae
+Canonical: https://www.mintsglobal.ae/.well-known/security.txt
+Policy: https://www.mintsglobal.ae/trust
+Preferred-Languages: en, ar
+Expires: 2027-12-31T23:59:59.000Z

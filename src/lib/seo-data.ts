@@ -1,6 +1,6 @@
 export const SEO_DATA = {
   home: {
-    en: { title: 'Best Digital Marketing Agency Dubai | Mints Global', description: 'Mints Global is Dubai\'s best digital marketing agency. We deliver ROI-driven marketing, software & cybersecurity solutions. Get a free consultation today!' },
+    en: { title: 'Mints Global | Software, Cybersecurity & Marketing Dubai', description: 'Mints Global delivers custom software, cybersecurity services and digital marketing for businesses in Dubai, across the UAE and international markets.' },
     ar: { title: 'مينتس جلوبال | وكالة التسويق الرقمي والبرمجيات والأمن السيبراني', description: 'وكالة رقمية عالمية مقرها دبي. خدمات التسويق الرقمي وتطوير البرمجيات والأمن السيبراني لعملاء في الإمارات وأوروبا والعالم.' },
     de: { title: 'Mints Global | Digitalagentur für Marketing, Software & Cybersicherheit', description: 'Globale Digitalagentur mit Sitz in Dubai. Marketing, Softwareentwicklung und Cybersicherheit für Unternehmen in den Emiraten, Europa und weltweit.' },
   },
@@ -25,19 +25,19 @@ export const SEO_DATA = {
     de: { title: 'Blog für Digital Marketing & Technologie | Mints Global', description: 'Expertenwissen zu digitalem Marketing, Softwareentwicklung und Cybersicherheit für global agierende Unternehmen.', keywords: 'digital marketing blog, cybersicherheit, softwareentwicklung blog' },
   },
   about: {
-    en: { title: 'About Mints Global | Premium Digital Agency Dubai', description: 'Learn about Mints Global — a Dubai-based digital agency serving UAE, GCC, Germany, and the UK with marketing, software, and cyber security expertise since 2020.' },
+    en: { title: 'About Mints Global | Technology & Creative Company Dubai', description: 'Learn about Mints Global — a Dubai-based technology, cybersecurity and digital marketing company serving the UAE, GCC, UK and Europe.' },
     ar: { title: 'عن مينتس جلوبال | وكالة رقمية متميزة في دبي', description: 'تعرف على مينتس جلوبال - وكالة رقمية مقرها دبي تخدم الإمارات والخليج وألمانيا والمملكة المتحدة.' },
     de: { title: 'Über Mints Global | Premium Digitalagentur Dubai', description: 'Erfahren Sie mehr über Mints Global — eine in Dubai ansässige Digitalagentur, die UAE, GCC, Deutschland und Großbritannien betreut.' },
   },
   contact: {
-    en: { title: 'Contact Mints Global | Start Your Digital Project Today', description: 'Get in touch with Mints Global. Contact us for digital marketing, software development, or cyber security projects. UAE: +971 502943916 | UK: +44 7899727950 | info@mintsglobal.ae' },
+    en: { title: 'Contact Mints Global | Dubai, UAE', description: 'Get in touch with Mints Global in Dubai for software engineering, cybersecurity or digital marketing. UAE: +971 50 294 3916 | UK: +44 7899 727950 | info@mintsglobal.ae' },
     ar: { title: 'تواصل مع مينتس جلوبال | ابدأ مشروعك الرقمي اليوم', description: 'تواصل مع مينتس جلوبال. اتصل بنا لمشاريع التسويق الرقمي أو تطوير البرمجيات أو الأمن السيبراني.' },
     de: { title: 'Kontakt | Starten Sie Ihr digitales Projekt | Mints Global', description: 'Nehmen Sie Kontakt mit Mints Global auf. Wir beraten Sie zu Digital Marketing, Softwareentwicklung und Cybersicherheit. info@mintsglobal.ae' },
   },
   services: {
     en: { 
-      title: 'Digital Services | Marketing, Software, Security | Mints Global', 
-      description: 'Explore Mints Global’s full spectrum of digital services in Dubai: data-driven SEO & performance marketing, custom enterprise software development, and military-grade cyber security solutions.',
+      title: 'Services | Software, Cybersecurity & Marketing | Mints Global', 
+      description: 'Explore Mints Global services in Dubai: software engineering, cybersecurity assessments and digital marketing.',
       canonicalUrl: 'https://www.mintsglobal.ae/services'
     },
     ar: { 
@@ -52,7 +52,7 @@ export const SEO_DATA = {
     },
   },
   portfolio: {
-    en: { title: 'Our Work | Case Studies | Mints Global', description: 'Explore our selected portfolio of digital marketing campaigns, secure platforms, and software solutions.' },
+    en: { title: 'Client Projects & Case Studies | Mints Global', description: 'Explore selected branding, software engineering and photography projects delivered by Mints Global.' },
     ar: { title: 'أعمالنا | دراسات الحالة | مينتس جلوبال', description: 'استكشف محفظتنا المختارة من حملات التسويق الرقمي والمنصات الآمنة وحلول البرمجيات.' },
     de: { title: 'Unsere Arbeit | Fallstudien | Mints Global', description: 'Entdecken Sie unser ausgewähltes Portfolio an Online-Marketing-Kampagnen, sicheren Plattformen und Softwarelösungen.' },
   },

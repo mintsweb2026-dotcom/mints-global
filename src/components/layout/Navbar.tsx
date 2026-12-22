@@ -291,7 +291,7 @@ export function Navbar({
                   </Link>
                   <Link to="/products/shielddesk" onClick={() => setOpenMenu(null)} className="block p-2.5 rounded-lg hover:bg-[#F8F8F4] transition-colors">
                     <div className="font-semibold text-sm text-[#191D19]">ShieldDesk</div>
-                    <div className="text-xs text-[#616860]">Vulnerability & remediation workflow platform</div>
+                    <div className="text-xs text-[#616860]">Autonomous SOC &amp; remediation platform</div>
                   </Link>
                   <a href="https://portfolio.mintsglobal.tech/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-2.5 rounded-lg hover:bg-[#F8F8F4] transition-colors">
                     <div>

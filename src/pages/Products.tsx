@@ -40,10 +40,10 @@ export function Products() {
               </div>
               <h2 className="font-display font-bold text-3xl text-[#191D19] mb-3">Mints ERP</h2>
               <p className="text-[#616860] leading-relaxed mb-6">
-                Business management platform unifying human resources, sales CRM, finance, project tracking, corporate communication, helpdesk and role-based access.
+                Enterprise resource planning command centre uniting HR &amp; attendance, CRM pipelines, Gantt project timelines, finance treasury, automated workflows and RBAC governance.
               </p>
               <ul className="grid grid-cols-2 gap-2.5 text-sm text-[#191D19] mb-8">
-                {['Human resources', 'Sales CRM', 'Finance', 'Project management', 'Helpdesk', 'Document management'].map((item) => (
+                {['HR & live attendance', 'CRM pipeline Kanban', 'Finance & PDF invoicing', 'Projects & Gantt charts', 'Workflow automation', 'Helpdesk & Cloud Drive'].map((item) => (
                   <li key={item} className="flex items-center gap-2">
                     <Check size={15} className="text-[#42633A]" /> {item}
                   </li>
@@ -69,10 +69,10 @@ export function Products() {
               </div>
               <h2 className="font-display font-bold text-3xl text-[#191D19] mb-3">ShieldDesk</h2>
               <p className="text-[#616860] leading-relaxed mb-6">
-                Vulnerability management and remediation verification workspace supporting risk prioritisation, approval workflows, audit trails and policy controls.
+                AI-assisted Security Operations Centre (SOC) and remediation platform to detect threats, investigate incidents, contain endpoints and verify compliance evidence.
               </p>
               <ul className="grid grid-cols-2 gap-2.5 text-sm text-[#191D19] mb-8">
-                {['Vulnerability management', 'Evidence-based remediation', 'Risk prioritisation', 'Approval workflows', 'Retest verification', 'Audit trails'].map((item) => (
+                {['Incident triage & AI copilot', 'Endpoint fleet & mTLS PKI', 'Native YARA threat engine', 'Dual-custody approvals', 'Trivy & Gitleaks scanning', 'Compliance evidence vault'].map((item) => (
                   <li key={item} className="flex items-center gap-2">
                     <Check size={15} className="text-[#42633A]" /> {item}
                   </li>

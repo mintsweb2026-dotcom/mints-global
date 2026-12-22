@@ -5,36 +5,69 @@ import { SEO } from '../components/SEO';
 import { trackEvent } from '../lib/analytics';
 
 const WORKFLOW_STEPS = [
-  'Security finding',
-  'Risk prioritisation',
-  'Remediation proposal',
-  'Approval',
-  'Remediation',
-  'Verification',
-  'Evidence & closure',
+  'Telemetry & finding ingestion',
+  'Risk & attack-path prioritisation',
+  '3-horizon remediation plan',
+  'Dual-custody & MFA approval',
+  'Signed execution',
+  'Physical state verification',
+  'Merkle-hashed closure',
 ];
 
 const CAPABILITIES = [
-  { name: 'Vulnerability Management', desc: 'Centralised tracking of findings across web applications, APIs and cloud infrastructure.' },
-  { name: 'Evidence-Based Remediation', desc: 'Attachment of remediation proof and engineering notes prior to finding closure.' },
-  { name: 'Risk Prioritisation', desc: 'Severity and business-context triage so engineering teams address critical exposures first.' },
-  { name: 'Approval Workflows', desc: 'Controlled sign-off and exception tracking with clear ownership.' },
-  { name: 'Remediation Verification', desc: 'Dedicated retest workflow to confirm fixes before closing findings.' },
-  { name: 'Audit Trails & Policy Controls', desc: 'Timestamped change history supporting internal governance and compliance reviews.' },
+  {
+    name: 'Security Operations & Incident Workspace',
+    desc: 'Correlates alerts across CrowdStrike Falcon, Microsoft Defender and Wazuh with severity classification, attack timelines and AI-assisted investigation.',
+  },
+  {
+    name: 'Fleet Management & Endpoint PKI',
+    desc: 'Manages mTLS X.509 certificate lifecycles, universal Go agents for Windows and Linux, host isolation and cryptographically signed command dispatch.',
+  },
+  {
+    name: 'Native YARA Threat Engine',
+    desc: 'Runs a sandboxed YARA rule compiler, custom syntax validator and streaming telemetry match monitor for malware detection.',
+  },
+  {
+    name: '3-Horizon Remediation Governance',
+    desc: 'Separates immediate containment, short-term patching and long-term hardening with 4-tier human approvals, separation of duties and TOTP MFA gates.',
+  },
+  {
+    name: 'Continuous Compliance & Evidence Vault',
+    desc: 'Maps technical evidence to ISO 27001:2022, SOC 2 Type II, NIST CSF 2.0, HIPAA and PCI-DSS v4.0 using SHA-256 Merkle hash-chain audit ledgers.',
+  },
+  {
+    name: 'Vulnerability & Secret Scanning',
+    desc: 'Integrates container, dependency and secret scanning (Trivy and Gitleaks) alongside executive Cyber Posture Index and MTTD/MTTR reporting.',
+  },
+];
+
+const ARCHITECTURE_ITEMS = [
+  {
+    title: 'Multi-Tenant Isolation & RBAC',
+    body: 'PostgreSQL Row-Level Security (RLS), 6-tier role-based access control, SAML 2.0 / OIDC single sign-on and SCIM 2.0 provisioning.',
+  },
+  {
+    title: 'Prove Before You Act',
+    body: 'Remediation actions enforce verification checks and automated rollback if physical host state fails post-execution validation.',
+  },
+  {
+    title: 'Controlled Pilot Deployment',
+    body: 'Available as a cloud-hosted pilot or isolated single-tenant deployment tailored to GDPR and UAE PDPL data residency requirements.',
+  },
 ];
 
 const FAQS = [
   {
     q: 'What is ShieldDesk?',
-    a: 'ShieldDesk is Mints Global’s vulnerability management and remediation verification platform, built to track security findings from discovery through retest closure.',
+    a: 'ShieldDesk is Mints Global’s evidence-driven Security Operations Centre (SOC) and remediation platform, built to detect threats, investigate incidents, contain endpoints and verify compliance from one interface.',
   },
   {
-    q: 'Who is ShieldDesk designed for?',
-    a: 'It is designed for engineering, DevOps and security teams that need clear remediation ownership, approval trails and verification records without spreadsheet sprawl.',
+    q: 'Which telemetry and security tools does ShieldDesk integrate with?',
+    a: 'It supports telemetry and scanning integrations including CrowdStrike Falcon, Microsoft Defender, Wazuh, Trivy, Gitleaks and native YARA rulesets.',
   },
   {
     q: 'How can an organisation request access?',
-    a: 'ShieldDesk is currently offered through controlled early access and guided demonstrations. Submit an early-access request and our security team will follow up.',
+    a: 'ShieldDesk is currently offered for controlled enterprise pilots and guided demonstrations. Submit an early-access request and our security team will follow up.',
   },
 ];
 
@@ -57,8 +90,8 @@ export function ShieldDesk() {
   return (
     <div className="w-full bg-white text-[#191D19]">
       <SEO
-        title="ShieldDesk | Vulnerability & Remediation Management"
-        description="ShieldDesk helps security and engineering teams manage vulnerabilities, evidence-based remediation, approval workflows and retest verification."
+        title="ShieldDesk | Autonomous SOC & Remediation Platform"
+        description="ShieldDesk helps security teams detect threats, investigate incidents, contain attacks and verify compliance evidence from a single web interface."
         canonical="/products/shielddesk"
         rawTitle={true}
       />
@@ -67,14 +100,14 @@ export function ShieldDesk() {
       <section className="max-w-[1440px] mx-auto px-5 md:px-[5vw] py-16 md:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
-            <span className="inline-block text-xs font-mono uppercase tracking-widest px-3 py-1 rounded bg-[#F8F8F4] border border-[#DDE3DC] text-[#616860] font-semibold mb-5">
-              Security Operations · Early Access
+            <span className="inline-block text-xs font-mono uppercase tracking-widest px-3 py-1 rounded bg-[#E4EBDD] text-[#10251B] font-semibold mb-5">
+              Security Operations · Controlled Pilot
             </span>
             <h1 className="font-display font-bold text-4xl md:text-6xl text-[#191D19] tracking-tight mb-5 leading-[1.05]">
               ShieldDesk
             </h1>
             <p className="text-lg text-[#616860] leading-relaxed mb-8">
-              A vulnerability management and remediation verification workspace built to bridge security assessments and engineering delivery without spreadsheet sprawl.
+              An AI-assisted Security Operations Centre (SOC) and remediation platform that helps security teams detect threats, investigate incidents, contain endpoints and maintain verifiable compliance records from one interface.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -116,7 +149,7 @@ export function ShieldDesk() {
       {/* Remediation Lifecycle */}
       <section className="py-16 bg-[#F8F8F4] border-y border-[#DDE3DC]">
         <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
-          <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Workflow</p>
+          <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Prove Before You Act</p>
           <h2 className="font-display font-bold text-3xl text-[#191D19] mb-8">Remediation Lifecycle</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
             {WORKFLOW_STEPS.map((step, idx) => (
@@ -132,12 +165,12 @@ export function ShieldDesk() {
       {/* Core Capabilities */}
       <section className="py-16 md:py-24 bg-white border-b border-[#DDE3DC]">
         <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
-          <h2 className="font-display font-bold text-3xl md:text-4xl text-[#191D19] mb-10">Core Capabilities</h2>
+          <h2 className="font-display font-bold text-3xl md:text-4xl text-[#191D19] mb-10">Platform Capabilities</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {CAPABILITIES.map((c) => (
               <div key={c.name} className="bg-[#F8F8F4] border border-[#DDE3DC] rounded-xl p-6">
                 <div className="flex items-center gap-2 mb-2">
-                  <Check size={16} className="text-[#42633A]" />
+                  <Check size={16} className="text-[#42633A] shrink-0" />
                   <h3 className="font-display font-bold text-lg text-[#191D19]">{c.name}</h3>
                 </div>
                 <p className="text-sm text-[#616860] leading-relaxed">{c.desc}</p>
@@ -147,13 +180,25 @@ export function ShieldDesk() {
         </div>
       </section>
 
-      {/* FAQ */}
+      {/* Architecture & Governance */}
       <section className="py-16 bg-[#F8F8F4] border-b border-[#DDE3DC]">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw] grid grid-cols-1 md:grid-cols-3 gap-6">
+          {ARCHITECTURE_ITEMS.map((item) => (
+            <div key={item.title} className="bg-white border border-[#DDE3DC] rounded-xl p-6">
+              <h3 className="font-display font-bold text-lg text-[#191D19] mb-2">{item.title}</h3>
+              <p className="text-sm text-[#616860] leading-relaxed">{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-16 bg-white border-b border-[#DDE3DC]">
         <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
           <h2 className="font-display font-bold text-3xl text-[#191D19] mb-8">Frequently Asked Questions</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {FAQS.map((item) => (
-              <div key={item.q} className="bg-white border border-[#DDE3DC] rounded-xl p-6">
+              <div key={item.q} className="bg-[#F8F8F4] border border-[#DDE3DC] rounded-xl p-6">
                 <h3 className="font-display font-bold text-base text-[#191D19] mb-2">{item.q}</h3>
                 <p className="text-sm text-[#616860] leading-relaxed">{item.a}</p>
               </div>

@@ -49,6 +49,7 @@ const staticRoutes = [
   { url: '/products/shielddesk/early-access', changefreq: 'monthly', priority: 0.7 },
   { url: '/products/shielddesk/request-demo', changefreq: 'monthly', priority: 0.7 },
   { url: '/trust', changefreq: 'monthly', priority: 0.6 },
+  { url: '/europe-services', changefreq: 'monthly', priority: 0.8 },
   { url: '/europe-services/software-development', changefreq: 'monthly', priority: 0.7 },
   { url: '/europe-services/digital-marketing', changefreq: 'monthly', priority: 0.7 },
   { url: '/europe-services/cyber-security', changefreq: 'monthly', priority: 0.7 },

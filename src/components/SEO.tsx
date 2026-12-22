@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router-dom';
 
 interface SEOProps {
   title: string;
@@ -49,18 +50,20 @@ export function SEO({
   rawTitle = false,
 }: SEOProps) {
   const { i18n } = useTranslation();
+  const { pathname } = useLocation();
   const lang = i18n.language; // 'en' | 'ar' | 'de'
 
+  const effectiveCanonical = canonical !== undefined ? canonical : pathname;
   let cleanCanonical = '';
-  if (canonical && canonical !== '/') {
-    if (canonical.startsWith('http://') || canonical.startsWith('https://')) {
+  if (effectiveCanonical && effectiveCanonical !== '/') {
+    if (effectiveCanonical.startsWith('http://') || effectiveCanonical.startsWith('https://')) {
       try {
-        cleanCanonical = new URL(canonical).pathname;
+        cleanCanonical = new URL(effectiveCanonical).pathname;
       } catch {
-        cleanCanonical = canonical.replace(/^https?:\/\/[^\/]+/, '');
+        cleanCanonical = effectiveCanonical.replace(/^https?:\/\/[^\/]+/, '');
       }
     } else {
-      cleanCanonical = canonical.startsWith('/') ? canonical : `/${canonical}`;
+      cleanCanonical = effectiveCanonical.startsWith('/') ? effectiveCanonical : `/${effectiveCanonical}`;
     }
   }
   const langQuery = lang && lang !== 'en' ? `?lang=${lang}` : '';

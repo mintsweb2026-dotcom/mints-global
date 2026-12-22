@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { ChevronDown, ChevronUp, X } from 'lucide-react';
 
 export function CookieBanner() {
+  const bannerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [showPreferences, setShowPreferences] = useState(false);
   const [preferences, setPreferences] = useState({
@@ -57,10 +58,30 @@ export function CookieBanner() {
     setPreferences((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
+  useEffect(() => {
+    if (!isVisible || !bannerRef.current) {
+      document.documentElement.style.setProperty('--cookie-banner-height', '0px');
+      return;
+    }
+    const el = bannerRef.current;
+    const update = () => {
+      document.documentElement.style.setProperty('--cookie-banner-height', `${el.offsetHeight}px`);
+    };
+    update();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      document.documentElement.style.setProperty('--cookie-banner-height', '0px');
+    };
+  }, [isVisible, showPreferences]);
+
   if (!isVisible) return null;
 
   return (
     <div
+      ref={bannerRef}
       role="region"
       aria-label="Cookie preferences"
       className="fixed bottom-0 inset-x-0 md:bottom-5 md:left-auto md:right-5 md:w-[400px] bg-white border-t md:border border-[#DDE3DC] md:rounded-xl px-4 py-3.5 md:p-5 shadow-lg z-[45] font-sans"

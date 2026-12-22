@@ -71,7 +71,26 @@ async function runPrerender() {
     try {
       let { html, helmet } = render(route);
 
-      const headContent = helmet || '';
+      // React 19 hoists <title>, <meta>, and <link> into html during renderToString.
+      // Extract them into <head> so there are no duplicate tags and #root matches hydrateRoot().
+      // Note: Do NOT extract <script type="application/ld+json"> because Helmet manages JsonLd separately.
+      const extractedHeadTags = [];
+      const headTagPatterns = [
+        /<title[^>]*>[\s\S]*?<\/title>/gi,
+        /<meta[^>]*name="(?:description|keywords|robots|twitter:[^"]+)"[^>]*\/?>/gi,
+        /<meta[^>]*property="og:[^"]+"[^>]*\/?>/gi,
+        /<link[^>]*rel="(?:canonical|alternate)"[^>]*\/?>/gi,
+      ];
+
+      for (const pattern of headTagPatterns) {
+        const matches = html.match(pattern) || [];
+        for (const tag of matches) {
+          extractedHeadTags.push(tag);
+          html = html.replace(tag, '');
+        }
+      }
+
+      const headContent = [...extractedHeadTags, helmet || ''].filter(Boolean).join('\n');
 
       // Replace app-html placeholder
       let pageHtml = template.includes('<!--app-html-->')

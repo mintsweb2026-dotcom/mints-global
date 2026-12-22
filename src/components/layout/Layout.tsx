@@ -119,12 +119,38 @@ export function Layout() {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  // Resolve language preference deterministically post-hydration (prevents React #418 on ?lang=ar / ?lang=de)
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const urlLang = params.get('lang');
+    let storedLang: string | null = null;
+    try {
+      storedLang = localStorage.getItem('i18nextLng');
+    } catch {
+      storedLang = null;
+    }
+    const target =
+      urlLang && ['en', 'ar', 'de'].includes(urlLang)
+        ? urlLang
+        : storedLang && ['en', 'ar', 'de'].includes(storedLang)
+          ? storedLang
+          : null;
+    if (target && target !== i18n.language) {
+      i18n.changeLanguage(target);
+    }
+  }, [location.search, i18n]);
+
   // RTL / LTR direction based on language
   useEffect(() => {
     const dir = i18n.language === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.dir = dir;
     document.body.dir = dir;
     document.documentElement.lang = i18n.language;
+    if (i18n.language === 'ar') {
+      document.body.classList.add('font-arabic');
+    } else {
+      document.body.classList.remove('font-arabic');
+    }
   }, [i18n.language]);
 
   // Close mobile menu and scroll to top on route change
@@ -134,7 +160,7 @@ export function Layout() {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen relative flex flex-col selection:bg-olive-500 selection:text-white">
+    <div className="min-h-screen relative flex flex-col selection:bg-olive-500 selection:text-white pb-[var(--cookie-banner-height,0px)] md:pb-0">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#10251B] focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"

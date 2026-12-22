@@ -78,38 +78,38 @@ export function Home() {
             loading="eager"
             decoding="async"
             fetchPriority="high"
-            className="hero-img-responsive w-full h-full object-cover object-[58%_14%] sm:object-[54%_20%] md:object-center pointer-events-none"
+            className="hero-img-responsive w-full h-full object-cover object-[58%_8%] sm:object-[54%_20%] md:object-center pointer-events-none"
           />
-          <div className="absolute inset-x-0 top-0 h-24 md:h-28 bg-gradient-to-b from-[#0B100D]/75 to-transparent pointer-events-none" />
-          <div className="absolute inset-x-0 bottom-0 h-[66%] md:h-[56%] bg-gradient-to-t from-[#0B100D] via-[#0B100D]/80 to-transparent pointer-events-none" />
+          <div className="absolute inset-x-0 top-0 h-20 md:h-28 bg-gradient-to-b from-[#0B100D]/75 to-transparent pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-[62%] md:h-[56%] bg-gradient-to-t from-[#0B100D] via-[#0B100D]/85 to-transparent pointer-events-none" />
         </div>
 
-        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-5 md:px-[5vw] pb-8 sm:pb-12 md:pb-16 pt-20 sm:pt-28">
+        <div className="hero-content-responsive relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-5 md:px-[5vw] pb-6 sm:pb-12 md:pb-16 pt-20 sm:pt-28">
           <div className="max-w-3xl">
-            <p className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] text-[#E4EBDD] mb-2.5 sm:mb-4">
-              Dubai, UAE · Technology &amp; Digital Services
+            <p className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] text-[#E4EBDD] mb-2 sm:mb-4">
+              {t('hero.eyebrow', 'Dubai, UAE · Technology & Digital Services')}
             </p>
-            <h1 className="font-display font-bold text-white text-[clamp(1.75rem,5.2vw,5.25rem)] leading-[1.06] tracking-[-0.025em] mb-3 sm:mb-5">
-              <span className="block sm:whitespace-nowrap">We build software.</span>
-              <span className="block sm:whitespace-nowrap">Grow brands.</span>
-              <span className="block sm:whitespace-nowrap">Secure businesses.</span>
+            <h1 className="hero-h1-responsive font-display font-bold text-white text-[clamp(1.5rem,5.2vw,5.25rem)] leading-[1.06] tracking-[-0.025em] mb-2.5 sm:mb-5">
+              <span className="block sm:whitespace-nowrap">{t('hero.h1Line1', 'We build software.')}</span>
+              <span className="block sm:whitespace-nowrap">{t('hero.h1Line2', 'Grow brands.')}</span>
+              <span className="block sm:whitespace-nowrap">{t('hero.h1Line3', 'Secure businesses.')}</span>
             </h1>
-            <p className="text-[#E4EBDD]/90 text-[15px] sm:text-base md:text-lg leading-relaxed max-w-[600px] mb-5 sm:mb-8">
-              Mints Global brings software engineers, cybersecurity specialists and creative teams together to help businesses across the UAE and international markets.
+            <p className="hero-subtitle-responsive text-[#E4EBDD]/90 text-[14px] sm:text-base md:text-lg leading-relaxed max-w-[600px] mb-4 sm:mb-8">
+              {t('hero.subtitle', 'Mints Global brings software engineers, cybersecurity specialists and creative teams together to help businesses across the UAE and international markets.')}
             </p>
             <div data-primary-cta className="grid grid-cols-1 min-[400px]:flex min-[400px]:flex-wrap items-center gap-3 sm:gap-4">
               <Link
                 to="/work"
                 className="w-full min-[400px]:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 min-h-[48px] md:h-14 rounded-lg bg-[#42633A] text-white font-semibold text-sm md:text-base hover:bg-[#687A3B] transition-colors whitespace-nowrap"
               >
-                <span>Explore our work</span>
+                <span>{t('hero.exploreWork', 'Explore our work')}</span>
                 <ArrowRight size={17} />
               </Link>
               <Link
                 to="/contact"
                 className="w-full min-[400px]:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 min-h-[48px] md:h-14 rounded-lg bg-white/10 backdrop-blur-sm border border-white/25 text-white font-semibold text-sm md:text-base hover:bg-white hover:text-[#10251B] transition-colors whitespace-nowrap"
               >
-                <span>Talk to our team</span>
+                <span>{t('hero.talkToTeam', 'Talk to our team')}</span>
               </Link>
             </div>
           </div>
@@ -117,17 +117,17 @@ export function Home() {
       </section>
 
       {/* 02. SELECTED CLIENT WORK */}
-      <section className="py-16 md:py-28 bg-white border-b border-[#DDE3DC]">
+      <section className="py-10 md:py-24 bg-white border-b border-[#DDE3DC]">
         <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
             <div>
               <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Portfolio</p>
               <h2 className="font-display font-bold text-[clamp(2rem,4vw,3.5rem)] leading-[1.08] text-[#191D19]">
-                Selected work
+                {t('home.selectedWork', 'Selected work')}
               </h2>
             </div>
             <p className="text-[#616860] text-base md:text-lg max-w-md">
-              A selection of branding, software and digital projects delivered by our team.
+              {t('home.selectedWorkDesc', 'A selection of branding, software and digital projects delivered by our team.')}
             </p>
           </div>
 
@@ -246,7 +246,7 @@ export function Home() {
               to="/work"
               className="inline-flex items-center gap-2 px-6 h-12 rounded-lg border border-[#10251B] text-[#10251B] font-semibold text-sm hover:bg-[#10251B] hover:text-white transition-colors"
             >
-              <span>View all work</span>
+              <span>{t('home.viewAllWork', 'View all work')}</span>
               <ArrowRight size={16} />
             </Link>
           </div>
@@ -254,12 +254,12 @@ export function Home() {
       </section>
 
       {/* 03. CORE EXPERTISE (Three Alternating Editorial Sections) */}
-      <section className="py-16 md:py-28 bg-[#F8F8F4] border-b border-[#DDE3DC]">
+      <section className="py-10 md:py-24 bg-[#F8F8F4] border-b border-[#DDE3DC]">
         <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
           <div className="max-w-2xl mb-14 md:mb-20">
             <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Our expertise</p>
             <h2 className="font-display font-bold text-[clamp(2rem,4vw,3.5rem)] leading-[1.08] text-[#191D19]">
-              What we do
+              {t('home.whatWeDo', 'What we do')}
             </h2>
           </div>
 
@@ -367,13 +367,13 @@ export function Home() {
       </section>
 
       {/* 04. MINTS GLOBAL PRODUCTS */}
-      <section className="py-16 md:py-28 bg-white border-b border-[#DDE3DC]">
+      <section className="py-10 md:py-24 bg-white border-b border-[#DDE3DC]">
         <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Software Platforms</p>
               <h2 className="font-display font-bold text-[clamp(2rem,4vw,3.5rem)] leading-[1.08] text-[#191D19]">
-                Products built by Mints Global
+                {t('home.productsTitle', 'Products built by Mints Global')}
               </h2>
             </div>
             <Link to="/products" className="text-sm font-semibold text-[#10251B] hover:text-[#42633A] inline-flex items-center gap-2">
@@ -466,13 +466,13 @@ export function Home() {
       </section>
 
       {/* 05. WHY MINTS GLOBAL */}
-      <section className="py-16 md:py-28 bg-[#10251B] text-white">
+      <section className="py-10 md:py-24 bg-[#10251B] text-white">
         <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-5">
               <p className="text-xs font-mono uppercase tracking-widest text-[#A5BD79] mb-3">Why Mints Global</p>
               <h2 className="font-display font-bold text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] text-white mb-5">
-                One team responsible for your project
+                {t('home.whyTitle', 'One team responsible for your project')}
               </h2>
               <p className="text-[#E4EBDD]/80 text-base leading-relaxed">
                 Most organisations split creative agencies, software vendors and security consultants across disconnected contracts. We align all three under shared technical standards.
@@ -508,12 +508,12 @@ export function Home() {
       </section>
 
       {/* 06. SELECTED CLIENT RESULTS & TRUSTED BRANDS */}
-      <section className="py-16 md:py-24 bg-[#F8F8F4] border-b border-[#DDE3DC]">
+      <section className="py-10 md:py-20 bg-[#F8F8F4] border-b border-[#DDE3DC]">
         <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
           <div className="mb-12">
             <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Selected Client Results</p>
             <h2 className="font-display font-bold text-3xl md:text-4xl text-[#191D19]">
-              Client results
+              {t('home.resultsTitle', 'Client results')}
             </h2>
           </div>
 
@@ -576,12 +576,12 @@ export function Home() {
       </section>
 
       {/* 07. MEET THE TEAM */}
-      <section className="py-16 md:py-24 bg-white border-b border-[#DDE3DC]">
+      <section className="py-10 md:py-20 bg-white border-b border-[#DDE3DC]">
         <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Leadership</p>
-              <h2 className="font-display font-bold text-3xl md:text-4xl text-[#191D19]">Meet the team</h2>
+              <h2 className="font-display font-bold text-3xl md:text-4xl text-[#191D19]">{t('home.teamTitle', 'Meet the team')}</h2>
             </div>
             <Link to="/about" className="text-sm font-semibold text-[#10251B] hover:text-[#42633A] inline-flex items-center gap-2">
               About Mints Global <ArrowRight size={15} />
@@ -634,12 +634,12 @@ export function Home() {
       </section>
 
       {/* 08. CLIENT TESTIMONIALS */}
-      <section className="py-16 md:py-24 bg-[#F8F8F4] border-b border-[#DDE3DC]">
+      <section className="py-10 md:py-20 bg-[#F8F8F4] border-b border-[#DDE3DC]">
         <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
               <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Client Feedback</p>
-              <h2 className="font-display font-bold text-3xl md:text-4xl text-[#191D19]">What clients say</h2>
+              <h2 className="font-display font-bold text-3xl md:text-4xl text-[#191D19]">{t('home.testimonialsTitle', 'What clients say')}</h2>
             </div>
             <div className="flex items-center gap-3">
               <button
@@ -679,11 +679,11 @@ export function Home() {
       </section>
 
       {/* 09. INTERNATIONAL PRESENCE */}
-      <section className="py-16 md:py-24 bg-white border-b border-[#DDE3DC]">
+      <section className="py-10 md:py-20 bg-white border-b border-[#DDE3DC]">
         <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
           <div className="max-w-2xl mb-12">
             <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Regional Coverage</p>
-            <h2 className="font-display font-bold text-3xl md:text-4xl text-[#191D19] mb-4">International presence</h2>
+            <h2 className="font-display font-bold text-3xl md:text-4xl text-[#191D19] mb-4">{t('home.presenceTitle', 'International presence')}</h2>
             <p className="text-[#616860] text-base">
               Headquartered in Dubai with dedicated engineering and consulting delivery across the Middle East and Europe.
             </p>
@@ -738,12 +738,12 @@ export function Home() {
       </section>
 
       {/* 10. LATEST INSIGHTS */}
-      <section className="py-16 md:py-24 bg-[#F8F8F4] border-b border-[#DDE3DC]">
+      <section className="py-10 md:py-20 bg-[#F8F8F4] border-b border-[#DDE3DC]">
         <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Insights</p>
-              <h2 className="font-display font-bold text-3xl md:text-4xl text-[#191D19]">Latest articles</h2>
+              <h2 className="font-display font-bold text-3xl md:text-4xl text-[#191D19]">{t('home.insightsTitle', 'Latest articles')}</h2>
             </div>
             <Link to="/blog" className="text-sm font-semibold text-[#10251B] hover:text-[#42633A] inline-flex items-center gap-2">
               All insights <ArrowRight size={15} />
@@ -787,16 +787,16 @@ export function Home() {
       </section>
 
       {/* 11. FINAL CONTACT SECTION */}
-      <section className="py-16 md:py-28 bg-white">
+      <section className="py-10 md:py-24 bg-white">
         <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
           <div className="bg-[#10251B] text-white rounded-xl p-8 md:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7">
               <p className="text-xs font-mono uppercase tracking-widest text-[#A5BD79] mb-3">Get in touch</p>
               <h2 className="font-display font-bold text-[clamp(2rem,4vw,3.5rem)] leading-[1.08] text-white mb-4">
-                Tell us about your project
+                {t('home.contactTitle', 'Tell us about your project')}
               </h2>
               <p className="text-[#E4EBDD]/85 text-base md:text-lg max-w-2xl">
-                Speak directly with our Dubai engineering, marketing or cybersecurity team about scope, timelines and next steps.
+                {t('home.contactSubtitle', 'Speak directly with our Dubai engineering, marketing or cybersecurity team about scope, timelines and next steps.')}
               </p>
             </div>
             <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">

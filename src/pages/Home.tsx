@@ -399,10 +399,10 @@ export function Home() {
                 </div>
                 <h3 className="font-display font-bold text-2xl md:text-3xl text-[#191D19] mb-3">Mints ERP</h3>
                 <p className="text-[#616860] text-base leading-relaxed mb-6">
-                  An integrated business management platform bringing human resources, sales CRM, finance, project tracking, helpdesk and role-based access into one operational workspace.
+                  An enterprise resource planning command centre bringing HR &amp; attendance, CRM pipelines, Gantt project tracking, finance treasury, workflow automation and RBAC governance into one workspace.
                 </p>
                 <ul className="grid grid-cols-2 gap-2.5 text-sm text-[#191D19] mb-8">
-                  {['Human resources', 'Sales CRM', 'Finance & invoicing', 'Project management', 'Document management', 'Role-based access'].map((feat) => (
+                  {['HR & timesheet matrix', 'CRM pipeline Kanban', 'Finance & PDF invoicing', 'Projects & Gantt charts', 'Workflow automation', 'Helpdesk & Cloud Drive'].map((feat) => (
                     <li key={feat} className="flex items-center gap-2">
                       <Check size={15} className="text-[#42633A] shrink-0" />
                       <span>{feat}</span>
@@ -435,10 +435,10 @@ export function Home() {
                 </div>
                 <h3 className="font-display font-bold text-2xl md:text-3xl text-[#191D19] mb-3">ShieldDesk</h3>
                 <p className="text-[#616860] text-base leading-relaxed mb-6">
-                  Structured vulnerability management and evidence-based remediation tracking designed for engineering and security teams managing findings, approvals and retest verification.
+                  An AI-assisted Security Operations Centre (SOC) and remediation platform that helps security teams detect threats, investigate incidents, contain attacks and prove compliance.
                 </p>
                 <ul className="grid grid-cols-2 gap-2.5 text-sm text-[#191D19] mb-8">
-                  {['Vulnerability tracking', 'Risk prioritisation', 'Approval workflows', 'Remediation verification', 'Audit trails', 'Policy controls'].map((feat) => (
+                  {['Incident workspace', 'Endpoint fleet & PKI', 'Native YARA engine', 'Dual-custody approvals', 'Compliance evidence vault', 'Trivy & Gitleaks scanning'].map((feat) => (
                     <li key={feat} className="flex items-center gap-2">
                       <Check size={15} className="text-[#42633A] shrink-0" />
                       <span>{feat}</span>

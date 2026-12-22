@@ -5,26 +5,26 @@ import { SEO } from '../components/SEO';
 import { trackEvent } from '../lib/analytics';
 
 const MODULES = [
-  { name: 'Human Resources', desc: 'Employee records, attendance, leave workflows and onboarding.' },
-  { name: 'Sales CRM', desc: 'Lead pipelines, account tracking, quotations and follow-up tasks.' },
-  { name: 'Finance', desc: 'Invoicing, expense tracking and financial reporting.' },
-  { name: 'Project & Task Management', desc: 'Milestones, task assignments, time tracking and delivery visibility.' },
-  { name: 'Business Automation', desc: 'Approval routing, notifications and recurring operational triggers.' },
-  { name: 'Corporate Communication', desc: 'Internal announcements and team collaboration channels.' },
-  { name: 'Helpdesk', desc: 'Internal and client ticket intake, assignment and resolution tracking.' },
-  { name: 'Document Management', desc: 'Centralised document storage with folder permissions.' },
-  { name: 'Role-Based Access', desc: 'Granular permission controls aligned to organisational roles.' },
+  { name: 'Human Resources & Attendance', desc: 'Employee directory, org tree, real-time clock-in/out, weekly timesheet matrix and leave planner.' },
+  { name: 'Sales CRM & Client Portal', desc: 'Visual deal pipeline Kanban, lead-to-quotation tracking and dedicated external client portal.' },
+  { name: 'Projects & Gantt Timelines', desc: 'Multi-day Gantt charts, capacity heatmaps, task boards and live time tracking.' },
+  { name: 'Finance Treasury & Invoicing', desc: 'Client billing suite, invoice ledger, expense tracking and downloadable PDF invoices.' },
+  { name: 'Automated Workflow Builder', desc: 'Conditional approval rules and automated webhook alerts for leave, attendance and onboarding.' },
+  { name: 'IT/HR Helpdesk & Mail Room', desc: 'Support ticketing Kanban and internal corporate memo client.' },
+  { name: 'Corporate Chat & Cloud Drive', desc: 'Department chat rooms and RBAC-protected document explorer.' },
+  { name: 'Global Command Palette', desc: 'Keyboard-first Ctrl+K workspace navigation with Olive Dark and Sage Light themes.' },
+  { name: 'Security & Audit Trails', desc: 'Role-based access control (RBAC), server-side token verification and admin audit logs.' },
 ];
 
 const WORKFLOWS = [
-  'Lead to quotation',
-  'Quotation to invoice',
-  'Employee onboarding',
-  'Leave approval',
-  'Project creation and assignment',
-  'Expense management',
-  'Helpdesk ticket handling',
-  'Role-based access management',
+  'Lead to quotation pipeline',
+  'Quotation to PDF invoice',
+  'Employee onboarding & org tree',
+  'Live attendance & timesheet matrix',
+  'Project Gantt & capacity planning',
+  'Conditional approval workflows',
+  'IT/HR helpdesk ticket Kanban',
+  'RBAC Cloud Drive & audit trails',
 ];
 
 const FAQS = [
@@ -72,13 +72,13 @@ export function MintsERP() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
             <span className="inline-block text-xs font-mono uppercase tracking-widest px-3 py-1 rounded bg-[#E4EBDD] text-[#10251B] font-semibold mb-5">
-              Live Platform · erp.mintsglobal.ae
+              Active Production · erp.mintsglobal.ae
             </span>
             <h1 className="font-display font-bold text-4xl md:text-6xl text-[#191D19] tracking-tight mb-5 leading-[1.05]">
               Mints ERP
             </h1>
             <p className="text-lg text-[#616860] leading-relaxed mb-8">
-              An integrated business management platform that brings human resources, sales CRM, finance, project delivery, helpdesk and document control into one workspace.
+              An integrated enterprise resource planning command centre uniting HR, attendance, CRM pipelines, Gantt project tracking, finance treasury, automated workflows and RBAC governance.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link

@@ -54,6 +54,67 @@ import { EmergencyResponse } from './pages/EmergencyResponse';
 
 const AdminPanel = lazy(() => import('./pages/AdminPanel').then(m => ({ default: m.AdminPanel })));
 
+// ─── Shared Route Tree (mounted at /, /ar, and /de) ─────────────────────────
+function renderChildRoutes() {
+  return (
+    <>
+      <Route index element={<Home />} />
+      <Route path="about" element={<About />} />
+      <Route path="services" element={<Services />} />
+      <Route path="digital-marketing" element={<DigitalMarketing />} />
+      <Route path="digital-marketing/seo" element={<SeoOptimization />} />
+      <Route path="digital-marketing/smm" element={<SocialMediaMarketing />} />
+      <Route path="digital-marketing/performance-marketing" element={<PerformanceMarketing />} />
+      <Route path="digital-marketing/branding" element={<BrandStrategy />} />
+      <Route path="digital-marketing/video-production" element={<VideoProduction />} />
+      <Route path="digital-marketing/photography-graphics" element={<PhotographyGraphics />} />
+
+      <Route path="software-development" element={<SoftwareDevelopment />} />
+      <Route path="software-development/web-apps" element={<WebApps />} />
+      <Route path="software-development/mobile-apps" element={<MobileApps />} />
+      <Route path="software-development/website-development" element={<WebsiteDevelopment />} />
+      <Route path="software-development/erp-solutions" element={<ERPSolutions />} />
+      <Route path="software-development/crm-development" element={<CRMDevelopment />} />
+      <Route path="software-development/ecommerce" element={<Ecommerce />} />
+
+      <Route path="cyber-security" element={<CyberSecurity />} />
+      <Route path="cyber-security/offensive-security" element={<OffensiveSecurity />} />
+      <Route path="cyber-security/incident-response" element={<IncidentResponse />} />
+      <Route path="cyber-security/managed-advisory" element={<ManagedAdvisory />} />
+      <Route path="cyber-security/compliance-grc" element={<ComplianceGRC />} />
+      <Route path="cyber-security/cloud-security" element={<CloudSecurity />} />
+      <Route path="cyber-security/ot-iot-security" element={<OTIoTSecurity />} />
+      <Route path="cyber-security/emergency-response" element={<EmergencyResponse />} />
+
+      <Route path="products" element={<Products />} />
+      <Route path="products/mints-erp" element={<MintsERP />} />
+      <Route path="products/mints-erp/request-demo" element={<Contact initialEnquiryType="Mints ERP Demo" />} />
+      <Route path="products/shielddesk" element={<ShieldDesk />} />
+      <Route path="products/shielddesk/early-access" element={<Contact initialEnquiryType="ShieldDesk Early Access" />} />
+      <Route path="products/shielddesk/request-demo" element={<Contact initialEnquiryType="ShieldDesk Demo" />} />
+      <Route path="trust" element={<TrustCentre />} />
+      <Route path="security" element={<TrustCentre />} />
+
+      <Route path="europe-services" element={<EuropeServices />} />
+      <Route path="europe-services/software-development" element={<SoftwareDevelopmentEurope />} />
+      <Route path="europe-services/digital-marketing" element={<DigitalMarketingEurope />} />
+      <Route path="europe-services/cyber-security" element={<CyberSecurityEurope />} />
+
+      <Route path="privacy-policy" element={<PrivacyPolicy />} />
+      <Route path="terms-of-service" element={<Terms />} />
+      <Route path="impressum" element={<Impressum />} />
+
+      <Route path="work" element={<Work />} />
+      <Route path="work/:id" element={<ProjectDetail />} />
+      <Route path="blog" element={<Blog />} />
+      <Route path="blog/:slug" element={<BlogPost />} />
+      <Route path="contact" element={<Contact />} />
+      <Route path="admin" element={<AdminPanel />} />
+      <Route path="*" element={<NotFound />} />
+    </>
+  );
+}
+
 // ─── Page transition animation ────────────────────────────────────────────────
 function AnimatedOutlet() {
   const location = useLocation();
@@ -69,61 +130,9 @@ function AnimatedOutlet() {
       >
         <Suspense fallback={<PageSkeleton />}>
           <Routes location={location}>
-            <Route path="/" element={<Layout />}>
-              <Route index element={<Home />} />
-              <Route path="about" element={<About />} />
-              <Route path="services" element={<Services />} />
-              <Route path="digital-marketing" element={<DigitalMarketing />} />
-              <Route path="digital-marketing/seo" element={<SeoOptimization />} />
-              <Route path="digital-marketing/smm" element={<SocialMediaMarketing />} />
-              <Route path="digital-marketing/performance-marketing" element={<PerformanceMarketing />} />
-              <Route path="digital-marketing/branding" element={<BrandStrategy />} />
-              <Route path="digital-marketing/video-production" element={<VideoProduction />} />
-              <Route path="digital-marketing/photography-graphics" element={<PhotographyGraphics />} />
-
-              <Route path="software-development" element={<SoftwareDevelopment />} />
-              <Route path="software-development/web-apps" element={<WebApps />} />
-              <Route path="software-development/mobile-apps" element={<MobileApps />} />
-              <Route path="software-development/website-development" element={<WebsiteDevelopment />} />
-              <Route path="software-development/erp-solutions" element={<ERPSolutions />} />
-              <Route path="software-development/crm-development" element={<CRMDevelopment />} />
-              <Route path="software-development/ecommerce" element={<Ecommerce />} />
-
-              <Route path="cyber-security" element={<CyberSecurity />} />
-              <Route path="cyber-security/offensive-security" element={<OffensiveSecurity />} />
-              <Route path="cyber-security/incident-response" element={<IncidentResponse />} />
-              <Route path="cyber-security/managed-advisory" element={<ManagedAdvisory />} />
-              <Route path="cyber-security/compliance-grc" element={<ComplianceGRC />} />
-              <Route path="cyber-security/cloud-security" element={<CloudSecurity />} />
-              <Route path="cyber-security/ot-iot-security" element={<OTIoTSecurity />} />
-              <Route path="cyber-security/emergency-response" element={<EmergencyResponse />} />
-
-              <Route path="products" element={<Products />} />
-              <Route path="products/mints-erp" element={<MintsERP />} />
-              <Route path="products/mints-erp/request-demo" element={<Contact initialEnquiryType="Mints ERP Demo" />} />
-              <Route path="products/shielddesk" element={<ShieldDesk />} />
-              <Route path="products/shielddesk/early-access" element={<Contact initialEnquiryType="ShieldDesk Early Access" />} />
-              <Route path="products/shielddesk/request-demo" element={<Contact initialEnquiryType="ShieldDesk Demo" />} />
-              <Route path="trust" element={<TrustCentre />} />
-              <Route path="security" element={<TrustCentre />} />
-
-              <Route path="europe-services" element={<EuropeServices />} />
-              <Route path="europe-services/software-development" element={<SoftwareDevelopmentEurope />} />
-              <Route path="europe-services/digital-marketing" element={<DigitalMarketingEurope />} />
-              <Route path="europe-services/cyber-security" element={<CyberSecurityEurope />} />
-
-              <Route path="privacy-policy" element={<PrivacyPolicy />} />
-              <Route path="terms-of-service" element={<Terms />} />
-              <Route path="impressum" element={<Impressum />} />
-
-              <Route path="work" element={<Work />} />
-              <Route path="work/:id" element={<ProjectDetail />} />
-              <Route path="blog" element={<Blog />} />
-              <Route path="blog/:slug" element={<BlogPost />} />
-              <Route path="contact" element={<Contact />} />
-              <Route path="admin" element={<AdminPanel />} />
-              <Route path="*" element={<NotFound />} />
-            </Route>
+            <Route path="/" element={<Layout />}>{renderChildRoutes()}</Route>
+            <Route path="/ar" element={<Layout />}>{renderChildRoutes()}</Route>
+            <Route path="/de" element={<Layout />}>{renderChildRoutes()}</Route>
           </Routes>
         </Suspense>
       </motion.div>

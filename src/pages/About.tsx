@@ -20,37 +20,7 @@ export function About() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
-        "@id": "https://www.mintsglobal.ae/#organization",
-        "name": "Mints Global",
-        "url": "https://www.mintsglobal.ae/",
-        "logo": "https://www.mintsglobal.ae/images/logo.png",
-        "description": "Mints Global is a Dubai-based digital agency delivering cyber security, ROI-driven digital marketing, and enterprise software development for businesses across the UAE and Europe.",
-        "foundingLocation": {
-          "@type": "Place",
-          "address": "Dubai, United Arab Emirates"
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Dubai",
-          "addressCountry": "AE"
-        },
-        "sameAs": [
-          "https://www.linkedin.com/company/mintsglobal",
-          "https://www.instagram.com/mintsglobal",
-          "https://www.facebook.com/mintsglobal"
-        ],
-        "knowsAbout": [
-          "Cyber Security",
-          "Digital Marketing",
-          "Performance Marketing",
-          "Search Engine Optimization",
-          "Enterprise Software Development",
-          "Branding and Graphic Design"
-        ]
-      },
-      {
-        "@type": "WebPage",
+        "@type": "AboutPage",
         "@id": "https://www.mintsglobal.ae/about#webpage",
         "url": "https://www.mintsglobal.ae/about",
         "name": "About Mints Global | Digital Agency in Dubai",
@@ -178,7 +148,7 @@ export function About() {
       </section>
 
       {/* Team Section */}
-      <section className="py-24 max-w-7xl mx-auto px-6 lg:px-8 w-full">
+      <section id="leadership" tabIndex={-1} className="py-24 max-w-7xl mx-auto px-6 lg:px-8 w-full scroll-mt-28 focus:outline-none">
         <div className="text-center mb-16">
           <span className="text-olive-500 text-sm font-bold tracking-widest uppercase block mb-4">{t('about.team.badge')}</span>
           <h2 className="font-display text-4xl md:text-5xl font-black uppercase">

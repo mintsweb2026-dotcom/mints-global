@@ -2,7 +2,7 @@ import { ArrowRight, Search, TrendingUp, Share2, Target, Video, Image as ImageIc
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SEO } from '../components/SEO';
-import { buildFaqSchema, organizationSchema } from '../lib/schema-helpers';
+import { buildFaqSchema } from '../lib/schema-helpers';
 import { SEO_DATA } from '../lib/seo-data';
 import { JsonLd } from '../components/JsonLd';
 import { ServicesAccordion } from '../components/ServicesAccordion';
@@ -10,11 +10,11 @@ import { WhyUsSection } from '../components/common/WhyUsSection';
 
 const subServices = [
   { icon: Search, name: "SEO & Content Strategy", desc: "Climb search rankings organically with high-intent keywords and authoritative content.", link: "/digital-marketing/seo" },
-  { icon: TrendingUp, name: "Performance Marketing", desc: "Data-driven PPC and media buying campaigns optimized for maximum ROI.", link: "/contact" },
+  { icon: TrendingUp, name: "Performance Marketing", desc: "Data-driven PPC and media buying campaigns optimized for maximum ROI.", link: "/digital-marketing/performance-marketing" },
   { icon: Share2, name: "Social Media Management", desc: "Build loyal communities and brand resonance across all major social platforms.", link: "/digital-marketing/smm" },
-  { icon: Target, name: "Brand Strategy", desc: "Define your voice, positioning, and visual identity to stand out in crowded markets.", link: "/contact" },
-  { icon: Video, name: "Video Production", desc: "High-quality video assets for ads, explainers, and corporate communications.", link: "/contact" },
-  { icon: ImageIcon, name: "Photography & Graphics", desc: "Stunning visuals and creative assets that capture attention and drive action.", link: "/contact" }
+  { icon: Target, name: "Brand Strategy", desc: "Define your voice, positioning, and visual identity to stand out in crowded markets.", link: "/digital-marketing/branding" },
+  { icon: Video, name: "Video Production", desc: "High-quality video assets for ads, explainers, and corporate communications.", link: "/digital-marketing/video-production" },
+  { icon: ImageIcon, name: "Photography & Graphics", desc: "Stunning visuals and creative assets that capture attention and drive action.", link: "/digital-marketing/photography-graphics" }
 ];
 
 const faqs = [
@@ -26,7 +26,6 @@ const faqs = [
 const digitalMarketingSchema = {
   "@context": "https://schema.org",
   "@graph": [
-    organizationSchema,
     {
       "@type": "Service",
       "@id": "https://www.mintsglobal.ae/digital-marketing#service",
@@ -87,7 +86,7 @@ export function DigitalMarketing() {
         <p className="text-brand-white-70 max-w-2xl text-lg md:text-xl font-medium leading-relaxed mb-10">
           Data-driven strategies that amplify your brand resonance, capture high-intent audiences, and deliver measurable ROI.
         </p>
-        <Link to="/contact" className="inline-flex bg-olive-500 text-white px-8 py-4 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-olive-400 transition-colors items-center gap-2">
+        <Link to="/contact?service=Digital+Marketing" className="inline-flex bg-olive-500 text-white px-8 py-4 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-olive-400 transition-colors items-center gap-2">
           Get a Free Audit <ArrowRight size={18} />
         </Link>
       </section>
@@ -102,8 +101,8 @@ export function DigitalMarketing() {
                 <srv.icon className="text-olive-500 mb-6" size={36} strokeWidth={1.5} />
                 <h3 className="text-xl font-display font-bold mb-3 group-hover:text-olive-500 transition-colors">{srv.name}</h3>
                 <p className="text-brand-white-70 text-sm leading-relaxed mb-8">{srv.desc}</p>
-                <Link to={srv.link} aria-label={`Learn more about ${srv.name}`} className="text-sm font-bold flex items-center gap-2 hover:text-olive-500 transition-colors uppercase tracking-wider">
-                  Learn More <ArrowRight size={16} />
+                <Link to={srv.link} aria-label={`Explore ${srv.name}`} className="text-sm font-bold flex items-center gap-2 hover:text-olive-500 transition-colors uppercase tracking-wider">
+                  Explore {srv.name} <ArrowRight size={16} />
                 </Link>
               </div>
             ))}

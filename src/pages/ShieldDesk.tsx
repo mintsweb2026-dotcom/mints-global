@@ -3,7 +3,21 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Shield, Maximize2, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SEO } from '../components/SEO';
+import { JsonLd } from '../components/JsonLd';
 import { trackEvent } from '../lib/analytics';
+
+const shieldDeskSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  '@id': 'https://www.mintsglobal.ae/products/shielddesk#software',
+  name: 'ShieldDesk',
+  applicationCategory: 'SecurityApplication',
+  operatingSystem: 'Web',
+  url: 'https://www.mintsglobal.ae/products/shielddesk',
+  description: 'AI-assisted Security Operations Centre (SOC) and evidence-driven vulnerability remediation platform.',
+  author: { '@id': 'https://www.mintsglobal.ae/#organization' },
+  publisher: { '@id': 'https://www.mintsglobal.ae/#organization' },
+};
 
 const WORKFLOW_STEPS = [
   'Telemetry & finding ingestion',
@@ -97,6 +111,7 @@ export function ShieldDesk() {
         canonical="/products/shielddesk"
         rawTitle={true}
       />
+      <JsonLd data={shieldDeskSchema} />
 
       {/* Hero */}
       <section className="max-w-[1440px] mx-auto px-5 md:px-[5vw] py-16 md:py-24">

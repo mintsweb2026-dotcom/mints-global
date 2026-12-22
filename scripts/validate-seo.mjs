@@ -95,23 +95,48 @@ function main() {
 
     const canonicalHrefMatch = canonicals[0]?.match(/href="([^"]+)"/i);
     const canonicalHref = canonicalHrefMatch ? canonicalHrefMatch[1] : '';
-    const expectedCanonical = route === '/' ? 'https://www.mintsglobal.ae' : `https://www.mintsglobal.ae${route}`;
-    if (canonicalHref && canonicalHref !== expectedCanonical && route !== '/products/mints-erp/request-demo' && route !== '/products/shielddesk/early-access' && route !== '/products/shielddesk/request-demo') {
+    const expectedCanonical = route === '/' ? 'https://www.mintsglobal.ae/' : `https://www.mintsglobal.ae${route}`;
+    if (route !== '/' && canonicalHref && canonicalHref !== expectedCanonical && route !== '/products/mints-erp/request-demo' && route !== '/products/shielddesk/early-access' && route !== '/products/shielddesk/request-demo') {
       // Check canonical does not accidentally point to homepage on internal routes
       if (canonicalHref === 'https://www.mintsglobal.ae' || canonicalHref === 'https://www.mintsglobal.ae/') {
         errors.push(`canonicalPointsToHome=${canonicalHref}`);
+      } else {
+        errors.push(`canonicalMismatch=${canonicalHref} (expected ${expectedCanonical})`);
       }
     }
 
     let jsonLdValid = true;
+    const seenIds = new Set();
+    let orgCount = 0;
+    let localBizCount = 0;
     for (const block of jsonLdMatches) {
       const inner = block.replace(/<script[^>]*>|<\/script>/gi, '').trim();
+      if (/Best Digital Marketing Agency/i.test(inner)) {
+        errors.push('PromotionalNameInJsonLd');
+      }
       try {
-        JSON.parse(inner);
+        const parsed = JSON.parse(inner);
+        const nodes = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+        for (const node of nodes) {
+          if (!node || typeof node !== 'object') continue;
+          const id = node['@id'];
+          if (id) {
+            if (seenIds.has(id)) errors.push(`DuplicateJsonLdId=${id}`);
+            seenIds.add(id);
+          }
+          const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
+          if (types.includes('Organization') && node['@id'] === 'https://www.mintsglobal.ae/#organization') orgCount++;
+          if (types.includes('LocalBusiness') && node['@id'] === 'https://www.mintsglobal.ae/#localbusiness') localBizCount++;
+        }
       } catch {
         jsonLdValid = false;
         errors.push('Invalid JSON-LD');
       }
+    }
+    if (orgCount > 1) errors.push(`DuplicateOrganization=${orgCount}`);
+    if (localBizCount > 1) errors.push(`DuplicateLocalBusiness=${localBizCount}`);
+    if (/rel="preload"[^>]*hero-digital-agency-dubai/i.test(html)) {
+      errors.push('UnusedLegacyHeroPreload');
     }
 
     const ok = errors.length === 0;

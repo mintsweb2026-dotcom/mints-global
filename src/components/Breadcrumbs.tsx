@@ -6,6 +6,7 @@ import { motion } from 'motion/react';
 import { getPostBySlug } from '../data/posts';
 import { projects as staticProjects, getProjectSlug } from '../data/projects';
 import { JsonLd } from './JsonLd';
+import { buildLocalizedPath, normalizeCanonicalUrl, stripLanguagePrefix, SupportedLang } from '../lib/url-normalizer';
 
 const ROUTE_LABELS: Record<string, string> = {
   'mints-erp': 'Mints ERP',
@@ -34,10 +35,12 @@ const ROUTE_LABELS: Record<string, string> = {
 
 export function Breadcrumbs() {
   const location = useLocation();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [postTitle, setPostTitle] = useState<string | null>(null);
+  const lang = ((['en', 'ar', 'de'].includes(i18n.language) ? i18n.language : 'en') as SupportedLang);
 
-  const paths = location.pathname.split('/').filter((p) => p !== '');
+  const cleanPathname = stripLanguagePrefix(location.pathname);
+  const paths = cleanPathname.split('/').filter((p) => p !== '');
 
   useEffect(() => {
     const fetchTitle = async () => {
@@ -54,7 +57,7 @@ export function Breadcrumbs() {
   }, [location.pathname]);
 
   // Don't show breadcrumbs on home page
-  if (location.pathname === '/') {
+  if (cleanPathname === '/') {
     return null;
   }
 
@@ -71,7 +74,11 @@ export function Breadcrumbs() {
       if (matchedProject) return matchedProject.title;
     }
 
-    const mapped = ROUTE_LABELS[path.toLowerCase()];
+    const lower = path.toLowerCase();
+    const mapped = ROUTE_LABELS[lower];
+    const bcKey = `breadcrumbs.${lower}`;
+    const bcTranslated = t(bcKey);
+    if (bcTranslated !== bcKey) return bcTranslated;
     if (mapped) return mapped;
 
     const translationKey = `nav.${path.replace(/-/g, '')}`;
@@ -84,18 +91,20 @@ export function Breadcrumbs() {
       .join(' ');
   };
 
+  const homeLabel = t('breadcrumbs.home', 'Home');
+
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.mintsglobal.ae/" },
+      { "@type": "ListItem", "position": 1, "name": homeLabel, "item": normalizeCanonicalUrl('/', lang) },
       ...paths.map((path, index) => {
         const routeTo = `/${paths.slice(0, index + 1).join('/')}`;
         return {
           "@type": "ListItem",
           position: index + 2,
           name: formatPath(path, index, paths),
-          item: `https://www.mintsglobal.ae${routeTo}/`
+          item: normalizeCanonicalUrl(routeTo, lang)
         };
       })
     ]
@@ -113,9 +122,9 @@ export function Breadcrumbs() {
         >
           <ol className="flex items-center space-x-2 sm:space-x-3 w-full min-w-0 overflow-x-auto no-scrollbar py-0.5">
             <li className="flex-shrink-0">
-              <Link to="/" className="flex items-center text-[#5A644D] hover:text-olive-500 transition-colors">
+              <Link to={buildLocalizedPath('/', lang)} className="flex items-center text-[#5A644D] hover:text-olive-500 transition-colors">
                 <Home size={16} className="mr-1 sm:mr-1.5" />
-                <span className="sr-only">Home</span>
+                <span className="sr-only">{homeLabel}</span>
               </Link>
             </li>
             

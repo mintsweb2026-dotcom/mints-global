@@ -1,6 +1,6 @@
 export const SEO_DATA = {
   home: {
-    en: { title: 'Mints Global | Software, Cybersecurity & Marketing Dubai', description: 'Mints Global delivers custom software, cybersecurity services and digital marketing for businesses in Dubai, across the UAE and international markets.' },
+    en: { title: 'Mints Global | Cybersecurity, Software Development & ERP', description: 'Mints Global provides cybersecurity, custom software development, ERP solutions and digital marketing services for businesses across international markets.' },
     ar: { title: 'مينتس جلوبال | وكالة التسويق الرقمي والبرمجيات والأمن السيبراني', description: 'وكالة رقمية عالمية مقرها دبي. خدمات التسويق الرقمي وتطوير البرمجيات والأمن السيبراني لعملاء في الإمارات وأوروبا والعالم.' },
     de: { title: 'Mints Global | Digitalagentur für Marketing, Software & Cybersicherheit', description: 'Globale Digitalagentur mit Sitz in Dubai. Marketing, Softwareentwicklung und Cybersicherheit für Unternehmen in den Emiraten, Europa und weltweit.' },
   },

@@ -1,16 +1,16 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Calendar, User, Phone, MessageCircle, ShieldAlert, Check } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { SEO_DATA } from '../lib/seo-data';
-import { JsonLd } from '../components/JsonLd';
 import { SafeImage } from '../components/SafeImage';
 import { useWorks } from '../hooks/useWorks';
 import { getProjectSlug } from '../data/projects';
 import { getPosts, BlogPost, STATIC_POSTS } from '../data/posts';
 import { getOptimizedUrl } from './Portfolio';
-import { organizationSchema, professionalServiceSchema, localBusinessSchema } from '../lib/schema-helpers';
+import { trackEvent } from '../lib/analytics';
 
 export function Home() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
@@ -61,9 +61,9 @@ export function Home() {
         ogImage={lang === 'en' ? 'https://www.mintsglobal.ae/images/og-mintsglobal-1200x630.jpg' : undefined}
         twitterImage={lang === 'en' ? 'https://www.mintsglobal.ae/images/twitter-mintsglobal-1200x628.jpg' : undefined}
       />
-      <JsonLd data={organizationSchema} />
-      <JsonLd data={localBusinessSchema} />
-      <JsonLd data={professionalServiceSchema} />
+      <Helmet>
+        <link rel="preload" as="image" href="/web-1.webp" fetchPriority="high" />
+      </Helmet>
 
       {/* 01. ASTRONAUT HERO (Preserved Original Artwork & Green Atmosphere) */}
       <section className="hero-section-responsive relative w-full min-h-[540px] sm:min-h-[640px] h-[100dvh] max-h-[920px] overflow-hidden bg-[#0B100D] flex items-end">
@@ -81,7 +81,7 @@ export function Home() {
             className="hero-img-responsive w-full h-full object-cover object-[58%_8%] sm:object-[54%_20%] md:object-center pointer-events-none"
           />
           <div className="absolute inset-x-0 top-0 h-20 md:h-28 bg-gradient-to-b from-[#0B100D]/75 to-transparent pointer-events-none" />
-          <div className="absolute inset-x-0 bottom-0 h-[62%] md:h-[56%] bg-gradient-to-t from-[#0B100D] via-[#0B100D]/85 to-transparent pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-[66%] md:h-[56%] bg-gradient-to-t from-[#0B100D] via-[#0B100D]/90 to-transparent pointer-events-none" />
         </div>
 
         <div className="hero-content-responsive relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-5 md:px-[5vw] pb-[calc(1.25rem+var(--cookie-banner-height,0px))] md:pb-16 pt-20 sm:pt-28">
@@ -100,6 +100,7 @@ export function Home() {
             <div data-primary-cta className="grid grid-cols-1 min-[400px]:flex min-[400px]:flex-wrap items-center gap-3 sm:gap-4">
               <Link
                 to="/work"
+                onClick={() => trackEvent('hero_primary_cta_clicked', { cta: 'explore_work', lang })}
                 className="w-full min-[400px]:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 min-h-[48px] md:h-14 rounded-lg bg-[#42633A] text-white font-semibold text-sm md:text-base hover:bg-[#687A3B] transition-colors whitespace-nowrap"
               >
                 <span>{t('hero.exploreWork', 'Explore our work')}</span>
@@ -107,6 +108,7 @@ export function Home() {
               </Link>
               <Link
                 to="/contact"
+                onClick={() => trackEvent('hero_secondary_cta_clicked', { cta: 'talk_to_team', lang })}
                 className="w-full min-[400px]:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 min-h-[48px] md:h-14 rounded-lg bg-white/10 backdrop-blur-sm border border-white/25 text-white font-semibold text-sm md:text-base hover:bg-white hover:text-[#10251B] transition-colors whitespace-nowrap"
               >
                 <span>{t('hero.talkToTeam', 'Talk to our team')}</span>
@@ -117,22 +119,22 @@ export function Home() {
       </section>
 
       {/* 02. SELECTED CLIENT WORK */}
-      <section className="py-10 md:py-24 bg-white border-b border-[#DDE3DC]">
-        <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
+      <section className="py-8 md:py-22 bg-white border-b border-[#DDE3DC]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-5 md:px-[5vw]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 mb-7 md:mb-14">
             <div>
-              <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Portfolio</p>
-              <h2 className="font-display font-bold text-[clamp(2rem,4vw,3.5rem)] leading-[1.08] text-[#191D19]">
+              <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-2">{t('homeExtra.portfolioEyebrow', 'Portfolio')}</p>
+              <h2 className="font-display font-bold text-[clamp(1.85rem,4vw,3.5rem)] leading-[1.08] text-[#191D19]">
                 {t('home.selectedWork', 'Selected work')}
               </h2>
             </div>
-            <p className="text-[#616860] text-base md:text-lg max-w-md">
+            <p className="text-[#616860] text-sm md:text-lg max-w-md">
               {t('home.selectedWorkDesc', 'A selection of branding, software and digital projects delivered by our team.')}
             </p>
           </div>
 
           {selectedWorks.length > 0 && (
-            <div className="space-y-8 md:space-y-12">
+            <div className="space-y-5 md:space-y-10">
               {/* Featured Lead Project */}
               {selectedWorks[0] && (
                 <Link
@@ -254,16 +256,16 @@ export function Home() {
       </section>
 
       {/* 03. CORE EXPERTISE (Three Alternating Editorial Sections) */}
-      <section className="py-10 md:py-24 bg-[#F8F8F4] border-b border-[#DDE3DC]">
-        <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
-          <div className="max-w-2xl mb-14 md:mb-20">
-            <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Our expertise</p>
-            <h2 className="font-display font-bold text-[clamp(2rem,4vw,3.5rem)] leading-[1.08] text-[#191D19]">
+      <section className="py-8 md:py-22 bg-[#F8F8F4] border-b border-[#DDE3DC]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-5 md:px-[5vw]">
+          <div className="max-w-2xl mb-8 md:mb-16">
+            <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-2">{t('homeExtra.expertiseEyebrow', 'Our expertise')}</p>
+            <h2 className="font-display font-bold text-[clamp(1.85rem,4vw,3.5rem)] leading-[1.08] text-[#191D19]">
               {t('home.whatWeDo', 'What we do')}
             </h2>
           </div>
 
-          <div className="space-y-10 md:space-y-20">
+          <div className="space-y-8 md:space-y-16">
             {/* Digital Marketing & Creative */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-center">
               <div className="lg:col-span-6 aspect-[16/9] md:aspect-[16/11] rounded-xl overflow-hidden border border-[#DDE3DC] bg-white">
@@ -367,22 +369,22 @@ export function Home() {
       </section>
 
       {/* 04. MINTS GLOBAL PRODUCTS */}
-      <section className="py-10 md:py-24 bg-white border-b border-[#DDE3DC]">
-        <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <section className="py-8 md:py-22 bg-white border-b border-[#DDE3DC]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-5 md:px-[5vw]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 mb-7 md:mb-12">
             <div>
-              <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Software Platforms</p>
-              <h2 className="font-display font-bold text-[clamp(2rem,4vw,3.5rem)] leading-[1.08] text-[#191D19]">
+              <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-2">{t('homeExtra.productsEyebrow', 'Software Platforms')}</p>
+              <h2 className="font-display font-bold text-[clamp(1.85rem,4vw,3.5rem)] leading-[1.08] text-[#191D19]">
                 {t('home.productsTitle', 'Products built by Mints Global')}
               </h2>
             </div>
             <Link to="/products" className="text-sm font-semibold text-[#10251B] hover:text-[#42633A] inline-flex items-center gap-2">
-              View all products <ArrowRight size={15} />
+              {t('homeExtra.viewAllProducts', 'View all products')} <ArrowRight size={15} className="rtl:rotate-180" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div className="border border-[#DDE3DC] rounded-xl p-8 md:p-10 bg-[#F8F8F4] flex flex-col justify-between">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-8">
+            <div className="border border-[#DDE3DC] rounded-xl p-5 md:p-10 bg-[#F8F8F4] flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-4 mb-5">
                   <span className="text-xs font-mono uppercase tracking-wider px-2.5 py-1 rounded bg-[#E4EBDD] text-[#10251B] font-semibold">
@@ -426,7 +428,7 @@ export function Home() {
               </div>
             </div>
 
-            <div className="border border-[#DDE3DC] rounded-xl p-8 md:p-10 bg-white flex flex-col justify-between">
+            <div className="border border-[#DDE3DC] rounded-xl p-5 md:p-10 bg-white flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-4 mb-5">
                   <span className="text-xs font-mono uppercase tracking-wider px-2.5 py-1 rounded bg-[#F8F8F4] border border-[#DDE3DC] text-[#616860] font-semibold">
@@ -466,9 +468,9 @@ export function Home() {
       </section>
 
       {/* 05. WHY MINTS GLOBAL */}
-      <section className="py-10 md:py-24 bg-[#10251B] text-white">
-        <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <section className="py-8 md:py-20 bg-[#10251B] text-white">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-5 md:px-[5vw]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12">
             <div className="lg:col-span-5">
               <p className="text-xs font-mono uppercase tracking-widest text-[#A5BD79] mb-3">Why Mints Global</p>
               <h2 className="font-display font-bold text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] text-white mb-5">
@@ -508,16 +510,16 @@ export function Home() {
       </section>
 
       {/* 06. SELECTED CLIENT RESULTS & TRUSTED BRANDS */}
-      <section className="py-10 md:py-20 bg-[#F8F8F4] border-b border-[#DDE3DC]">
-        <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
-          <div className="mb-12">
-            <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Selected Client Results</p>
+      <section className="py-8 md:py-20 bg-[#F8F8F4] border-b border-[#DDE3DC]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-5 md:px-[5vw]">
+          <div className="mb-7 md:mb-12">
+            <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-2">{t('homeExtra.resultsEyebrow', 'Selected Client Results')}</p>
             <h2 className="font-display font-bold text-3xl md:text-4xl text-[#191D19]">
               {t('home.resultsTitle', 'Client results')}
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-16 border-b border-[#DDE3DC]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-8 pb-10 md:pb-16 border-b border-[#DDE3DC]">
             {[
               { value: '+42%', label: 'Brand recall lift', client: 'NUX Audio Dynamics — UAE & GCC retail repositioning', slug: 'nux-brand-identity' },
               { value: 'AED 45M+', label: 'Qualified investor pipeline', client: 'Garden Ville — Luxury real estate web & CRM integration', slug: 'garden-ville-real-estate' },
@@ -576,9 +578,9 @@ export function Home() {
       </section>
 
       {/* 07. MEET THE TEAM */}
-      <section className="py-10 md:py-20 bg-white border-b border-[#DDE3DC]">
-        <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <section className="py-8 md:py-20 bg-white border-b border-[#DDE3DC]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-5 md:px-[5vw]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 mb-7 md:mb-12">
             <div>
               <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Leadership</p>
               <h2 className="font-display font-bold text-3xl md:text-4xl text-[#191D19]">{t('home.teamTitle', 'Meet the team')}</h2>
@@ -634,9 +636,9 @@ export function Home() {
       </section>
 
       {/* 08. CLIENT TESTIMONIALS */}
-      <section className="py-10 md:py-20 bg-[#F8F8F4] border-b border-[#DDE3DC]">
-        <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <section className="py-8 md:py-20 bg-[#F8F8F4] border-b border-[#DDE3DC]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-5 md:px-[5vw]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 mb-6 md:mb-10">
             <div>
               <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Client Feedback</p>
               <h2 className="font-display font-bold text-3xl md:text-4xl text-[#191D19]">{t('home.testimonialsTitle', 'What clients say')}</h2>
@@ -679,9 +681,9 @@ export function Home() {
       </section>
 
       {/* 09. INTERNATIONAL PRESENCE */}
-      <section className="py-10 md:py-20 bg-white border-b border-[#DDE3DC]">
-        <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
-          <div className="max-w-2xl mb-12">
+      <section className="py-8 md:py-20 bg-white border-b border-[#DDE3DC]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-5 md:px-[5vw]">
+          <div className="max-w-2xl mb-7 md:mb-12">
             <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Regional Coverage</p>
             <h2 className="font-display font-bold text-3xl md:text-4xl text-[#191D19] mb-4">{t('home.presenceTitle', 'International presence')}</h2>
             <p className="text-[#616860] text-base">
@@ -738,9 +740,9 @@ export function Home() {
       </section>
 
       {/* 10. LATEST INSIGHTS */}
-      <section className="py-10 md:py-20 bg-[#F8F8F4] border-b border-[#DDE3DC]">
-        <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <section className="py-8 md:py-20 bg-[#F8F8F4] border-b border-[#DDE3DC]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-5 md:px-[5vw]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 mb-7 md:mb-12">
             <div>
               <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Insights</p>
               <h2 className="font-display font-bold text-3xl md:text-4xl text-[#191D19]">{t('home.insightsTitle', 'Latest articles')}</h2>
@@ -787,9 +789,9 @@ export function Home() {
       </section>
 
       {/* 11. FINAL CONTACT SECTION */}
-      <section className="py-10 md:py-24 bg-white">
-        <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
-          <div className="bg-[#10251B] text-white rounded-xl p-8 md:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="py-8 md:py-22 bg-white">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-5 md:px-[5vw]">
+          <div className="bg-[#10251B] text-white rounded-xl p-6 md:p-16 grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10 items-center">
             <div className="lg:col-span-7">
               <p className="text-xs font-mono uppercase tracking-widest text-[#A5BD79] mb-3">Get in touch</p>
               <h2 className="font-display font-bold text-[clamp(2rem,4vw,3.5rem)] leading-[1.08] text-white mb-4">

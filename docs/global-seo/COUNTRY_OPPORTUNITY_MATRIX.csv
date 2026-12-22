@@ -1,0 +1,11 @@
+Tier,Country,Language,DeliveryModel,OfficeClaimPolicy,Priority,Notes
+Tier 1,United Arab Emirates,en / ar,Headquarters & On-site,Physical office (Bur Dubai),P0,Primary home market and legal registration
+Tier 1,United Kingdom,en,Remote & UK contact line,Remote delivery + UK phone line,P0,Existing /europe-services coverage and UK phone
+Tier 1,Germany,de / en,Remote DACH delivery,Remote delivery only,P1,Existing /de/* multilingual routes
+Tier 1,United States,en,Remote delivery,Remote delivery only,P1,English global software & cybersecurity demand
+Tier 1,India,en,Remote delivery,Remote delivery only,P2,English technology & ERP demand
+Tier 1,Canada,en / fr,Remote delivery,Remote delivery only,P2,English global B2B demand
+Tier 2,Saudi Arabia,ar / en,Regional GCC delivery,Remote / regional delivery,P1,Arabic & English GCC cybersecurity/ERP demand
+Tier 2,Qatar,ar / en,Regional GCC delivery,Remote / regional delivery,P2,GCC enterprise demand
+Tier 2,Singapore,en,Remote delivery,Remote delivery only,P2,APAC technology hub
+Tier 2,Australia,en,Remote delivery,Remote delivery only,P2,English B2B demand

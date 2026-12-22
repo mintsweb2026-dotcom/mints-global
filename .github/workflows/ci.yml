@@ -23,6 +23,9 @@ jobs:
       - name: TypeScript check
         run: npx tsc --noEmit
 
+      - name: Validate translation parity (EN/AR/DE)
+        run: npx tsx scripts/validate-translations.mjs
+
       - name: Run regression tests
         run: npx tsx scripts/test-enquiry-and-projects.mjs
 

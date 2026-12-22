@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '../../lib/utils';
+import { buildLocalizedPath, stripLanguagePrefix, SupportedLang } from '../../lib/url-normalizer';
 import { Logo } from '../Logo';
 
 function MobileAccordion({
@@ -86,7 +87,7 @@ export function Navbar({
   const { t, i18n } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
-  const isHome = location.pathname === '/';
+  const isHome = stripLanguagePrefix(location.pathname) === '/';
   const [isScrolled, setIsScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<'services' | 'products' | 'company' | 'lang' | null>(null);
   const [openMobileSection, setOpenMobileSection] = useState<string | null>(null);
@@ -122,20 +123,18 @@ export function Navbar({
   }, [location.pathname]);
 
   const changeLanguage = (lng: string) => {
-    i18n.changeLanguage(lng);
+    const targetLang = (['en', 'ar', 'de'].includes(lng) ? lng : 'en') as SupportedLang;
+    i18n.changeLanguage(targetLang);
     try {
-      localStorage.setItem('i18nextLng', lng);
+      localStorage.setItem('i18nextLng', targetLang);
     } catch {
       // ignore storage errors
     }
     const params = new URLSearchParams(location.search);
-    if (lng === 'en') {
-      params.delete('lang');
-    } else {
-      params.set('lang', lng);
-    }
+    params.delete('lang');
     const qs = params.toString();
-    navigate(`${location.pathname}${qs ? `?${qs}` : ''}`, { replace: true });
+    const targetPath = buildLocalizedPath(location.pathname, targetLang);
+    navigate(`${targetPath}${qs ? `?${qs}` : ''}`, { replace: true });
     setOpenMenu(null);
   };
 

@@ -1,7 +1,10 @@
 export type AnalyticsEventName =
+  | 'hero_primary_cta_clicked'
+  | 'hero_secondary_cta_clicked'
   | 'hero_explore_work'
   | 'hero_contact_click'
   | 'hero_talk_to_team'
+  | 'service_enquiry_clicked'
   | 'project_view'
   | 'service_view'
   | 'case_study_view'
@@ -20,6 +23,7 @@ export type AnalyticsEventName =
   | 'whatsapp_click'
   | 'telephone_click'
   | 'email_click'
+  | 'language_changed'
   | 'brochure_download';
 
 interface ConsentState {

@@ -1,3 +1,5 @@
+import { getServiceById, ServiceDefinition } from './services-registry';
+
 export type EnquiryType =
   | 'General Enquiry'
   | 'Digital Marketing'
@@ -208,7 +210,45 @@ const ALIAS_MAP: Record<string, EnquiryType> = {
   'partnership': 'Partnership',
   'emergency': 'Emergency Incident Response',
   'emergency incident response': 'Emergency Incident Response',
+  'offensive-security': 'Security Assessment',
+  'offensive security': 'Security Assessment',
+  'cloud-security': 'Security Assessment',
+  'cloud security': 'Security Assessment',
+  'incident-response': 'Cybersecurity',
+  'incident response': 'Cybersecurity',
+  'managed-advisory': 'Cybersecurity',
+  'managed advisory': 'Cybersecurity',
+  'compliance-grc': 'Security Assessment',
+  'compliance & grc': 'Security Assessment',
+  'ot-iot-security': 'Security Assessment',
+  'ot/iot security': 'Security Assessment',
+  'performance-marketing': 'Digital Marketing',
+  'performance marketing': 'Digital Marketing',
+  'smm': 'Digital Marketing',
+  'social media management': 'Digital Marketing',
+  'video-production': 'Branding & Creative',
+  'video production': 'Branding & Creative',
+  'photography-graphics': 'Branding & Creative',
+  'photography & graphics': 'Branding & Creative',
+  'web-apps': 'Software Development',
+  'web apps': 'Software Development',
+  'mobile-apps': 'Software Development',
+  'mobile apps': 'Software Development',
+  'website-development': 'Website Development',
+  'erp-solutions': 'Software Development',
+  'erp solutions': 'Software Development',
+  'crm-development': 'Software Development',
+  'crm development': 'Software Development',
+  'ecommerce': 'Software Development',
 };
+
+/**
+ * Resolves a validated service definition from ?service=<slug>.
+ * Returns null for unknown/untrusted values.
+ */
+export function resolveServiceContext(rawParam?: string | null): ServiceDefinition | null {
+  return getServiceById(rawParam);
+}
 
 /**
  * Resolves an enquiry type from route overrides or untrusted query strings.

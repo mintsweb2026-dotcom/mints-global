@@ -15,6 +15,7 @@ import { useState, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { cn } from '../../lib/utils';
+import { extractLangFromPath, stripLanguagePrefix } from '../../lib/url-normalizer';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { FloatingButtons } from './FloatingButtons';
@@ -30,6 +31,7 @@ const sitewideSchema = {
       '@type': 'Organization',
       '@id': 'https://www.mintsglobal.ae/#organization',
       name: 'Mints Global',
+      legalName: 'MINTS IT & ADVERTISEMENT FZC LLC',
       alternateName: 'Mints Global Digital Agency',
       url: 'https://www.mintsglobal.ae/',
       logo: {
@@ -38,8 +40,8 @@ const sitewideSchema = {
         width: 1000,
         height: 1000,
       },
-      image: 'https://www.mintsglobal.ae/images/hero-digital-agency-dubai.webp',
-      description: 'Premium digital marketing agency, enterprise software development firm, and cybersecurity consultancy serving Dubai, UAE, GCC, UK, and Germany.',
+      image: 'https://www.mintsglobal.ae/images/og-mintsglobal-1200x630.jpg',
+      description: 'Technology, custom software engineering, cybersecurity and digital marketing company serving Dubai, UAE, GCC, UK and Europe.',
       contactPoint: [
         {
           '@type': 'ContactPoint',
@@ -76,8 +78,8 @@ const sitewideSchema = {
       name: 'Mints Global',
       url: 'https://www.mintsglobal.ae/',
       logo: 'https://www.mintsglobal.ae/logo-07.webp',
-      image: 'https://www.mintsglobal.ae/images/hero-digital-agency-dubai.webp',
-      description: 'Premier digital marketing agency, custom software development company, and cybersecurity consultancy in Dubai, UAE.',
+      image: 'https://www.mintsglobal.ae/images/og-mintsglobal-1200x630.jpg',
+      description: 'Custom software development, cybersecurity services and digital marketing company in Dubai, UAE.',
       parentOrganization: {
         '@id': 'https://www.mintsglobal.ae/#organization',
       },
@@ -111,16 +113,33 @@ const sitewideSchema = {
         'https://www.facebook.com/mintsglobal',
       ],
     },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://www.mintsglobal.ae/#website',
+      url: 'https://www.mintsglobal.ae/',
+      name: 'Mints Global',
+      publisher: {
+        '@id': 'https://www.mintsglobal.ae/#organization',
+      },
+      inLanguage: ['en', 'ar', 'de'],
+    },
   ],
 };
 
 export function Layout() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Resolve language preference deterministically post-hydration (prevents React #418 on ?lang=ar / ?lang=de)
+  // Resolve language preference deterministically post-hydration (path prefix > ?lang= > localStorage)
   useEffect(() => {
+    const pathLang = extractLangFromPath(location.pathname);
+    if (pathLang !== 'en') {
+      if (i18n.language !== pathLang) {
+        i18n.changeLanguage(pathLang);
+      }
+      return;
+    }
     const params = new URLSearchParams(location.search);
     const urlLang = params.get('lang');
     let storedLang: string | null = null;
@@ -138,7 +157,7 @@ export function Layout() {
     if (target && target !== i18n.language) {
       i18n.changeLanguage(target);
     }
-  }, [location.search, i18n]);
+  }, [location.pathname, location.search, i18n]);
 
   // RTL / LTR direction based on language
   useEffect(() => {
@@ -153,11 +172,27 @@ export function Layout() {
     }
   }, [i18n.language]);
 
-  // Close mobile menu and scroll to top on route change
+  // Close mobile menu and handle fragment scrolling or scroll-to-top on route change
   useEffect(() => {
     setMobileMenuOpen(false);
-    window.scrollTo(0, 0);
-  }, [location.pathname]);
+    if (location.hash) {
+      const targetId = location.hash.slice(1);
+      const scrollToTarget = () => {
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        const prefersReduced =
+          typeof window.matchMedia === 'function' &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+        if (typeof el.focus === 'function') {
+          el.focus({ preventScroll: true });
+        }
+      };
+      requestAnimationFrame(scrollToTarget);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location.pathname, location.hash]);
 
   return (
     <div className="min-h-screen relative flex flex-col selection:bg-olive-500 selection:text-white pb-[var(--cookie-banner-height,0px)] md:pb-0">
@@ -165,7 +200,7 @@ export function Layout() {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#10251B] focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
       >
-        Skip to main content
+        {t('common.skipToContent', 'Skip to main content')}
       </a>
       <JsonLd data={sitewideSchema} />
 
@@ -181,7 +216,7 @@ export function Layout() {
         <main
           id="main-content"
           tabIndex={-1}
-          className={cn('flex-1 flex flex-col w-full relative z-10 focus:outline-none', location.pathname !== '/' && 'pt-[88px] md:pt-[104px]')}
+          className={cn('flex-1 flex flex-col w-full relative z-10 focus:outline-none', stripLanguagePrefix(location.pathname) !== '/' && 'pt-[88px] md:pt-[104px]')}
         >
           <Breadcrumbs />
           <Outlet />

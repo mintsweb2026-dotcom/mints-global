@@ -4,12 +4,25 @@ import { useTranslation } from 'react-i18next';
 import { SEO } from '../components/SEO';
 
 export function Products() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language;
+  const seoTitle =
+    lang === 'ar'
+      ? 'منتجات البرمجيات والأمن السيبراني | مينتس جلوبال'
+      : lang === 'de'
+        ? 'Unternehmenssoftware & Sicherheitsprodukte | Mints Global'
+        : 'Business Software & Security Products | Mints Global';
+  const seoDesc =
+    lang === 'ar'
+      ? 'اكتشف المنصات البرمجية من مينتس جلوبال: نظام Mints ERP لإدارة الأعمال المتكاملة ومنصة ShieldDesk لعمليات الأمن السيبراني.'
+      : lang === 'de'
+        ? 'Entdecken Sie die Softwareplattformen von Mints Global: Mints ERP für Unternehmenssteuerung und ShieldDesk für KI-gestützte SOC-Prozesse.'
+        : 'Explore software platforms built by Mints Global: Mints ERP for integrated business management and ShieldDesk for AI-assisted SOC and security remediation.';
   return (
     <div className="w-full bg-white text-[#191D19]">
       <SEO
-        title="Business Software & Security Products | Mints Global"
-        description="Explore software platforms built by Mints Global: Mints ERP for integrated business management and ShieldDesk for AI-assisted SOC and security remediation."
+        title={seoTitle}
+        description={seoDesc}
         canonical="/products"
         rawTitle={true}
       />
@@ -46,7 +59,14 @@ export function Products() {
                 {t('productsPage.erpDesc', 'Manage HR, sales, finance, projects and support from one business platform. Mints ERP connects your teams and automates everyday operations.')}
               </p>
               <ul className="grid grid-cols-2 gap-2.5 text-sm text-[#191D19] mb-8">
-                {['HR & live attendance', 'CRM pipeline Kanban', 'Finance & PDF invoicing', 'Projects & Gantt charts', 'Workflow automation', 'Helpdesk & Cloud Drive'].map((item) => (
+                {[
+                  t('productsFeatures.erp1', 'HR & live attendance'),
+                  t('productsFeatures.erp2', 'CRM pipeline Kanban'),
+                  t('productsFeatures.erp3', 'Finance & PDF invoicing'),
+                  t('productsFeatures.erp4', 'Projects & Gantt charts'),
+                  t('productsFeatures.erp5', 'Workflow automation'),
+                  t('productsFeatures.erp6', 'Helpdesk & Cloud Drive'),
+                ].map((item) => (
                   <li key={item} className="flex items-center gap-2">
                     <Check size={15} className="text-[#42633A]" /> {item}
                   </li>
@@ -75,7 +95,14 @@ export function Products() {
                 {t('productsPage.sdDesc', 'AI-assisted Security Operations Centre (SOC) and remediation platform to detect threats, investigate incidents, contain endpoints and verify compliance evidence.')}
               </p>
               <ul className="grid grid-cols-2 gap-2.5 text-sm text-[#191D19] mb-8">
-                {['Incident triage & AI copilot', 'Endpoint fleet & mTLS PKI', 'Native YARA threat engine', 'Dual-custody approvals', 'Trivy & Gitleaks scanning', 'Compliance evidence vault'].map((item) => (
+                {[
+                  t('productsFeatures.sd1', 'Incident triage & AI copilot'),
+                  t('productsFeatures.sd2', 'Endpoint fleet & mTLS PKI'),
+                  t('productsFeatures.sd3', 'Native YARA threat engine'),
+                  t('productsFeatures.sd4', 'Dual-custody approvals'),
+                  t('productsFeatures.sd5', 'Trivy & Gitleaks scanning'),
+                  t('productsFeatures.sd6', 'Compliance evidence vault'),
+                ].map((item) => (
                   <li key={item} className="flex items-center gap-2">
                     <Check size={15} className="text-[#42633A]" /> {item}
                   </li>

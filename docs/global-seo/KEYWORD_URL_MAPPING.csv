@@ -1,0 +1,11 @@
+PrimaryKeyword,Intent,Category,Language,TargetURL,FunnelStage,Status
+cybersecurity services,Commercial,Cybersecurity,en,https://www.mintsglobal.ae/cyber-security,MOFU,Active
+penetration testing services,Commercial,Cybersecurity,en,https://www.mintsglobal.ae/cyber-security/offensive-security,BOFU,Active
+cloud security consulting,Commercial,Cybersecurity,en,https://www.mintsglobal.ae/cyber-security/cloud-security,MOFU,Active
+custom software development company,Commercial,Software Engineering,en,https://www.mintsglobal.ae/software-development,MOFU,Active
+erp software development,Commercial,Software Engineering,en,https://www.mintsglobal.ae/software-development/erp-solutions,BOFU,Active
+Mints ERP,Product / Navigational,Mints ERP,en,https://www.mintsglobal.ae/products/mints-erp,BOFU,Active
+ShieldDesk,Product / Navigational,ShieldDesk,en,https://www.mintsglobal.ae/products/shielddesk,BOFU,Active
+vulnerability remediation platform,Commercial,ShieldDesk,en,https://www.mintsglobal.ae/products/shielddesk,MOFU,Active
+international digital marketing agency,Commercial,Digital Marketing,en,https://www.mintsglobal.ae/digital-marketing,MOFU,Active
+technical seo consulting,Commercial,Digital Marketing,en,https://www.mintsglobal.ae/digital-marketing/seo,MOFU,Active

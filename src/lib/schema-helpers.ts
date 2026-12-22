@@ -72,16 +72,18 @@ export function buildBreadcrumbSchema(crumbs: { name: string; url: string }[]) {
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://www.mintsglobal.ae/#organization",
   "name": "Mints Global",
+  "legalName": "MINTS IT & ADVERTISEMENT FZC LLC",
   "alternateName": "Mints Global Digital Agency",
   "url": "https://www.mintsglobal.ae/",
   "logo": {
     "@type": "ImageObject",
-    "url": "https://www.mintsglobal.ae/images/mints-global-logo.png",
-    "width": 180,
-    "height": 50
+    "url": "https://www.mintsglobal.ae/logo-07.webp",
+    "width": 1000,
+    "height": 1000
   },
-  "description": "Mints Global is Dubai's best digital marketing agency offering ROI-driven marketing, enterprise software development, and military-grade cybersecurity solutions for global brands.",
+  "description": "Mints Global is a Dubai-based technology, cybersecurity and digital marketing company serving organisations in the UAE, GCC, UK and Europe.",
   "foundingLocation": {
     "@type": "Place",
     "name": "Dubai, United Arab Emirates"
@@ -117,11 +119,11 @@ export const organizationSchema = {
 export const professionalServiceSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  "name": "Mints Global — Best Digital Marketing Agency Dubai",
+  "name": "Mints Global",
   "@id": "https://www.mintsglobal.ae/#professionalservice",
   "url": "https://www.mintsglobal.ae/",
   "image": "https://www.mintsglobal.ae/images/og-mintsglobal-1200x630.jpg",
-  "description": "Dubai-based premium digital agency bridging Middle Eastern and European markets with ROI-driven marketing, enterprise software, and cybersecurity.",
+  "description": "Dubai-based technology, software engineering, cybersecurity and digital marketing company serving clients in the UAE, GCC, UK and Europe.",
   "serviceType": [
     "Digital Marketing",
     "Search Engine Optimisation",
@@ -145,7 +147,7 @@ export const professionalServiceSchema = {
         "itemOffered": {
           "@type": "Service",
           "name": "Digital Marketing Services Dubai",
-          "url": "https://www.mintsglobal.ae/digital-marketing/"
+          "url": "https://www.mintsglobal.ae/digital-marketing"
         }
       },
       {
@@ -153,7 +155,7 @@ export const professionalServiceSchema = {
         "itemOffered": {
           "@type": "Service",
           "name": "SEO Services Dubai",
-          "url": "https://www.mintsglobal.ae/seo-services/"
+          "url": "https://www.mintsglobal.ae/digital-marketing/seo"
         }
       },
       {
@@ -161,7 +163,7 @@ export const professionalServiceSchema = {
         "itemOffered": {
           "@type": "Service",
           "name": "Enterprise Software Development Dubai",
-          "url": "https://www.mintsglobal.ae/software-development/"
+          "url": "https://www.mintsglobal.ae/software-development"
         }
       },
       {
@@ -169,7 +171,7 @@ export const professionalServiceSchema = {
         "itemOffered": {
           "@type": "Service",
           "name": "Cybersecurity Solutions Dubai",
-          "url": "https://www.mintsglobal.ae/cybersecurity/"
+          "url": "https://www.mintsglobal.ae/cyber-security"
         }
       }
     ]
@@ -183,7 +185,7 @@ export const localBusinessSchema = {
   "image": "https://www.mintsglobal.ae/images/og-mintsglobal-1200x630.jpg",
   "@id": "https://www.mintsglobal.ae/#localbusiness",
   "url": "https://www.mintsglobal.ae/",
-  "description": "Best digital marketing agency in Dubai offering SEO, paid ads, social media marketing, software development, and cybersecurity services.",
+  "description": "Technology, custom software engineering, cybersecurity and digital marketing company in Dubai, UAE.",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Office #315, 3rd Floor, Bank Street Building",

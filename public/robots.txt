@@ -1,13 +1,32 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /admin
 
+# Search & AI Answer Discovery Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+# Preserved existing crawler permissions
 User-agent: GPTBot
 Allow: /
 
 User-agent: ClaudeBot
 Allow: /
 
-User-agent: PerplexityBot
-Allow: /
 Sitemap: https://www.mintsglobal.ae/sitemap.xml

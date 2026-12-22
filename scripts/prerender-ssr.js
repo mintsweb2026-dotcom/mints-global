@@ -73,13 +73,38 @@ async function runPrerender() {
     if (!routes.includes(r)) routes.push(r);
   }
 
+  const localizedBaseRoutes = [
+    '/',
+    '/about',
+    '/services',
+    '/contact',
+    '/work',
+    '/products',
+    '/products/mints-erp',
+    '/products/mints-erp/request-demo',
+    '/products/shielddesk',
+    '/products/shielddesk/early-access',
+    '/products/shielddesk/request-demo',
+    '/trust',
+    '/digital-marketing',
+    '/software-development',
+    '/cyber-security',
+    '/cyber-security/emergency-response',
+  ];
+  for (const langPrefix of ['ar', 'de']) {
+    for (const base of localizedBaseRoutes) {
+      const locRoute = base === '/' ? `/${langPrefix}` : `/${langPrefix}${base}`;
+      if (!routes.includes(locRoute)) routes.push(locRoute);
+    }
+  }
+
   console.log(`Found ${routes.length} routes to pre-render.`);
 
   let renderedCount = 0;
 
   for (const route of routes) {
     try {
-      let { html, helmet } = render(route);
+      let { html, helmet, lang } = render(route);
 
       // React 19 hoists <title>, <meta>, and <link> into html during renderToString.
       // Extract them into <head> so there are no duplicate tags and #root matches hydrateRoot().
@@ -89,7 +114,7 @@ async function runPrerender() {
         /<title[^>]*>[\s\S]*?<\/title>/gi,
         /<meta[^>]*name="(?:description|keywords|robots|twitter:[^"]+)"[^>]*\/?>/gi,
         /<meta[^>]*property="og:[^"]+"[^>]*\/?>/gi,
-        /<link[^>]*rel="(?:canonical|alternate)"[^>]*\/?>/gi,
+        /<link[^>]*rel="(?:canonical|alternate|preload)"[^>]*\/?>/gi,
       ];
 
       for (const pattern of headTagPatterns) {
@@ -101,12 +126,22 @@ async function runPrerender() {
       }
 
       const buildSha = resolveBuildSha();
-      const headContent = [...extractedHeadTags, helmet || '', `<meta name="x-build-sha" content="${buildSha}" />`].filter(Boolean).join('\n');
+      const headTagSet = new Set(extractedHeadTags);
+      const helmetLines = (helmet || '').split('\n').map((s) => s.trim()).filter(Boolean);
+      for (const line of helmetLines) headTagSet.add(line);
+      const headContent = [...headTagSet, `<meta name="x-build-sha" content="${buildSha}" />`].filter(Boolean).join('\n');
 
       // Replace app-html placeholder
       let pageHtml = template.includes('<!--app-html-->')
         ? template.replace('<!--app-html-->', html)
         : template.replace('<div id="root"></div>', `<div id="root">${html}</div>`);
+
+      // Set <html lang="..." dir="..."> deterministically for initial HTML without JS
+      const htmlDir = lang === 'ar' ? 'rtl' : 'ltr';
+      pageHtml = pageHtml.replace(
+        /<html[^>]*>/i,
+        `<html lang="${lang || 'en'}" dir="${htmlDir}">`
+      );
 
       // Inject extracted head tags
       if (headContent) {
@@ -150,6 +185,19 @@ async function runPrerender() {
       console.error(`  ❌ Error pre-rendering ${route}:`, err.message);
     }
   }
+
+  // Emit safe version.json for deployment verification (commit SHA, build timestamp, app version)
+  const buildSha = resolveBuildSha();
+  let appVersion = '0.0.0';
+  try {
+    const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../package.json'), 'utf8'));
+    appVersion = pkg.version || '0.0.0';
+  } catch { /* ignore */ }
+  fs.writeFileSync(
+    path.join(distClientPath, 'version.json'),
+    JSON.stringify({ commit: buildSha, timestamp: new Date().toISOString(), version: appVersion }, null, 2),
+    'utf8'
+  );
 
   console.log(`🎉 Successfully pre-rendered ${renderedCount}/${routes.length} routes into static HTML!`);
 }

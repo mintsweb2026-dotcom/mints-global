@@ -5,17 +5,17 @@ export const SEO_DATA = {
     de: { title: 'Mints Global | Digitalagentur für Marketing, Software & Cybersicherheit', description: 'Globale Digitalagentur mit Sitz in Dubai. Marketing, Softwareentwicklung und Cybersicherheit für Unternehmen in den Emiraten, Europa und weltweit.' },
   },
   digitalMarketing: {
-    en: { title: 'Digital Marketing Agency Dubai | SEO & PPC | Mints Global', description: 'Full-service digital marketing agency. SEO, performance marketing, social media, brand strategy, and video production for global brands. UAE, UK, Germany, and worldwide.' },
+    en: { title: 'Digital Marketing & Growth Services | Mints Global', description: 'Full-service digital marketing agency in Dubai & internationally. SEO, performance marketing, social media, brand strategy, and video production for global brands.' },
     ar: { title: 'وكالة التسويق الرقمي | تحسين محركات البحث والإعلانات | مينتس جلوبال', description: 'وكالة تسويق رقمي متكاملة. تحسين محركات البحث، التسويق بالأداء، وسائل التواصل الاجتماعي، استراتيجية العلامة التجارية.' },
     de: { title: 'Online Marketing Agentur | SEO, PPC, Social Media | Mints Global', description: 'Full-Service Online-Marketing-Agentur. SEO, Performance Marketing, Social Media und Markenstrategie für globale Unternehmen. Emirate, Deutschland und weltweit.' },
   },
   softwareDev: {
-    en: { title: 'Custom Software Development Dubai | Mints Global', description: 'Mints Global is a leading software development company in Dubai offering web apps, mobile apps, ERP, CRM, and enterprise solutions.' },
+    en: { title: 'Custom Software Development Services | Mints Global', description: 'Mints Global develops custom web applications, mobile apps, ERP, CRM, and enterprise software for businesses in Dubai, UAE and international markets.' },
     ar: { title: 'شركة تطوير برمجيات | تطبيقات الويب والجوال وERP | مينتس جلوبال', description: 'تطوير برمجيات مؤسسية. تطبيقات الويب، تطبيقات الجوال، أنظمة ERP، منصات CRM وحلول التجارة الإلكترونية.' },
     de: { title: 'Softwareentwicklung Dubai | Web-Apps, Mobile, ERP | Mints Global', description: 'Enterprise-Softwareentwicklung. Individuelle Web-Apps, Mobile-Anwendungen, ERP-Systeme und CRM-Plattformen für wachsende Unternehmen weltweit.' },
   },
   cyberSecurity: {
-    en: { title: 'Cyber Security Services in Dubai | Mints Global', description: 'Mints Global delivers enterprise-grade Cyber Security solutions in Dubai — threat detection, network protection & compliance. Get a free security audit today!' },
+    en: { title: 'Cybersecurity Services & Security Consulting | Mints Global', description: 'Mints Global delivers enterprise cybersecurity assessments, penetration testing, cloud security, and compliance readiness for businesses in Dubai, UAE and globally.' },
     ar: { title: 'خدمات الأمن السيبراني | اختبار الاختراق وامتثال NESA | مينتس جلوبال', description: 'خدمات أمن سيبراني مُدارة. اختبار الاختراق، الاستجابة للحوادث، امتثال NESA وISO 27001، أمن السحابة.' },
     de: { title: 'Cybersicherheit Dienstleistungen | Penetrationstest, ISO 27001 | Mints Global', description: 'Managed Cybersecurity Services. Penetrationstests, Incident Response, DSGVO & ISO 27001 Compliance, Cloud-Sicherheit und OT/IoT-Schutz. Weltweit.' },
   },

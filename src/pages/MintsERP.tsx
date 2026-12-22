@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { SEO } from '../components/SEO';
 import { JsonLd } from '../components/JsonLd';
 import { trackEvent } from '../lib/analytics';
+import { buildLocalizedPath, SupportedLang } from '../lib/url-normalizer';
 
 const mintsErpSchema = {
   '@context': 'https://schema.org',
@@ -58,7 +59,9 @@ const FAQS = [
 ];
 
 export function MintsERP() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = ((['en', 'ar', 'de'].includes(i18n.language) ? i18n.language : 'en') as SupportedLang);
+  const lp = (p: string) => buildLocalizedPath(p, lang);
   const [previewOpen, setPreviewOpen] = useState(false);
 
   useEffect(() => {
@@ -99,7 +102,7 @@ export function MintsERP() {
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
-                to="/products/mints-erp/request-demo"
+                to={lp('/products/mints-erp/request-demo')}
                 onClick={() => trackEvent('erp_demo_click')}
                 className="px-7 h-12 rounded-lg bg-[#10251B] text-white font-semibold text-sm inline-flex items-center gap-2 hover:bg-[#42633A] transition-colors"
               >

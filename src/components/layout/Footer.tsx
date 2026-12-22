@@ -83,6 +83,8 @@ export function Footer() {
                   {t('footer.interactiveDemos', 'Interactive Demos')} <ArrowUpRight size={13} />
                 </a>
               </li>
+              <li><Link to={lp('/resources')} className="hover:text-white transition-colors">Resources</Link></li>
+              <li><Link to={lp('/tools')} className="hover:text-white transition-colors">Planning Tools</Link></li>
               <li><Link to={lp('/trust')} className="hover:text-white transition-colors">{t('footer.trustCentre', 'Trust Centre')}</Link></li>
               <li><Link to={lp('/cyber-security/emergency-response')} className="hover:text-white transition-colors">{t('footer.incidentResponse', 'Incident Response')}</Link></li>
             </ul>

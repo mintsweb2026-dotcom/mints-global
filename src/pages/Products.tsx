@@ -2,10 +2,12 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SEO } from '../components/SEO';
+import { buildLocalizedPath, SupportedLang } from '../lib/url-normalizer';
 
 export function Products() {
   const { t, i18n } = useTranslation();
-  const lang = i18n.language;
+  const lang = ((['en', 'ar', 'de'].includes(i18n.language) ? i18n.language : 'en') as SupportedLang);
+  const lp = (p: string) => buildLocalizedPath(p, lang);
   const seoTitle =
     lang === 'ar'
       ? 'منتجات البرمجيات والأمن السيبراني | مينتس جلوبال'
@@ -74,10 +76,10 @@ export function Products() {
               </ul>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link to="/products/mints-erp" className="px-6 h-11 rounded-lg bg-[#10251B] text-white text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#42633A] transition-colors">
+              <Link to={lp('/products/mints-erp')} className="px-6 h-11 rounded-lg bg-[#10251B] text-white text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#42633A] transition-colors">
                 {t('productsPage.erpCta', 'View Mints ERP')} <ArrowRight size={15} className="rtl:rotate-180" />
               </Link>
-              <Link to="/products/mints-erp/request-demo" className="px-6 h-11 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm font-semibold inline-flex items-center hover:border-[#42633A] transition-colors">
+              <Link to={lp('/products/mints-erp/request-demo')} className="px-6 h-11 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm font-semibold inline-flex items-center hover:border-[#42633A] transition-colors">
                 {t('productsPage.erpDemoCta', 'Request demonstration')}
               </Link>
             </div>
@@ -110,10 +112,10 @@ export function Products() {
               </ul>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link to="/products/shielddesk" className="px-6 h-11 rounded-lg bg-[#10251B] text-white text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#42633A] transition-colors">
+              <Link to={lp('/products/shielddesk')} className="px-6 h-11 rounded-lg bg-[#10251B] text-white text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#42633A] transition-colors">
                 {t('productsPage.sdCta', 'View ShieldDesk')} <ArrowRight size={15} className="rtl:rotate-180" />
               </Link>
-              <Link to="/products/shielddesk/early-access" className="px-6 h-11 rounded-lg border border-[#DDE3DC] bg-[#F8F8F4] text-[#191D19] text-sm font-semibold inline-flex items-center hover:border-[#42633A] transition-colors">
+              <Link to={lp('/products/shielddesk/early-access')} className="px-6 h-11 rounded-lg border border-[#DDE3DC] bg-[#F8F8F4] text-[#191D19] text-sm font-semibold inline-flex items-center hover:border-[#42633A] transition-colors">
                 {t('productsPage.sdEarlyCta', 'Request early access')}
               </Link>
             </div>

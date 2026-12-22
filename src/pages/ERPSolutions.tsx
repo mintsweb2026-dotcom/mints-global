@@ -372,7 +372,7 @@ export function ERPSolutions() {
       <JsonLd data={serviceSchema} />
       <JsonLd data={erpProductSchema} />
       <JsonLd data={breadcrumbSchema} />
-      <JsonLd data={localBusinessSchema} />
+      {/* Removed duplicate localBusinessSchema; Layout.tsx provides authoritative #localbusiness */}
       <JsonLd data={buildFaqSchema(faqs)} />
     </div>
   );

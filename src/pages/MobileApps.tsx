@@ -235,7 +235,7 @@ export function MobileApps() {
         </div>
       </section>
       
-      <JsonLd data={organizationSchema} />
+      {/* Removed duplicate organizationSchema; Layout.tsx provides authoritative #organization */}
       <JsonLd data={serviceSchema} />
       <JsonLd data={faqSchema} />
       <JsonLd data={breadcrumbSchema} />

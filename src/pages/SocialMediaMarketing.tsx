@@ -326,9 +326,9 @@ export function SocialMediaMarketing() {
       </section>
       
       <JsonLd data={breadcrumbSchema} />
-      <JsonLd data={localBusinessSchema} />
+      {/* Removed duplicate localBusinessSchema; Layout.tsx provides authoritative #localbusiness */}
       <JsonLd data={serviceSchema} />
-      <JsonLd data={organizationSchema} />
+      {/* Removed duplicate organizationSchema; Layout.tsx provides authoritative #organization */}
       <JsonLd data={faqSchema} />
       <JsonLd data={webPageSchema} />
     </div>

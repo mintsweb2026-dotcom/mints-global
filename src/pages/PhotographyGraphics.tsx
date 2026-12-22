@@ -263,7 +263,7 @@ export function PhotographyGraphics() {
         </div>
       </section>
       
-      <JsonLd data={localBusinessSchema} />
+      {/* Removed duplicate localBusinessSchema; Layout.tsx provides authoritative #localbusiness */}
       <JsonLd data={serviceSchema} />
       <JsonLd data={buildFaqSchema(faqs)} />
       <JsonLd data={breadcrumbSchema} />

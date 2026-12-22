@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { SEO } from '../components/SEO';
 import { JsonLd } from '../components/JsonLd';
 import { trackEvent } from '../lib/analytics';
+import { buildLocalizedPath, SupportedLang } from '../lib/url-normalizer';
 
 const shieldDeskSchema = {
   '@context': 'https://schema.org',
@@ -87,7 +88,9 @@ const FAQS = [
 ];
 
 export function ShieldDesk() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = ((['en', 'ar', 'de'].includes(i18n.language) ? i18n.language : 'en') as SupportedLang);
+  const lp = (p: string) => buildLocalizedPath(p, lang);
   const [previewOpen, setPreviewOpen] = useState(false);
 
   useEffect(() => {
@@ -128,14 +131,14 @@ export function ShieldDesk() {
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
-                to="/products/shielddesk/early-access"
+                to={lp('/products/shielddesk/early-access')}
                 onClick={() => trackEvent('shielddesk_early_access_click')}
                 className="px-7 h-12 rounded-lg bg-[#10251B] text-white font-semibold text-sm inline-flex items-center gap-2 hover:bg-[#42633A] transition-colors"
               >
                 {t('shielddeskPage.earlyAccess', 'Request early access')} <ArrowRight size={16} className="rtl:rotate-180" />
               </Link>
               <Link
-                to="/products/shielddesk/request-demo"
+                to={lp('/products/shielddesk/request-demo')}
                 className="px-7 h-12 rounded-lg border border-[#DDE3DC] bg-[#F8F8F4] text-[#191D19] font-semibold text-sm inline-flex items-center gap-2 hover:border-[#42633A] transition-colors"
               >
                 {t('shielddeskPage.requestDemo', 'Request demo')}

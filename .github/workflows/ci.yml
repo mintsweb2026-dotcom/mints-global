@@ -27,7 +27,7 @@ jobs:
         run: npx tsx scripts/validate-translations.mjs
 
       - name: Run regression tests
-        run: npx tsx scripts/test-enquiry-and-projects.mjs
+        run: npx tsx scripts/test-enquiry-and-projects.mjs && npx tsx scripts/test-calculators.mjs
 
       - name: Production build (client + SSR + prerender)
         run: npm run build

@@ -269,7 +269,7 @@ export function BrandStrategy() {
       <JsonLd data={serviceSchema} />
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={faqSchema} />
-      <JsonLd data={organizationSchema} />
+      {/* Removed duplicate organizationSchema; Layout.tsx provides authoritative #organization */}
     </div>
   );
 }

@@ -51,6 +51,15 @@ import { MintsERP } from './pages/MintsERP';
 import { ShieldDesk } from './pages/ShieldDesk';
 import { TrustCentre } from './pages/TrustCentre';
 import { EmergencyResponse } from './pages/EmergencyResponse';
+import { Resources } from './pages/Resources';
+import { ToolsDirectory } from './pages/ToolsDirectory';
+import {
+  SoftwareCostCalculatorPage,
+  CyberReadinessPage,
+  ErpRequirementsPage,
+  AutomationRoiPage,
+  ErpRoiPage,
+} from './pages/ToolCalculators';
 
 const AdminPanel = lazy(() => import('./pages/AdminPanel').then(m => ({ default: m.AdminPanel })));
 
@@ -94,6 +103,14 @@ function renderChildRoutes() {
       <Route path="products/shielddesk/request-demo" element={<Contact initialEnquiryType="ShieldDesk Demo" />} />
       <Route path="trust" element={<TrustCentre />} />
       <Route path="security" element={<TrustCentre />} />
+
+      <Route path="resources" element={<Resources />} />
+      <Route path="tools" element={<ToolsDirectory />} />
+      <Route path="tools/software-development-cost-calculator" element={<SoftwareCostCalculatorPage />} />
+      <Route path="tools/cybersecurity-readiness-assessment" element={<CyberReadinessPage />} />
+      <Route path="tools/erp-requirements-assessment" element={<ErpRequirementsPage />} />
+      <Route path="tools/business-automation-roi-calculator" element={<AutomationRoiPage />} />
+      <Route path="tools/erp-roi-calculator" element={<ErpRoiPage />} />
 
       <Route path="europe-services" element={<EuropeServices />} />
       <Route path="europe-services/software-development" element={<SoftwareDevelopmentEurope />} />

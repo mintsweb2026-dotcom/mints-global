@@ -225,7 +225,7 @@ export function Ecommerce() {
       </section>
       
       <JsonLd data={serviceSchema} />
-      <JsonLd data={organizationSchema} />
+      {/* Removed duplicate organizationSchema; Layout.tsx provides authoritative #organization */}
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={buildFaqSchema(faqs)} />
       

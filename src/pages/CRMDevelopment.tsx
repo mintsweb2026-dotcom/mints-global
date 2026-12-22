@@ -245,7 +245,7 @@ export function CRMDevelopment() {
       </section>
       
       <JsonLd data={serviceSchema} />
-      <JsonLd data={localBusinessSchema} />
+      {/* Removed duplicate localBusinessSchema; Layout.tsx provides authoritative #localbusiness */}
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={buildFaqSchema(faqs)} />
       

@@ -125,8 +125,8 @@ function main() {
             seenIds.add(id);
           }
           const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
-          if (types.includes('Organization') && node['@id'] === 'https://www.mintsglobal.ae/#organization') orgCount++;
-          if (types.includes('LocalBusiness') && node['@id'] === 'https://www.mintsglobal.ae/#localbusiness') localBizCount++;
+          if (types.includes('Organization')) orgCount++;
+          if (types.includes('LocalBusiness')) localBizCount++;
         }
       } catch {
         jsonLdValid = false;

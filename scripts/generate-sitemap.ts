@@ -59,6 +59,35 @@ const staticRoutes = [
   { url: '/about', changefreq: 'monthly', priority: 0.7 },
   { url: '/blog', changefreq: 'weekly', priority: 0.8 },
   { url: '/contact', changefreq: 'monthly', priority: 0.8 },
+  { url: '/resources', changefreq: 'weekly', priority: 0.8 },
+  { url: '/tools', changefreq: 'monthly', priority: 0.8 },
+  { url: '/tools/software-development-cost-calculator', changefreq: 'monthly', priority: 0.7 },
+  { url: '/tools/cybersecurity-readiness-assessment', changefreq: 'monthly', priority: 0.7 },
+  { url: '/tools/erp-requirements-assessment', changefreq: 'monthly', priority: 0.7 },
+  { url: '/tools/business-automation-roi-calculator', changefreq: 'monthly', priority: 0.7 },
+  { url: '/tools/erp-roi-calculator', changefreq: 'monthly', priority: 0.7 },
+  // Translated Arabic (/ar) & German (/de) routes
+  ...[
+    '/',
+    '/about',
+    '/services',
+    '/contact',
+    '/work',
+    '/products',
+    '/products/mints-erp',
+    '/products/mints-erp/request-demo',
+    '/products/shielddesk',
+    '/products/shielddesk/early-access',
+    '/products/shielddesk/request-demo',
+    '/trust',
+    '/digital-marketing',
+    '/software-development',
+    '/cyber-security',
+    '/cyber-security/emergency-response',
+  ].flatMap((base) => [
+    { url: base === '/' ? '/ar' : `/ar${base}`, changefreq: 'monthly', priority: 0.7 },
+    { url: base === '/' ? '/de' : `/de${base}`, changefreq: 'monthly', priority: 0.7 },
+  ]),
 ];
 
 async function generateSitemap() {

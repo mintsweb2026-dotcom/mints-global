@@ -362,8 +362,7 @@ export function SeoOptimization() {
         </div>
       </section>
       
-      <JsonLd data={organizationSchema} />
-      <JsonLd data={localBusinessSchema} />
+      {/* Removed duplicate organizationSchema & localBusinessSchema; Layout.tsx provides authoritative entities */}
       <JsonLd data={serviceSchema} />
       <JsonLd data={faqSchema} />
       <JsonLd data={breadcrumbSchema} />

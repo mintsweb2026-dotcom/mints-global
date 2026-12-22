@@ -227,7 +227,7 @@ export function VideoProduction() {
         </div>
       </section>
       
-      <JsonLd data={organizationSchema} />
+      {/* Removed duplicate organizationSchema; Layout.tsx provides authoritative #organization */}
       <JsonLd data={serviceSchema} />
       <JsonLd data={buildFaqSchema(faqs)} />
       <JsonLd data={breadcrumbSchema} />

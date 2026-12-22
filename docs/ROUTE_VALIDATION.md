@@ -27,14 +27,14 @@ Total routes checked: **55** | Failures: **0**
 | `/digital-marketing/branding` | 200 | 200 | Professional Branding Agency Dubai \| Mints Global | PASS | PASS |
 | `/digital-marketing/video-production` | 200 | 200 | Professional Video Production Services \| Mints Global Dubai | PASS | PASS |
 | `/digital-marketing/photography-graphics` | 200 | 200 | Professional Photography &amp; Design Dubai \| Mints Global | PASS | PASS |
-| `/software-development` | 200 | 200 | Custom Software Development Dubai \| Mints Global | PASS | PASS |
+| `/software-development` | 200 | 200 | Custom Software Development Services \| Mints Global | PASS | PASS |
 | `/software-development/web-apps` | 200 | 200 | Custom Web Application Development Company in Dubai, UAE | PASS | PASS |
 | `/software-development/mobile-apps` | 200 | 200 | Mobile App Developers Dubai UAE \| MINTS Global | PASS | PASS |
 | `/software-development/website-development` | 200 | 200 | Custom Web Design &amp; Development in Dubai , UAE \| Mints Global | PASS | PASS |
 | `/software-development/erp-solutions` | 200 | 200 | ERP Solutions Dubai \| Mints Global | PASS | PASS |
 | `/software-development/crm-development` | 200 | 200 | CRM Development Services Dubai \| Custom Solutions | PASS | PASS |
 | `/software-development/ecommerce` | 200 | 200 | E-Commerce Development Company Dubai \| Mints Global | PASS | PASS |
-| `/cyber-security` | 200 | 200 | Cyber Security Services in Dubai \| Mints Global | PASS | PASS |
+| `/cyber-security` | 200 | 200 | Cybersecurity Services &amp; Security Consulting \| Mints Global | PASS | PASS |
 | `/cyber-security/offensive-security` | 200 | 200 | Offensive Security &amp; Penetration Testing UAE \| MINTS GLOBAL | PASS | PASS |
 | `/cyber-security/cloud-security` | 200 | 200 | Cloud Security Services in Dubai \| Mints Global | PASS | PASS |
 | `/cyber-security/incident-response` | 200 | 200 | Incident Response &amp; DFIR \| Mints Global | PASS | PASS |

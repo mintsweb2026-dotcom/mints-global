@@ -240,7 +240,7 @@ export function SoftwareDevelopment() {
         twitterImage="https://www.mintsglobal.ae/images/software-development-dubai-mints-global.jpg"
       />
       <JsonLd data={serviceSchema} />
-      <JsonLd data={organizationSchema} />
+      {/* Removed duplicate organizationSchema; Layout.tsx provides authoritative #organization */}
       <JsonLd data={webPageSchema} />
       <JsonLd data={buildFaqSchema(faqs)} />
       <section className="relative w-full max-w-7xl mx-auto px-6 lg:px-8 py-20 lg:py-32">

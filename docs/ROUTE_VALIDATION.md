@@ -4,7 +4,7 @@ Total routes checked: **55** | Failures: **0**
 
 | Route | Expected Status | Actual Status | Title | Refresh | Result |
 | --- | --- | --- | --- | --- | --- |
-| `/` | 200 | 200 | Mints Global \| Software, Cybersecurity &amp; Marketing Dubai | PASS | PASS |
+| `/` | 200 | 200 | Mints Global \| Cybersecurity, Software Development &amp; ERP | PASS | PASS |
 | `/about` | 200 | 200 | About Mints Global \| Digital Agency in Dubai, UAE | PASS | PASS |
 | `/contact` | 200 | 200 | Contact Mints Global \| Technology &amp; Digital Services UAE | PASS | PASS |
 | `/services` | 200 | 200 | Services \| Software, Cybersecurity &amp; Marketing \| Mints Global | PASS | PASS |

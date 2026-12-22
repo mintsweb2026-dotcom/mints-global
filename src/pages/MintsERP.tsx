@@ -3,7 +3,21 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Check, Shield, Maximize2, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SEO } from '../components/SEO';
+import { JsonLd } from '../components/JsonLd';
 import { trackEvent } from '../lib/analytics';
+
+const mintsErpSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  '@id': 'https://www.mintsglobal.ae/products/mints-erp#software',
+  name: 'Mints ERP',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  url: 'https://www.mintsglobal.ae/products/mints-erp',
+  description: 'Integrated business management platform unifying HR, sales CRM, finance, projects, workflow automation and helpdesk.',
+  author: { '@id': 'https://www.mintsglobal.ae/#organization' },
+  publisher: { '@id': 'https://www.mintsglobal.ae/#organization' },
+};
 
 const MODULES = [
   { name: 'HR and timesheets', desc: 'Employee directory, org tree, attendance tracking, timesheets and leave planning.' },
@@ -68,6 +82,7 @@ export function MintsERP() {
         canonical="/products/mints-erp"
         rawTitle={true}
       />
+      <JsonLd data={mintsErpSchema} />
 
       {/* Introduction & Actual Product Interface */}
       <section className="max-w-[1440px] mx-auto px-5 md:px-[5vw] py-16 md:py-24">

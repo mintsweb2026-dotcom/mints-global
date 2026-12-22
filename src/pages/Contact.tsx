@@ -8,7 +8,7 @@ import { SEO } from '../components/SEO';
 import { JsonLd } from '../components/JsonLd';
 import { SEO_DATA } from '../lib/seo-data';
 import { COMPANY_INFO } from '../lib/company';
-import { ENQUIRY_CONFIGS, EnquiryType, resolveEnquiryType } from '../lib/enquiry';
+import { ENQUIRY_CONFIGS, EnquiryType, resolveEnquiryType, resolveServiceContext } from '../lib/enquiry';
 import { trackEvent } from '../lib/analytics';
 import { useTranslation } from 'react-i18next';
 
@@ -78,6 +78,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
   }
 
   const config = ENQUIRY_CONFIGS[enquiryType];
+  const serviceContext = resolveServiceContext(rawParam);
 
   const handleFirstInteraction = () => {
     if (!formStarted) {
@@ -129,6 +130,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
       const details = [
         `Enquiry Code: ${config.code}`,
         `Department Routing: ${config.department}`,
+        serviceContext ? `Originating Service: ${serviceContext.id} (${serviceContext.name})` : null,
         config.productId ? `Product ID: ${config.productId}` : null,
         phone.trim() ? `Telephone: ${phone.trim()}` : null,
         country.trim() ? `Country: ${country.trim()}` : null,
@@ -171,16 +173,22 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
         ? t('shielddeskPage.earlyAccess', config.heading)
         : config.type === 'ShieldDesk Demo'
           ? t('shielddeskPage.requestDemo', config.heading)
-          : config.type === 'General Enquiry'
-            ? t('contactPage.eyebrowContact', config.heading)
-            : config.heading;
+          : serviceContext?.category === 'cybersecurity'
+            ? t('contactExtra.cyberHeading', 'Request a cybersecurity assessment')
+            : serviceContext
+              ? config.heading
+              : config.type === 'General Enquiry'
+                ? t('contactPage.eyebrowContact', config.heading)
+                : config.heading;
 
   const displaySubheading =
     config.type === 'Mints ERP Demo'
       ? t('erpPage.subtitle', config.subheading)
       : config.type === 'ShieldDesk Early Access' || config.type === 'ShieldDesk Demo'
         ? t('shielddeskPage.subtitle', config.subheading)
-        : config.subheading;
+        : serviceContext?.category === 'cybersecurity'
+          ? t('contactExtra.cyberSubheading', 'Tell us which systems you would like assessed and what security objectives you want to achieve.')
+          : config.subheading;
 
   const contactMeta = SEO_DATA.contact[lang] || SEO_DATA.contact.en;
 
@@ -396,20 +404,37 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                       </Link>
                     </div>
                   ) : (
-                    <div>
-                      <label htmlFor="c-type" className="block text-sm font-medium text-[#191D19] mb-1.5">
-                        {t('contactPage.enquiryType', 'Enquiry type')} <span className="text-red-600">*</span>
-                      </label>
-                      <select
-                        id="c-type"
-                        value={enquiryType}
-                        onChange={(e) => setEnquiryType(e.target.value as EnquiryType)}
-                        className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
-                      >
-                        {SERVICE_OPTIONS.map((opt) => (
-                          <option key={opt} value={opt}>{t(`enquiryOptions.${opt}`, opt)}</option>
-                        ))}
-                      </select>
+                    <div className="space-y-4">
+                      {serviceContext && (
+                        <div className="p-3.5 rounded-lg bg-[#E4EBDD]/60 border border-[#DDE3DC] flex items-center justify-between gap-4">
+                          <div>
+                            <div className="text-xs font-mono uppercase tracking-wider text-[#42633A]">
+                              {t(`enquiryOptions.${serviceContext.enquiryCategory}`, serviceContext.enquiryCategory)}
+                            </div>
+                            <div className="font-semibold text-sm text-[#10251B]">
+                              {t(serviceContext.translationKey, serviceContext.name)}
+                            </div>
+                          </div>
+                          <Link to="/contact" className="text-xs font-medium text-[#616860] hover:text-[#191D19] underline">
+                            {t('contactPage.changeEnquiry', 'Change enquiry type')}
+                          </Link>
+                        </div>
+                      )}
+                      <div>
+                        <label htmlFor="c-type" className="block text-sm font-medium text-[#191D19] mb-1.5">
+                          {t('contactPage.enquiryType', 'Enquiry type')} <span className="text-red-600">*</span>
+                        </label>
+                        <select
+                          id="c-type"
+                          value={enquiryType}
+                          onChange={(e) => setEnquiryType(e.target.value as EnquiryType)}
+                          className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                        >
+                          {SERVICE_OPTIONS.map((opt) => (
+                            <option key={opt} value={opt}>{t(`enquiryOptions.${opt}`, opt)}</option>
+                          ))}
+                        </select>
+                      </div>
                     </div>
                   )}
 
@@ -483,6 +508,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                             type="tel"
                             value={phone}
                             onChange={(e) => setPhone(e.target.value)}
+                            placeholder="+971 / +44 / +1 ..."
                             className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
                           />
                         </div>
@@ -565,6 +591,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                               type="tel"
                               value={phone}
                               onChange={(e) => setPhone(e.target.value)}
+                              placeholder="+971 / +44 / +1 ..."
                               className="w-full h-11 px-3 rounded-lg border border-[#DDE3DC] text-sm"
                             />
                           </div>

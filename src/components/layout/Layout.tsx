@@ -172,11 +172,27 @@ export function Layout() {
     }
   }, [i18n.language]);
 
-  // Close mobile menu and scroll to top on route change
+  // Close mobile menu and handle fragment scrolling or scroll-to-top on route change
   useEffect(() => {
     setMobileMenuOpen(false);
-    window.scrollTo(0, 0);
-  }, [location.pathname]);
+    if (location.hash) {
+      const targetId = location.hash.slice(1);
+      const scrollToTarget = () => {
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        const prefersReduced =
+          typeof window.matchMedia === 'function' &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+        if (typeof el.focus === 'function') {
+          el.focus({ preventScroll: true });
+        }
+      };
+      requestAnimationFrame(scrollToTarget);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location.pathname, location.hash]);
 
   return (
     <div className="min-h-screen relative flex flex-col selection:bg-olive-500 selection:text-white pb-[var(--cookie-banner-height,0px)] md:pb-0">

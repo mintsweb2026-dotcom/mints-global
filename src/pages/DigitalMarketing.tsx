@@ -10,11 +10,11 @@ import { WhyUsSection } from '../components/common/WhyUsSection';
 
 const subServices = [
   { icon: Search, name: "SEO & Content Strategy", desc: "Climb search rankings organically with high-intent keywords and authoritative content.", link: "/digital-marketing/seo" },
-  { icon: TrendingUp, name: "Performance Marketing", desc: "Data-driven PPC and media buying campaigns optimized for maximum ROI.", link: "/contact" },
+  { icon: TrendingUp, name: "Performance Marketing", desc: "Data-driven PPC and media buying campaigns optimized for maximum ROI.", link: "/digital-marketing/performance-marketing" },
   { icon: Share2, name: "Social Media Management", desc: "Build loyal communities and brand resonance across all major social platforms.", link: "/digital-marketing/smm" },
-  { icon: Target, name: "Brand Strategy", desc: "Define your voice, positioning, and visual identity to stand out in crowded markets.", link: "/contact" },
-  { icon: Video, name: "Video Production", desc: "High-quality video assets for ads, explainers, and corporate communications.", link: "/contact" },
-  { icon: ImageIcon, name: "Photography & Graphics", desc: "Stunning visuals and creative assets that capture attention and drive action.", link: "/contact" }
+  { icon: Target, name: "Brand Strategy", desc: "Define your voice, positioning, and visual identity to stand out in crowded markets.", link: "/digital-marketing/branding" },
+  { icon: Video, name: "Video Production", desc: "High-quality video assets for ads, explainers, and corporate communications.", link: "/digital-marketing/video-production" },
+  { icon: ImageIcon, name: "Photography & Graphics", desc: "Stunning visuals and creative assets that capture attention and drive action.", link: "/digital-marketing/photography-graphics" }
 ];
 
 const faqs = [
@@ -101,8 +101,8 @@ export function DigitalMarketing() {
                 <srv.icon className="text-olive-500 mb-6" size={36} strokeWidth={1.5} />
                 <h3 className="text-xl font-display font-bold mb-3 group-hover:text-olive-500 transition-colors">{srv.name}</h3>
                 <p className="text-brand-white-70 text-sm leading-relaxed mb-8">{srv.desc}</p>
-                <Link to={srv.link} aria-label={`Learn more about ${srv.name}`} className="text-sm font-bold flex items-center gap-2 hover:text-olive-500 transition-colors uppercase tracking-wider">
-                  Learn More <ArrowRight size={16} />
+                <Link to={srv.link} aria-label={`Explore ${srv.name}`} className="text-sm font-bold flex items-center gap-2 hover:text-olive-500 transition-colors uppercase tracking-wider">
+                  Explore {srv.name} <ArrowRight size={16} />
                 </Link>
               </div>
             ))}

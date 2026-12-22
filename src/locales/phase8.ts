@@ -6,6 +6,10 @@ export const phase8Translations = {
       viewCaseStudy: 'View case study',
       readCaseStudy: 'Read case study',
     },
+    contactExtra: {
+      cyberHeading: 'Request a cybersecurity assessment',
+      cyberSubheading: 'Tell us which systems you would like assessed and what security objectives you want to achieve.',
+    },
     breadcrumbs: {
       home: 'Home',
       'mints-erp': 'Mints ERP',
@@ -145,6 +149,10 @@ export const phase8Translations = {
       viewCaseStudy: 'عرض دراسة الحالة',
       readCaseStudy: 'اقرأ دراسة الحالة',
     },
+    contactExtra: {
+      cyberHeading: 'اطلب تقييماً للأمن السيبراني',
+      cyberSubheading: 'أخبرنا عن الأنظمة التي ترغب في تقييمها والأهداف الأمنية التي تسعى لتحقيقها.',
+    },
     breadcrumbs: {
       home: 'الرئيسية',
       'mints-erp': 'Mints ERP',
@@ -283,6 +291,10 @@ export const phase8Translations = {
       home: 'Startseite',
       viewCaseStudy: 'Fallstudie ansehen',
       readCaseStudy: 'Fallstudie lesen',
+    },
+    contactExtra: {
+      cyberHeading: 'Sicherheitsbewertung anfordern',
+      cyberSubheading: 'Teilen Sie uns mit, welche Systeme geprüft werden sollen und welche Sicherheitsziele Sie verfolgen.',
     },
     breadcrumbs: {
       home: 'Startseite',

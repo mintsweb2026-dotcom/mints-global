@@ -10,12 +10,12 @@ import { SafeImage } from '../components/SafeImage';
 import { buildFaqSchema } from '../lib/schema-helpers';
 
 const subServices = [
-  { icon: ShieldAlert, name: "Offensive Security", desc: "Rigorous penetration testing, red teaming, and vulnerability assessments to expose critical flaws." },
-  { icon: Activity, name: "Incident Response", desc: "Rapid remediation, forensic analysis, and damage control during an active cyber breach." },
-  { icon: FileLock2, name: "Managed Advisory", desc: "Virtual CISO services and ongoing strategic security guidance tailored to your risks." },
-  { icon: ShieldCheck, name: "Compliance & GRC", desc: "Attain and maintain NESA, ISO 27001, GDPR, and other critical frameworks effortlessly." },
-  { icon: CloudLightning, name: "Cloud Security", desc: "Auditing and securing AWS, Azure, and Google Cloud environments against misconfigurations." },
-  { icon: Cpu, name: "OT/IoT Security", desc: "Protecting critical infrastructure, industrial logic, and smart devices from malicious manipulation." }
+  { icon: ShieldAlert, name: "Offensive Security", desc: "Rigorous penetration testing, red teaming, and vulnerability assessments to expose critical flaws.", href: "/cyber-security/offensive-security" },
+  { icon: Activity, name: "Incident Response", desc: "Rapid remediation, forensic analysis, and damage control during an active cyber breach.", href: "/cyber-security/incident-response" },
+  { icon: FileLock2, name: "Managed Advisory", desc: "Virtual CISO services and ongoing strategic security guidance tailored to your risks.", href: "/cyber-security/managed-advisory" },
+  { icon: ShieldCheck, name: "Compliance & GRC", desc: "Attain and maintain NESA, ISO 27001, GDPR, and other critical frameworks effortlessly.", href: "/cyber-security/compliance-grc" },
+  { icon: CloudLightning, name: "Cloud Security", desc: "Auditing and securing AWS, Azure, and Google Cloud environments against misconfigurations.", href: "/cyber-security/cloud-security" },
+  { icon: Cpu, name: "OT/IoT Security", desc: "Protecting critical infrastructure, industrial logic, and smart devices from malicious manipulation.", href: "/cyber-security/ot-iot-security" }
 ];
 
 const faqs = [
@@ -37,74 +37,12 @@ const faqs = [
   }
 ];
 
-const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@type": ["ProfessionalService", "LocalBusiness"],
-  "name": "Mints Global",
-  "url": "https://www.mintsglobal.ae/cyber-security/",
-  "logo": "https://www.mintsglobal.ae/images/mints-global-logo.svg",
-  "image": "https://www.mintsglobal.ae/images/hero-cyber-security.webp",
-  "description": "Mints Global provides enterprise-grade Cyber Security services in Dubai including threat detection, network protection, penetration testing, and compliance auditing for UAE businesses.",
-  "telephone": "+971-50-294-3916",
-  "email": "info@mintsglobal.ae",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Office #315, 3rd Floor, Bank Street Building, Bur Dubai",
-    "addressLocality": "Dubai",
-    "addressRegion": "Dubai",
-    "postalCode": "00000",
-    "addressCountry": "AE"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": "25.2048",
-    "longitude": "55.2708"
-  },
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
-      "opens": "09:00",
-      "closes": "18:00"
-    }
-  ],
-  "sameAs": [
-    "https://www.linkedin.com/company/mintsglobal",
-    "https://twitter.com/mintsglobal",
-    "https://www.instagram.com/mintsglobal"
-  ],
-  "priceRange": "$$",
-  "areaServed": {
-    "@type": "GeoCircle",
-    "geoMidpoint": {
-      "@type": "GeoCoordinates",
-      "latitude": "25.2048",
-      "longitude": "55.2708"
-    },
-    "geoRadius": "100000"
-  },
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Cyber Security Services",
-    "itemListElement": [
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Threat Detection & Monitoring" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Network Security & Firewall Protection" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Penetration Testing" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cyber Security Compliance Audit" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Incident Response" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cloud Security" } }
-    ]
-  }
-};
-
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   "name": "Cyber Security Services in Dubai",
   "provider": {
-    "@type": "Organization",
-    "name": "Mints Global",
-    "url": "https://www.mintsglobal.ae"
+    "@id": "https://www.mintsglobal.ae/#organization"
   },
   "serviceType": "Cyber Security",
   "areaServed": {
@@ -112,12 +50,12 @@ const serviceSchema = {
     "name": "United Arab Emirates"
   },
   "description": "Comprehensive cyber security solutions for businesses in Dubai and the UAE, including network security, penetration testing, threat intelligence, and compliance management.",
-  "url": "https://www.mintsglobal.ae/cyber-security/",
+  "url": "https://www.mintsglobal.ae/cyber-security",
   "offers": {
     "@type": "Offer",
     "availability": "https://schema.org/InStock",
     "priceCurrency": "AED",
-    "url": "https://www.mintsglobal.ae/cyber-security/"
+    "url": "https://www.mintsglobal.ae/cyber-security"
   }
 };
 
@@ -142,7 +80,6 @@ export function CyberSecurity() {
         twitterDescription={lang === 'en' ? "Mints Global delivers enterprise-grade Cyber Security solutions in Dubai — threat detection, network protection & compliance. Get a free security audit today!" : undefined}
         twitterImage="https://www.mintsglobal.ae/images/hero-cyber-security.webp"
       />
-      <JsonLd data={localBusinessSchema} />
       <JsonLd data={serviceSchema} />
       <JsonLd data={buildFaqSchema(faqs)} />
       <section className="relative w-full max-w-7xl mx-auto px-6 lg:px-8 py-20 lg:py-32">
@@ -183,8 +120,8 @@ export function CyberSecurity() {
                 <srv.icon className="text-olive-500 mb-6" size={36} strokeWidth={1.5} />
                 <h3 className="text-xl font-display font-bold mb-3 group-hover:text-olive-500 transition-colors">{srv.name}</h3>
                 <p className="text-brand-white-70 text-sm leading-relaxed mb-8">{srv.desc}</p>
-                <Link to="/contact" aria-label={`Learn more about ${srv.name}`} className="text-sm font-bold flex items-center gap-2 hover:text-olive-500 transition-colors uppercase tracking-wider">
-                  Learn More <ArrowRight size={16} />
+                <Link to={srv.href} aria-label={`Explore ${srv.name}`} className="text-sm font-bold flex items-center gap-2 hover:text-olive-500 transition-colors uppercase tracking-wider">
+                  Explore {srv.name} <ArrowRight size={16} />
                 </Link>
               </div>
             ))}

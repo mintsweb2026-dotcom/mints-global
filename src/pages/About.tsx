@@ -148,7 +148,7 @@ export function About() {
       </section>
 
       {/* Team Section */}
-      <section className="py-24 max-w-7xl mx-auto px-6 lg:px-8 w-full">
+      <section id="leadership" tabIndex={-1} className="py-24 max-w-7xl mx-auto px-6 lg:px-8 w-full scroll-mt-28 focus:outline-none">
         <div className="text-center mb-16">
           <span className="text-olive-500 text-sm font-bold tracking-widest uppercase block mb-4">{t('about.team.badge')}</span>
           <h2 className="font-display text-4xl md:text-5xl font-black uppercase">

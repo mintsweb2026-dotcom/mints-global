@@ -2,30 +2,41 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  /* Signature Mints ERP Color Palette from https://erp.mintsglobal.ae */
-  --color-olive-950: #0a0e0b;
-  --color-olive-900: #182012;
+  /* Signature Mints Global Design System Tokens */
+  --color-deep-forest: #10251B;
+  --color-mints-green: #42633A;
+  --color-secondary-olive: #687A3B;
+  --color-soft-sage: #E4EBDD;
+  --color-warm-ivory: #F8F8F4;
+  --color-text-primary: #191D19;
+  --color-text-secondary: #616860;
+  --color-near-black: #0B100D;
+  --color-border-subtle: #DDE3DC;
+
+  /* Existing Olive Scale (Preserved for compatibility) */
+  --color-olive-950: #0B100D;
+  --color-olive-900: #10251B;
   --color-olive-800: #252F18;
   --color-olive-700: #353E20;
-  --color-olive-600: #515E2C;
+  --color-olive-600: #42633A;
   --color-olive-500: #687838;
   --color-olive-400: #8FA363;
   --color-olive-300: #A5BD79;
   --color-olive-200: #C3D2A3;
-  --color-olive-100: #DBE4C7;
-  --color-olive-50:  #EDF2E2;
+  --color-olive-100: #E4EBDD;
+  --color-olive-50:  #F8F8F4;
 
   /* Semantic Brand Tokens */
-  --color-brand-white: #182012;
-  --color-brand-white-70: #5A644D;
-  --color-brand-white-60: #5A644D;
+  --color-brand-white: #191D19;
+  --color-brand-white-70: #616860;
+  --color-brand-white-60: #616860;
   --color-brand-white-40: #859177;
   --color-brand-black: #FFFFFF;
-  --color-brand-black-light: #F5F7F4;
-  --color-dark-green: #182012;
+  --color-brand-black-light: #F8F8F4;
+  --color-dark-green: #10251B;
   --color-dark-green-muted: #353E20;
   --color-brand-beige: #FFFFFF;
-  --color-brand-beige-dark: #F0F0F0;
+  --color-brand-beige-dark: #F8F8F4;
   
   /* Modern Typography from https://erp.mintsglobal.ae */
   --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -61,7 +72,16 @@
   }
 
   p {
-    color: #5A644D;
+    color: #616860;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 

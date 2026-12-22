@@ -1,69 +1,16 @@
-import { useState, useRef, useEffect } from 'react';
-import { motion, useScroll, useTransform, AnimatePresence } from 'motion/react';
-import { SafeCountUp as CountUp } from '../components/SafeCountUp';
-import { ShieldCheck, Zap, LineChart, Globe2, Rocket, Headphones, ChevronLeft, ChevronRight, Calendar, User, ArrowRight } from 'lucide-react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Calendar, User, Phone, MessageCircle, ShieldAlert, Check } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { SEO_DATA } from '../lib/seo-data';
 import { JsonLd } from '../components/JsonLd';
-import { AnimatedChars } from '../components/AnimatedChars';
-import { Magnetic } from '../components/Magnetic';
-import { useWorks } from '../hooks/useWorks';
-import { getPosts, BlogPost, STATIC_POSTS } from '../data/posts';
 import { SafeImage } from '../components/SafeImage';
-import { organizationSchema, professionalServiceSchema, localBusinessSchema, buildFaqSchema } from '../lib/schema-helpers';
-
-
-const faqSchema = buildFaqSchema([
-  {
-    q: "What services does Mints Global offer?",
-    a: "Mints Global offers digital marketing, SEO, social media marketing, PPC advertising, enterprise software development, mobile app development, and cybersecurity solutions in Dubai."
-  },
-  {
-    q: "Is Mints Global the best digital marketing agency in Dubai?",
-    a: "Mints Global is a premium Dubai-based digital agency delivering ROI-driven marketing and tech solutions that bridge Middle Eastern and European markets for global brands."
-  },
-  {
-    q: "How can I get started with Mints Global?",
-    a: "You can contact Mints Global through the website at mintsglobal.ae to book a free consultation with our Dubai marketing experts."
-  }
-]);
-
-const Marquee = () => {
-  const { t } = useTranslation();
-  const rawTicker = t('marquee', { returnObjects: true });
-  const TICKER = Array.isArray(rawTicker) ? rawTicker : [
-    "STRATEGIC BRANDING",
-    "ENTERPRISE SOFTWARE",
-    "CYBER SECURITY",
-    "AI INTEGRATION",
-    "SEO & GROWTH MARKETING",
-    "CLOUD ARCHITECTURE"
-  ];
-
-  return (
-  <div className="w-full overflow-hidden border-y border-[#E4E4E4] py-8 my-0 relative z-20 bg-[#F0F0F0]">
-    <div className="whitespace-nowrap animate-marquee inline-flex items-center gap-12 opacity-90">
-      {[...Array(4)].map((_, i) => (
-        <div key={i} className="flex items-center gap-12">
-          {TICKER.map((item, idx) => (
-            <div key={idx} className="flex items-center gap-12">
-             <span className={idx % 2 === 0 
-               ? "text-[#182012] font-black text-4xl md:text-6xl uppercase tracking-widest cursor-default"
-               : "text-transparent [-webkit-text-stroke:1.5px_#182012] font-black text-4xl md:text-6xl uppercase tracking-widest cursor-default"
-             }>
-               {item}
-             </span>
-              <span className="text-olive-500 text-3xl">✦</span>
-            </div>
-          ))}
-        </div>
-      ))}
-    </div>
-  </div>
-  );
-};
+import { useWorks } from '../hooks/useWorks';
+import { getProjectSlug } from '../data/projects';
+import { getPosts, BlogPost, STATIC_POSTS } from '../data/posts';
+import { getOptimizedUrl } from './Portfolio';
+import { organizationSchema, professionalServiceSchema, localBusinessSchema } from '../lib/schema-helpers';
 
 export function Home() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
@@ -71,23 +18,11 @@ export function Home() {
   const lang = (i18n.language as 'en' | 'ar' | 'de') || 'en';
   const meta = SEO_DATA.home[lang] || SEO_DATA.home.en;
 
-  const heroRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"]
-  });
-
-  const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "35%"]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.85, 1], [1, 0.6, 0]);
-  const astronautScale = useTransform(scrollYProgress, [0, 1], [1, 1.18]);
-  const astronautY = useTransform(scrollYProgress, [0, 1], ["0%", "-12%"]);
-  const astronautRotate = useTransform(scrollYProgress, [0, 1], [0, 2]);
-
   const testimonials = [
     { name: t('testimonials.i1.name'), role: t('testimonials.i1.role'), doc: t('testimonials.i1.doc') },
     { name: t('testimonials.i2.name'), role: t('testimonials.i2.role'), doc: t('testimonials.i2.doc') },
     { name: t('testimonials.i3.name'), role: t('testimonials.i3.role'), doc: t('testimonials.i3.doc') },
-    { name: t('testimonials.i4.name'), role: t('testimonials.i4.role'), doc: t('testimonials.i4.doc') }
+    { name: t('testimonials.i4.name'), role: t('testimonials.i4.role'), doc: t('testimonials.i4.doc') },
   ];
 
   const handlePrevTestimonial = () => {
@@ -99,796 +34,784 @@ export function Home() {
   };
 
   const { works } = useWorks();
-  const featuredWorks = works.filter(w => w.featured);
-  const recentProjects = featuredWorks.length > 0 ? featuredWorks : works.slice(0, 4);
+  const featuredWorks = works.filter((w) => w.featured);
+  const selectedWorks = (featuredWorks.length >= 4 ? featuredWorks : works).slice(0, 4);
+
   const [recentPosts, setRecentPosts] = useState<BlogPost[]>(() => STATIC_POSTS.slice(0, 3));
-
   useEffect(() => {
-    getPosts().then(fetched => setRecentPosts(fetched.slice(0, 3)));
-  }, []);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveTestimonial((prev) => (prev === 3 ? 0 : prev + 1)); // 4 testimonials
-    }, 5000);
-    return () => clearInterval(timer);
+    getPosts().then((fetched) => setRecentPosts(fetched.slice(0, 3)));
   }, []);
 
   return (
-    <div className="relative flex flex-col w-full overflow-x-hidden">
-      <SEO 
+    <div className="relative flex flex-col w-full bg-white text-[#191D19]">
+      <SEO
         title={meta.title}
         description={meta.description}
-        keywords={["digital agency Dubai", "software development company UAE", "cyber security agency", "digital marketing agency", "Mints Global"]}
+        keywords={['digital agency Dubai', 'software development company UAE', 'cybersecurity consultancy Dubai', 'digital marketing agency', 'Mints Global']}
         canonical="/"
-        ogTitle={lang === 'en' ? "Best Digital Marketing Agency Dubai | Mints Global" : undefined}
-        ogDescription={lang === 'en' ? "Mints Global is Dubai's best digital marketing agency delivering ROI-driven marketing, software & cybersecurity solutions. Get a free consultation today!" : undefined}
-        ogImage={lang === 'en' ? "https://www.mintsglobal.ae/images/og-mintsglobal-1200x630.jpg" : undefined}
-        twitterTitle={lang === 'en' ? "Best Digital Marketing Agency Dubai | Mints Global" : undefined}
-        twitterDescription={lang === 'en' ? "Dubai's best digital marketing agency. ROI-driven marketing, software & cybersecurity for global brands. Book your free consultation now!" : undefined}
-        twitterImage={lang === 'en' ? "https://www.mintsglobal.ae/images/twitter-mintsglobal-1200x628.jpg" : undefined}
+        ogImage={lang === 'en' ? 'https://www.mintsglobal.ae/images/og-mintsglobal-1200x630.jpg' : undefined}
+        twitterImage={lang === 'en' ? 'https://www.mintsglobal.ae/images/twitter-mintsglobal-1200x628.jpg' : undefined}
       />
       <JsonLd data={organizationSchema} />
       <JsonLd data={localBusinessSchema} />
       <JsonLd data={professionalServiceSchema} />
-      
-      {/* Hero Section */}
-      <section ref={heroRef} className="relative w-full h-[100svh] min-h-[650px] overflow-hidden bg-[#050a06]">
-        {/* Background Parallax Image — full-width centered, no horizontal offset */}
-        <motion.div 
-          style={{ y: heroY, opacity: heroOpacity }}
-          className="absolute inset-0 z-0 w-full h-full overflow-hidden"
-        >
-          {/* Full-bleed hero image, centered */}
-          <motion.div
-            style={{ 
-              scale: astronautScale, 
-              y: astronautY, 
-              rotate: astronautRotate 
-            }}
-            className="absolute inset-0 w-full h-full will-change-transform pointer-events-none"
-          >
-            <SafeImage
-              src="/web-1.webp"
-              fallbackSrc="/web 1.webp"
-              alt="Mints Global creative digital agency hero"
-              width="3840"
-              height="2160"
-              sizes="100vw"
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-              className="w-full h-full object-cover object-center pointer-events-none [image-rendering:high-quality]"
-            />
-          </motion.div>
 
-          {/* Top vignette — dark fade at top to blend with navbar */}
-          <div className="absolute inset-x-0 top-0 h-[30%] bg-gradient-to-b from-[#050a06]/75 via-[#050a06]/20 to-transparent z-10 pointer-events-none" />
-          {/* Bottom vignette — deep dark cinematic fade without any milky/white haze */}
-          <div className="absolute inset-x-0 bottom-0 h-[35%] bg-gradient-to-t from-[#050a06] via-[#050a06]/60 to-transparent z-10 pointer-events-none" />
-          {/* Subtle left + right edge darkening */}
-          <div className="absolute inset-y-0 left-0 w-[15%] bg-gradient-to-r from-[#050a06]/50 to-transparent z-10 pointer-events-none" />
-          <div className="absolute inset-y-0 right-0 w-[15%] bg-gradient-to-l from-[#050a06]/50 to-transparent z-10 pointer-events-none" />
-
-          {/* Particle Grid Overlay */}
-          <div className="absolute inset-0 z-10 pointer-events-none opacity-10 bg-[radial-gradient(#4d7a3c_1px,transparent_1px)] [background-size:40px_40px]" />
-
-          {/* Noise overlay */}
-          <div className="absolute inset-0 z-10 opacity-[0.03] bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIj48ZmlsdGVyIGlkPSJub2lzZSIgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuNjUiIG51bU9jdGF2ZXM9IjMiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ0cmFuc3BhcmVudCIgZmlsdGVyPSJ1cmwoI25vaXNlKSIvPjwvc3ZnPg==')] pointer-events-none" />
-          
-          {/* Atmospheric glow — centered behind image subject */}
-          <div className="absolute top-[15%] left-1/2 -translate-x-1/2 w-[55vw] h-[55vw] bg-radial from-olive-500/15 via-emerald-950/10 to-transparent rounded-full blur-[140px] z-0 pointer-events-none" />
-        </motion.div>
-
-        {/* FOREGROUND HERO CONTENT — absolutely pinned to bottom-center, matching reference */}
-        <div className="dark-hero absolute inset-x-0 bottom-0 z-20 flex flex-col items-center text-center px-4 sm:px-6 lg:px-8 pb-20 sm:pb-28">
-          <h1 className="sr-only">Best Digital Marketing Agency in Dubai</h1>
-
-          {/* Giant centered headline */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display font-black tracking-tight flex flex-col items-center gap-0 leading-none mb-4 sm:mb-5"
-            aria-hidden="true"
-          >
-            <span className="text-white text-[clamp(1.8rem,4.5vw,5rem)] leading-[0.9] tracking-[-0.02em] uppercase block drop-shadow-[0_2px_24px_rgba(0,0,0,0.85)]">
-              {t('hero.line1')}
-            </span>
-            <span className="text-white text-[clamp(1.8rem,4.5vw,5rem)] leading-[0.9] tracking-[-0.02em] uppercase block drop-shadow-[0_2px_24px_rgba(0,0,0,0.85)]">
-              {t('hero.line2')}
-            </span>
-          </motion.div>
-
-          {/* Subtitle */}
-          <motion.p 
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 0.8 }}
-            className="text-white/80 max-w-[400px] text-sm sm:text-[15px] font-normal leading-relaxed mb-8 sm:mb-10 text-center drop-shadow-md"
-          >
-            {t('hero.desc')}
-          </motion.p>
-
-          {/* CTA Buttons */}
-          <motion.div 
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.0, duration: 0.8 }}
-            className="flex flex-col sm:flex-row gap-3 items-center justify-center"
-          >
-            <Magnetic>
-              <div className="inline-block">
-                <Link
-                  to="/contact"
-                  className="bg-[#687838] border border-[#687838] text-white px-8 py-3.5 rounded-full font-bold uppercase tracking-[0.12em] text-xs hover:bg-[#515E2C] transition-all duration-300 flex items-center gap-2 shadow-lg"
-                >
-                  {t('hero.startProject')}
-                </Link>
-              </div>
-            </Magnetic>
-            <Magnetic>
-              <div className="inline-block">
-                <Link
-                  to="/work"
-                  className="bg-white/15 border border-[#F5F2EB]/30 text-white px-8 py-3.5 rounded-full font-bold uppercase tracking-[0.12em] text-xs hover:bg-white/25 transition-all duration-300 backdrop-blur-sm block shadow-sm"
-                >
-                  {t('hero.viewWork')}
-                </Link>
-              </div>
-            </Magnetic>
-          </motion.div>
+      {/* 01. ASTRONAUT HERO (Preserved Original Artwork & Green Atmosphere) */}
+      <section className="relative w-full min-h-[640px] h-[100svh] max-h-[960px] overflow-hidden bg-[#0B100D] flex items-end">
+        <div className="absolute inset-0 z-0">
+          <SafeImage
+            src="/web-1.webp"
+            fallbackSrc="/web 1.webp"
+            alt="Mints Global astronaut hero in green space atmosphere"
+            width="3840"
+            height="2160"
+            sizes="100vw"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            className="w-full h-full object-cover object-[50%_25%] md:object-center pointer-events-none"
+          />
+          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#0B100D]/70 to-transparent pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-[#0B100D] via-[#0B100D]/75 to-transparent pointer-events-none" />
         </div>
 
-        {/* Scroll indicator — fades out before reaching next section to prevent overlap */}
-        <motion.button 
-          initial={{ opacity: 0 }} 
-          animate={{ opacity: 1 }} 
-          transition={{ delay: 2 }}
-          style={{ opacity: useTransform(scrollYProgress, [0, 0.55, 0.75], [1, 0.4, 0]) }}
-          onClick={() => window.scrollTo({ top: window.innerHeight - 100, behavior: 'smooth' })}
-          className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-white/50 z-20 hover:text-white transition-colors cursor-pointer pointer-events-auto"
-        >
-          <motion.div animate={{ y: [0, 6, 0] }} transition={{ repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}>
-            ↓
-          </motion.div>
-          <span>Scroll</span>
-        </motion.button>
-      </section>
-
-      <Marquee />
-
-      {/* Services Section */}
-      <section className="w-full py-16 sm:py-24 lg:py-32 bg-[#F0F0F0] relative z-10 border-t border-[#E4E4E4]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-20 gap-8">
-           <div>
-             <span className="text-olive-500 text-sm font-bold tracking-widest uppercase block mb-4">{t('capabilities.badge')}</span>
-             <h2 className="font-display text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tight">{t('capabilities.title')}</h2>
-           </div>
-           <Magnetic>
-             <div className="inline-block">
-               <Link to="/services" className="shrink-0 flex items-center gap-2 text-brand-white hover:text-olive-500 transition-colors font-bold group pb-2 block">
-                 {t('capabilities.explore')} <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-               </Link>
-             </div>
-           </Magnetic>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {/* Card 1 */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="group bg-white border border-[#E4E4E4] hover:border-olive-500/40 shadow-sm rounded-2xl sm:rounded-[2rem] p-6 sm:p-8 lg:p-10 hover:-translate-y-2 hover:shadow-2xl transition-all duration-500 cursor-pointer overflow-hidden relative flex flex-col justify-between"
-          >
-             <div className="absolute top-0 right-0 w-32 h-32 bg-olive-500/10 rounded-full blur-[50px] group-hover:bg-olive-500/20 transition-all duration-500 -translate-y-1/2 translate-x-1/2" />
-             <div>
-               <div className="w-16 h-16 bg-white rounded-2xl mb-8 flex items-center justify-center text-olive-500 text-2xl font-black shadow-sm border border-[#E4E4E4] group-hover:scale-110 transition-all duration-500">
-                 <span className="group-hover:animate-bob inline-block">01</span>
-               </div>
-               
-               <div className="w-full aspect-[16/10] rounded-2xl overflow-hidden mb-6 border border-[#E4E4E4]">
-                  <SafeImage 
-                    src="/images/data-driven-marketing-dubai.webp" 
-                    fallbackSrc="/images/photography-graphics-services-dubai.webp"
-                    alt="Marketing team reviewing performance analytics" 
-                    width="800" 
-                    height="500" 
-                    loading="lazy" 
-                    decoding="async"
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-               </div>
-
-               <h2 className="text-3xl font-display font-black mb-6 uppercase leading-tight text-[#182012]">{t('capabilities.s1.title', {defaultValue: 'Digital Marketing Services That Drive Real ROI'})}</h2>
-               <p className="text-brand-white-70 mb-8 text-sm leading-loose tracking-wide">
-                 {t('capabilities.s1.desc')}
-               </p>
-
-               <div className="space-y-6 mb-10">
-                 <div className="flex gap-4 items-start">
-                   <SafeImage 
-                     src="/images/website-development-dubai.webp" fallbackSrc="/favicon-96x96.webp" 
-                     alt="Search rankings and organic traffic dashboard" 
-                     width="800" 
-                     height="600" 
-                     loading="lazy" 
-                     decoding="async"
-                     className="w-16 h-12 object-cover rounded-lg border border-[#E4E4E4] shrink-0"
-                   />
-                   <div>
-                     <h3 className="text-sm font-bold text-[#182012] uppercase tracking-wider leading-snug">SEO & Search Marketing for UAE Businesses</h3>
-                     <h4 className="text-[10px] text-olive-500 font-bold uppercase tracking-widest mt-1">Local SEO for Dubai & GCC Markets</h4>
-                   </div>
-                 </div>
-
-                 <div className="flex gap-4 items-start">
-                   <SafeImage 
-                     src="/images/mobile-app-development-dubai.webp" fallbackSrc="/favicon-96x96.webp" 
-                     alt="Social campaign creative and ad manager metrics" 
-                     width="800" 
-                     height="600" 
-                     loading="lazy" 
-                     decoding="async"
-                     className="w-16 h-12 object-cover rounded-lg border border-[#E4E4E4] shrink-0"
-                   />
-                   <div>
-                     <h3 className="text-sm font-bold text-[#182012] uppercase tracking-wider leading-snug">Social Media Marketing & Paid Advertising</h3>
-                     <h4 className="text-[10px] text-olive-500 font-bold uppercase tracking-widest mt-1">Meta Ads, Google Ads & LinkedIn Campaigns</h4>
-                   </div>
-                 </div>
-
-                 <div className="flex gap-4 items-start">
-                   <div className="w-16 h-12 rounded-lg border border-dashed border-[#E4E4E4] flex items-center justify-center shrink-0 text-olive-500">✍️</div>
-                   <div>
-                     <h3 className="text-sm font-bold text-[#182012] uppercase tracking-wider leading-snug">Content Marketing & Brand Storytelling</h3>
-                   </div>
-                 </div>
-               </div>
-             </div>
-             <Link to="/digital-marketing" aria-label="Learn more about Digital Marketing Services" className="text-sm font-black uppercase tracking-widest flex items-center gap-2 hover:text-olive-500 transition-colors w-max mt-auto">{t('capabilities.learnMore')} <span className="sr-only">about Digital Marketing</span> <ArrowRight size={16} /></Link>
-          </motion.div>
-
-          {/* Card 2 */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="group bg-white border border-[#E4E4E4] hover:border-olive-500/40 shadow-sm rounded-2xl sm:rounded-[2rem] p-6 sm:p-8 lg:p-10 hover:-translate-y-2 hover:shadow-2xl transition-all duration-500 cursor-pointer overflow-hidden relative flex flex-col justify-between"
-          >
-             <div className="absolute top-0 right-0 w-32 h-32 bg-olive-500/10 rounded-full blur-[50px] group-hover:bg-olive-500/20 transition-all duration-500 -translate-y-1/2 translate-x-1/2" />
-             <div>
-               <div className="w-16 h-16 bg-white rounded-2xl mb-8 flex items-center justify-center text-olive-500 text-2xl font-black shadow-sm border border-[#E4E4E4] group-hover:scale-110 transition-all duration-500">
-                 <span className="group-hover:animate-bob inline-block delay-75">02</span>
-               </div>
-
-               <div className="w-full aspect-[16/10] rounded-2xl overflow-hidden mb-6 border border-[#E4E4E4]">
-                  <SafeImage 
-                    src="/images/business-software-solutions-globe.webp" 
-                    fallbackSrc="/images/web-application-development-services-dubai.webp"
-                    alt="Web and mobile software architecture overview" 
-                    width="800" 
-                    height="500" 
-                    loading="lazy" 
-                    decoding="async"
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-               </div>
-
-               <h2 className="text-3xl font-display font-black mb-6 uppercase leading-tight text-[#182012]">{t('capabilities.s2.title', {defaultValue: 'Enterprise Software Development Dubai'})}</h2>
-               <p className="text-brand-white-70 mb-8 text-sm leading-loose tracking-wide">
-                 {t('capabilities.s2.desc')}
-               </p>
-
-               <div className="space-y-6 mb-10">
-                 <div>
-                   <h3 className="text-sm font-bold text-[#182012] uppercase tracking-wider leading-snug">Scalable Web & Mobile Architectures</h3>
-                   <h4 className="text-[10px] text-olive-500 font-bold uppercase tracking-widest mt-1">Next.js, React Native & Microservices</h4>
-                 </div>
-
-                 <div>
-                   <h3 className="text-sm font-bold text-[#182012] uppercase tracking-wider leading-snug">ERP & Custom Business Systems</h3>
-                 </div>
-
-                 <div>
-                   <h3 className="text-sm font-bold text-[#182012] uppercase tracking-wider leading-snug">E-Commerce Solutions for Middle East Markets</h3>
-                 </div>
-               </div>
-             </div>
-             <Link to="/software-development" aria-label="Learn more about Enterprise Software Development Dubai" className="text-sm font-black uppercase tracking-widest flex items-center gap-2 hover:text-olive-500 transition-colors w-max mt-auto">{t('capabilities.learnMore')} <span className="sr-only">about Software Development</span> <ArrowRight size={16} /></Link>
-          </motion.div>
-
-          {/* Card 3 */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="group bg-white border border-[#E4E4E4] hover:border-olive-500/40 shadow-sm rounded-2xl sm:rounded-[2rem] p-6 sm:p-8 lg:p-10 hover:-translate-y-2 hover:shadow-2xl transition-all duration-500 cursor-pointer overflow-hidden relative flex flex-col justify-between"
-          >
-             <div className="absolute top-0 right-0 w-32 h-32 bg-olive-500/10 rounded-full blur-[50px] group-hover:bg-olive-500/20 transition-all duration-500 -translate-y-1/2 translate-x-1/2" />
-             <div>
-               <div className="w-16 h-16 bg-white rounded-2xl mb-8 flex items-center justify-center text-olive-500 text-2xl font-black shadow-sm border border-[#E4E4E4] group-hover:scale-110 transition-all duration-500">
-                 <span className="group-hover:animate-bob inline-block delay-150">03</span>
-               </div>
-
-               <div className="w-full aspect-[16/10] rounded-2xl overflow-hidden mb-6 border border-[#E4E4E4]">
-                  <SafeImage 
-                    src="/images/cybersecurity-threat-intelligence-dubai.webp" 
-                    fallbackSrc="/images/iso-27001-certification-in-dubai.webp" 
-                    alt="Security team monitoring threat intelligence feed" 
-                    width="800" 
-                    height="500" 
-                    loading="lazy" 
-                    decoding="async" 
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-               </div>
-
-               <h2 className="text-3xl font-display font-black mb-6 uppercase leading-tight text-[#182012]">{t('capabilities.s3.title', {defaultValue: 'Cybersecurity Solutions for Global Brands'})}</h2>
-               <p className="text-brand-white-70 mb-8 text-sm leading-loose tracking-wide">
-                 {t('capabilities.s3.desc')}
-               </p>
-
-               <div className="space-y-6 mb-10">
-                 <div>
-                   <h3 className="text-sm font-bold text-[#182012] uppercase tracking-wider leading-snug">Military-Grade Cyber Protection Services</h3>
-                   <h4 className="text-[10px] text-olive-500 font-bold uppercase tracking-widest mt-1">Threat Detection & Incident Response</h4>
-                 </div>
-
-                 <div>
-                   <h3 className="text-sm font-bold text-[#182012] uppercase tracking-wider leading-snug">Compliance & Data Privacy Consulting</h3>
-                 </div>
-               </div>
-             </div>
-             <Link to="/cyber-security" aria-label="Learn more about Cybersecurity Solutions for Global Brands" className="text-sm font-black uppercase tracking-widest flex items-center gap-2 hover:text-olive-500 transition-colors w-max mt-auto">{t('capabilities.learnMore')} <span className="sr-only">about Cyber Security</span> <ArrowRight size={16} /></Link>
-          </motion.div>
-        </div>
-        </div>
-      </section>
-
-      {/* Portfolio Preview Section */}
-      <section className="py-16 sm:py-24 lg:py-32 w-full bg-[#F5F7F4] border-t border-[#E4E4E4] relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-20 gap-8">
-            <div>
-              <span className="text-olive-500 text-sm font-bold tracking-widest uppercase block mb-4">Selected Work</span>
-              <h2 className="font-display text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tight">Our Work</h2>
+        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-5 md:px-[5vw] pb-12 md:pb-16 pt-28">
+          <div className="max-w-3xl">
+            <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#E4EBDD] mb-4">
+              Dubai, UAE · Technology &amp; Digital Services
+            </p>
+            <h1 className="font-display font-bold text-white text-[clamp(2.35rem,5.4vw,5.25rem)] leading-[1.03] tracking-[-0.025em] mb-5">
+              We build software. Grow brands. Secure businesses.
+            </h1>
+            <p className="text-[#E4EBDD]/90 text-base md:text-lg leading-relaxed max-w-2xl mb-8">
+              Mints Global brings software engineers, cybersecurity specialists and creative teams together to help businesses across the UAE and international markets.
+            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                to="/work"
+                className="inline-flex items-center gap-2.5 px-7 h-12 md:h-14 rounded-lg bg-[#42633A] text-white font-semibold text-sm md:text-base hover:bg-[#687A3B] transition-colors"
+              >
+                <span>Explore our work</span>
+                <ArrowRight size={17} />
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2.5 px-7 h-12 md:h-14 rounded-lg bg-white/10 backdrop-blur-sm border border-white/25 text-white font-semibold text-sm md:text-base hover:bg-white hover:text-[#10251B] transition-colors"
+              >
+                <span>Talk to our team</span>
+              </Link>
             </div>
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
-              <Magnetic>
-                <div className="inline-block">
-                  <a 
-                    href="https://portfolio.mintsglobal.tech/" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-olive-500 text-white px-5 sm:px-6 py-3 rounded-full font-bold uppercase tracking-wider text-xs sm:text-sm hover:bg-olive-400 transition-colors shrink-0 shadow-sm"
+          </div>
+        </div>
+      </section>
+
+      {/* 02. SELECTED CLIENT WORK */}
+      <section className="py-16 md:py-28 bg-white border-b border-[#DDE3DC]">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
+            <div>
+              <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Portfolio</p>
+              <h2 className="font-display font-bold text-[clamp(2rem,4vw,3.5rem)] leading-[1.08] text-[#191D19]">
+                Selected work
+              </h2>
+            </div>
+            <p className="text-[#616860] text-base md:text-lg max-w-md">
+              A selection of branding, software and digital projects delivered by our team.
+            </p>
+          </div>
+
+          {selectedWorks.length > 0 && (
+            <div className="space-y-8 md:space-y-12">
+              {/* Featured Lead Project */}
+              {selectedWorks[0] && (
+                <Link
+                  to={`/work/${getProjectSlug(selectedWorks[0])}`}
+                  className="group grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border border-[#DDE3DC] rounded-xl overflow-hidden bg-[#F8F8F4] hover:border-[#42633A] transition-colors"
+                >
+                  <div className="lg:col-span-7 aspect-[16/10] overflow-hidden bg-[#E4EBDD]">
+                    <img
+                      src={getOptimizedUrl(selectedWorks[0].titleImage, 1200)}
+                      alt={selectedWorks[0].titleImageAlt || selectedWorks[0].title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="lg:col-span-5 p-6 md:p-10">
+                    <span className="text-xs font-mono uppercase tracking-wider text-[#42633A] block mb-3">
+                      {selectedWorks[0].category.name}
+                    </span>
+                    <h3 className="font-display font-bold text-2xl md:text-4xl text-[#191D19] mb-4 group-hover:text-[#42633A] transition-colors">
+                      {selectedWorks[0].title}
+                    </h3>
+                    <p className="text-[#616860] text-sm md:text-base leading-relaxed mb-6">
+                      {selectedWorks[0].description}
+                    </p>
+                    {selectedWorks[0].kpi && (
+                      <div className="text-sm font-semibold text-[#10251B] mb-6">
+                        Outcome: {selectedWorks[0].kpi}
+                      </div>
+                    )}
+                    <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#10251B] group-hover:text-[#42633A] transition-colors">
+                      View case study <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                    </span>
+                  </div>
+                </Link>
+              )}
+
+              {/* Two Supporting Projects */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {selectedWorks.slice(1, 3).map((proj) => (
+                  <Link
+                    key={proj._id}
+                    to={`/work/${getProjectSlug(proj)}`}
+                    className="group flex flex-col border border-[#DDE3DC] rounded-xl overflow-hidden bg-white hover:border-[#42633A] transition-colors"
                   >
-                    Interactive Demos & Products <ArrowRight size={18} />
+                    <div className="aspect-[16/10] overflow-hidden bg-[#F8F8F4]">
+                      <img
+                        src={getOptimizedUrl(proj.titleImage, 900)}
+                        alt={proj.titleImageAlt || proj.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="p-6 md:p-8 flex-1 flex flex-col justify-between">
+                      <div>
+                        <span className="text-xs font-mono uppercase tracking-wider text-[#42633A] block mb-2">
+                          {proj.category.name}
+                        </span>
+                        <h3 className="font-display font-bold text-xl md:text-2xl text-[#191D19] mb-3 group-hover:text-[#42633A] transition-colors">
+                          {proj.title}
+                        </h3>
+                        <p className="text-[#616860] text-sm leading-relaxed mb-5 line-clamp-2">
+                          {proj.description}
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#10251B] group-hover:text-[#42633A] transition-colors">
+                        View case study <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+
+              {/* Full-Width Project Feature */}
+              {selectedWorks[3] && (
+                <Link
+                  to={`/work/${getProjectSlug(selectedWorks[3])}`}
+                  className="group grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border border-[#DDE3DC] rounded-xl overflow-hidden bg-[#F8F8F4] hover:border-[#42633A] transition-colors"
+                >
+                  <div className="lg:col-span-5 p-6 md:p-10 order-2 lg:order-1">
+                    <span className="text-xs font-mono uppercase tracking-wider text-[#42633A] block mb-3">
+                      {selectedWorks[3].category.name}
+                    </span>
+                    <h3 className="font-display font-bold text-2xl md:text-3xl text-[#191D19] mb-4 group-hover:text-[#42633A] transition-colors">
+                      {selectedWorks[3].title}
+                    </h3>
+                    <p className="text-[#616860] text-sm md:text-base leading-relaxed mb-6">
+                      {selectedWorks[3].description}
+                    </p>
+                    <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#10251B] group-hover:text-[#42633A] transition-colors">
+                      View case study <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                    </span>
+                  </div>
+                  <div className="lg:col-span-7 aspect-[16/9] overflow-hidden bg-[#E4EBDD] order-1 lg:order-2">
+                    <img
+                      src={getOptimizedUrl(selectedWorks[3].titleImage, 1200)}
+                      alt={selectedWorks[3].titleImageAlt || selectedWorks[3].title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    />
+                  </div>
+                </Link>
+              )}
+            </div>
+          )}
+
+          <div className="mt-10 flex justify-end">
+            <Link
+              to="/work"
+              className="inline-flex items-center gap-2 px-6 h-12 rounded-lg border border-[#10251B] text-[#10251B] font-semibold text-sm hover:bg-[#10251B] hover:text-white transition-colors"
+            >
+              <span>View all work</span>
+              <ArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 03. CORE EXPERTISE (Three Alternating Editorial Sections) */}
+      <section className="py-16 md:py-28 bg-[#F8F8F4] border-b border-[#DDE3DC]">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
+          <div className="max-w-2xl mb-14 md:mb-20">
+            <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Our expertise</p>
+            <h2 className="font-display font-bold text-[clamp(2rem,4vw,3.5rem)] leading-[1.08] text-[#191D19]">
+              Three disciplines under one roof
+            </h2>
+          </div>
+
+          <div className="space-y-16 md:space-y-24">
+            {/* Digital Marketing & Creative */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+              <div className="lg:col-span-6 aspect-[16/11] rounded-xl overflow-hidden border border-[#DDE3DC] bg-white">
+                <img
+                  src="/images/indie-summer-1.jpg"
+                  alt="Editorial fashion lookbook photography produced by Mints Global"
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div className="lg:col-span-6">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#42633A] block mb-3">01 · Creative &amp; Growth</span>
+                <h3 className="font-display font-bold text-3xl md:text-4xl text-[#191D19] mb-4">
+                  Digital marketing &amp; creative
+                </h3>
+                <p className="text-[#616860] text-base md:text-lg leading-relaxed mb-6">
+                  We help businesses reach customers through branding, advertising, search, social media and original content.
+                </p>
+                <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-[#191D19] mb-8">
+                  <Link to="/digital-marketing/performance-marketing" className="hover:text-[#42633A] underline underline-offset-4 decoration-[#DDE3DC]">Performance marketing</Link>
+                  <Link to="/digital-marketing/seo" className="hover:text-[#42633A] underline underline-offset-4 decoration-[#DDE3DC]">Search engine optimisation</Link>
+                  <Link to="/digital-marketing/branding" className="hover:text-[#42633A] underline underline-offset-4 decoration-[#DDE3DC]">Brand strategy</Link>
+                  <Link to="/digital-marketing/photography-graphics" className="hover:text-[#42633A] underline underline-offset-4 decoration-[#DDE3DC]">Photography &amp; video</Link>
+                </div>
+                <Link
+                  to="/digital-marketing"
+                  className="inline-flex items-center gap-2 px-6 h-12 rounded-lg bg-[#10251B] text-white font-semibold text-sm hover:bg-[#42633A] transition-colors"
+                >
+                  Explore marketing services <ArrowRight size={16} />
+                </Link>
+              </div>
+            </div>
+
+            {/* Software Engineering */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center pt-12 border-t border-[#DDE3DC]">
+              <div className="lg:col-span-6 order-2 lg:order-1">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#42633A] block mb-3">02 · Platforms &amp; Infrastructure</span>
+                <h3 className="font-display font-bold text-3xl md:text-4xl text-[#191D19] mb-4">
+                  Software engineering
+                </h3>
+                <p className="text-[#616860] text-base md:text-lg leading-relaxed mb-6">
+                  We design and develop websites, business applications, mobile platforms and enterprise software.
+                </p>
+                <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-[#191D19] mb-8">
+                  <Link to="/software-development/website-development" className="hover:text-[#42633A] underline underline-offset-4 decoration-[#DDE3DC]">Websites</Link>
+                  <Link to="/software-development/web-apps" className="hover:text-[#42633A] underline underline-offset-4 decoration-[#DDE3DC]">Web applications</Link>
+                  <Link to="/software-development/mobile-apps" className="hover:text-[#42633A] underline underline-offset-4 decoration-[#DDE3DC]">Mobile apps</Link>
+                  <Link to="/software-development/erp-solutions" className="hover:text-[#42633A] underline underline-offset-4 decoration-[#DDE3DC]">ERP &amp; CRM</Link>
+                </div>
+                <Link
+                  to="/software-development"
+                  className="inline-flex items-center gap-2 px-6 h-12 rounded-lg bg-[#10251B] text-white font-semibold text-sm hover:bg-[#42633A] transition-colors"
+                >
+                  Explore software development <ArrowRight size={16} />
+                </Link>
+              </div>
+              <div className="lg:col-span-6 aspect-[16/11] rounded-xl overflow-hidden border border-[#DDE3DC] bg-[#0B100D] order-1 lg:order-2">
+                <img
+                  src="/images/mints-erp-finance-hub.jpg"
+                  alt="Mints ERP Finance Hub interface built by Mints Global"
+                  loading="lazy"
+                  className="w-full h-full object-cover object-left-top"
+                />
+              </div>
+            </div>
+
+            {/* Cybersecurity */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center pt-12 border-t border-[#DDE3DC]">
+              <div className="lg:col-span-6 aspect-[16/11] rounded-xl overflow-hidden border border-[#DDE3DC] bg-[#0B100D]">
+                <img
+                  src="/images/shielddesk-security-ops.jpg"
+                  alt="ShieldDesk security operations workspace by Mints Global"
+                  loading="lazy"
+                  className="w-full h-full object-cover object-left-top"
+                />
+              </div>
+              <div className="lg:col-span-6">
+                <span className="text-xs font-mono uppercase tracking-wider text-[#42633A] block mb-3">03 · Security &amp; Assurance</span>
+                <h3 className="font-display font-bold text-3xl md:text-4xl text-[#191D19] mb-4">
+                  Cybersecurity
+                </h3>
+                <p className="text-[#616860] text-base md:text-lg leading-relaxed mb-6">
+                  We assess security risks, help teams resolve vulnerabilities and strengthen application, cloud and network security.
+                </p>
+                <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-[#191D19] mb-8">
+                  <Link to="/cyber-security/offensive-security" className="hover:text-[#42633A] underline underline-offset-4 decoration-[#DDE3DC]">Penetration testing</Link>
+                  <Link to="/cyber-security/cloud-security" className="hover:text-[#42633A] underline underline-offset-4 decoration-[#DDE3DC]">Cloud security</Link>
+                  <Link to="/cyber-security/compliance-grc" className="hover:text-[#42633A] underline underline-offset-4 decoration-[#DDE3DC]">Compliance &amp; GRC</Link>
+                  <Link to="/cyber-security/emergency-response" className="hover:text-[#42633A] underline underline-offset-4 decoration-[#DDE3DC]">Incident response</Link>
+                </div>
+                <Link
+                  to="/cyber-security"
+                  className="inline-flex items-center gap-2 px-6 h-12 rounded-lg bg-[#10251B] text-white font-semibold text-sm hover:bg-[#42633A] transition-colors"
+                >
+                  Explore cybersecurity services <ArrowRight size={16} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 04. MINTS GLOBAL PRODUCTS */}
+      <section className="py-16 md:py-28 bg-white border-b border-[#DDE3DC]">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Software Platforms</p>
+              <h2 className="font-display font-bold text-[clamp(2rem,4vw,3.5rem)] leading-[1.08] text-[#191D19]">
+                Products built by Mints Global
+              </h2>
+            </div>
+            <Link to="/products" className="text-sm font-semibold text-[#10251B] hover:text-[#42633A] inline-flex items-center gap-2">
+              View all products <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="border border-[#DDE3DC] rounded-xl p-8 md:p-10 bg-[#F8F8F4] flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-4 mb-5">
+                  <span className="text-xs font-mono uppercase tracking-wider px-2.5 py-1 rounded bg-[#E4EBDD] text-[#10251B] font-semibold">
+                    Live Platform
+                  </span>
+                  <a
+                    href="https://erp.mintsglobal.ae/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-semibold text-[#42633A] hover:text-[#10251B] inline-flex items-center gap-1"
+                  >
+                    erp.mintsglobal.ae <ArrowUpRight size={14} />
                   </a>
                 </div>
-              </Magnetic>
-              <Magnetic>
-                <div className="inline-block">
-                  <Link to="/work" className="shrink-0 flex items-center gap-2 text-brand-white hover:text-olive-500 transition-colors font-bold group pb-2 block mt-2 sm:mt-0">
-                    View All Projects <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </div>
-              </Magnetic>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-            {recentProjects.map((project, idx) => (
-              <motion.div 
-                key={project._id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.6, delay: idx * 0.1 }}
-                className={`group relative ${idx % 2 === 1 ? 'md:mt-24' : ''}`}
-              >
-                <Link to={`/work/${project._id}`} className="block overflow-hidden rounded-2xl sm:rounded-[2rem] aspect-[4/3] bg-[#F0F0F0] border border-[#E4E4E4] mb-6 shadow-md">
-                   <img 
-                     src={project.titleImage} 
-                     alt={project.title} 
-                     className="w-full h-full object-cover group-hover:scale-105 group-hover:opacity-80 transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
-                     loading="lazy"
-                   />
+                <h3 className="font-display font-bold text-2xl md:text-3xl text-[#191D19] mb-3">Mints ERP</h3>
+                <p className="text-[#616860] text-base leading-relaxed mb-6">
+                  An integrated business management platform bringing human resources, sales CRM, finance, project tracking, helpdesk and role-based access into one operational workspace.
+                </p>
+                <ul className="grid grid-cols-2 gap-2.5 text-sm text-[#191D19] mb-8">
+                  {['Human resources', 'Sales CRM', 'Finance & invoicing', 'Project management', 'Document management', 'Role-based access'].map((feat) => (
+                    <li key={feat} className="flex items-center gap-2">
+                      <Check size={15} className="text-[#42633A] shrink-0" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  to="/products/mints-erp"
+                  className="inline-flex items-center gap-2 px-6 h-11 rounded-lg bg-[#10251B] text-white font-semibold text-sm hover:bg-[#42633A] transition-colors"
+                >
+                  Explore Mints ERP <ArrowRight size={15} />
                 </Link>
-                <div className="flex flex-col items-start px-2">
-                  <span className="text-olive-500 text-xs font-bold uppercase tracking-widest mb-3 border border-olive-500/30 px-3 py-1 rounded-full">{project.category.name}</span>
-                  <Link to={`/work/${project._id}`} className="inline-block">
-                    <h3 className="font-display font-black text-2xl sm:text-3xl md:text-4xl hover:text-olive-500 transition-colors uppercase tracking-tight mb-4">{project.title}</h3>
-                  </Link>
-                  {(project.duration || project.kpi) && (
-                    <div className="flex flex-wrap items-center gap-3 w-full text-xs font-medium uppercase tracking-wider text-[#182012]">
-                      {project.duration && <span className="bg-white px-2.5 py-1 rounded-md border border-[#E4E4E4] shadow-xs">⏱ {project.duration}</span>}
-                      {project.kpi && <span className="text-olive-500 bg-olive-500/10 px-2.5 py-1 rounded-md border border-olive-500/20 font-bold">🚀 {project.kpi}</span>}
-                    </div>
-                  )}
+                <Link
+                  to="/contact?service=Mints+ERP+Demo"
+                  className="inline-flex items-center gap-2 px-6 h-11 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] font-semibold text-sm hover:border-[#42633A] transition-colors"
+                >
+                  Request demonstration
+                </Link>
+              </div>
+            </div>
+
+            <div className="border border-[#DDE3DC] rounded-xl p-8 md:p-10 bg-white flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-4 mb-5">
+                  <span className="text-xs font-mono uppercase tracking-wider px-2.5 py-1 rounded bg-[#F8F8F4] border border-[#DDE3DC] text-[#616860] font-semibold">
+                    Security Operations
+                  </span>
                 </div>
-              </motion.div>
-            ))}
+                <h3 className="font-display font-bold text-2xl md:text-3xl text-[#191D19] mb-3">ShieldDesk</h3>
+                <p className="text-[#616860] text-base leading-relaxed mb-6">
+                  Structured vulnerability management and evidence-based remediation tracking designed for engineering and security teams managing findings, approvals and retest verification.
+                </p>
+                <ul className="grid grid-cols-2 gap-2.5 text-sm text-[#191D19] mb-8">
+                  {['Vulnerability tracking', 'Risk prioritisation', 'Approval workflows', 'Remediation verification', 'Audit trails', 'Policy controls'].map((feat) => (
+                    <li key={feat} className="flex items-center gap-2">
+                      <Check size={15} className="text-[#42633A] shrink-0" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  to="/products/shielddesk"
+                  className="inline-flex items-center gap-2 px-6 h-11 rounded-lg bg-[#10251B] text-white font-semibold text-sm hover:bg-[#42633A] transition-colors"
+                >
+                  Explore ShieldDesk <ArrowRight size={15} />
+                </Link>
+                <Link
+                  to="/contact?service=ShieldDesk+Early+Access"
+                  className="inline-flex items-center gap-2 px-6 h-11 rounded-lg border border-[#DDE3DC] bg-[#F8F8F4] text-[#191D19] font-semibold text-sm hover:border-[#42633A] transition-colors"
+                >
+                  Request early access
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* About + Stats Section combined */}
-      <section className="py-16 sm:py-24 lg:py-32 w-full bg-[#F0F0F0] overflow-hidden relative z-10 border-t border-[#E4E4E4]">
-        <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-olive-500/10 rounded-full blur-[120px] pointer-events-none" />
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-             {/* Left Column: Narrative & Values */}
-             <div className="flex flex-col">
-                <span className="text-olive-500 text-sm font-bold tracking-widest uppercase block mb-4">Who We Are</span>
-                <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase tracking-tight mb-6 leading-tight text-[#182012]">
-                  Why Mints Global is Dubai's Most Trusted Digital Agency
-                </h2>
-                <p className="text-brand-white-70 text-lg leading-relaxed mb-8">
-                  We are an independent digital agency based in Dubai. Our engineers, designers, and marketing strategists work directly with founding teams and enterprise leaders to build things that work and scale.
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
-                  <div className="bg-white border border-[#E4E4E4] p-6 rounded-2xl shadow-xs">
-                    <h3 className="text-base font-bold text-[#182012] uppercase tracking-wider mb-2">Dual-Market Grounding: Dubai & Europe</h3>
-                    <p className="text-brand-white-70 text-xs leading-relaxed">Cross-border engineering and marketing, adapting international execution standards to GCC regulatory environments like NESA and PDPL.</p>
-                  </div>
-                  <div className="bg-white border border-[#E4E4E4] p-6 rounded-2xl shadow-xs">
-                    <h3 className="text-base font-bold text-[#182012] uppercase tracking-wider mb-2">Engineers & Marketers, Not Account Managers</h3>
-                    <p className="text-brand-white-70 text-xs leading-relaxed">You speak directly to the specialists writing the code and managing your spend. No communication layers, no fluff, just measurable results.</p>
-                  </div>
+      {/* 05. WHY MINTS GLOBAL */}
+      <section className="py-16 md:py-28 bg-[#10251B] text-white">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div className="lg:col-span-5">
+              <p className="text-xs font-mono uppercase tracking-widest text-[#A5BD79] mb-3">Why Mints Global</p>
+              <h2 className="font-display font-bold text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] text-white mb-5">
+                Accountable delivery from strategy through security
+              </h2>
+              <p className="text-[#E4EBDD]/80 text-base leading-relaxed">
+                Most organisations split creative agencies, software vendors and security consultants across disconnected contracts. We align all three under shared technical standards.
+              </p>
+            </div>
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8">
+              {[
+                {
+                  title: 'Integrated engineering & creative',
+                  body: 'Designers, developers and security analysts work in the same delivery cycle so campaigns and platforms ship together without handoff gaps.',
+                },
+                {
+                  title: 'Security built into delivery',
+                  body: 'Applications and cloud deployments follow defensive architecture reviews, least-privilege access and structured verification.',
+                },
+                {
+                  title: 'Commercial clarity',
+                  body: 'We scope deliverables, timelines and reporting metrics upfront rather than hiding behind vanity impressions.',
+                },
+                {
+                  title: 'Regional & international reach',
+                  body: 'Headquartered in Dubai with cross-border delivery for clients across the GCC, the United Kingdom and Europe.',
+                },
+              ].map((item) => (
+                <div key={item.title} className="border-t border-white/15 pt-5">
+                  <h3 className="font-display font-semibold text-lg text-white mb-2">{item.title}</h3>
+                  <p className="text-sm text-[#E4EBDD]/75 leading-relaxed">{item.body}</p>
                 </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
-                <Magnetic>
-                  <div className="inline-block">
-                    <Link to="/about" className="inline-flex items-center gap-3 border border-[#DBE4C7] text-[#182012] bg-transparent px-8 py-4 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-olive-500 hover:text-white hover:border-olive-500 transition-all block">
-                      About Us <ArrowRight size={18} className="inline ml-1" />
-                    </Link>
-                  </div>
-                </Magnetic>
-             </div>
-             
-             {/* Right Column: Visual Team & Clean 2x2 Stats */}
-             <div className="flex flex-col gap-8 w-full">
-                {/* Team photo */}
-                <div className="w-full aspect-[16/10] rounded-[2rem] overflow-hidden border border-[#E4E4E4] shadow-2xl relative">
-                  <SafeImage 
-                    src="/images/mints-global-team-dubai.webp" fallbackSrc="/hero.webp" 
-                    alt="The Mints Global team at our Dubai office" 
-                    width="900" 
-                    height="600" 
-                    loading="lazy" 
-                    decoding="async"
-                    className="w-full h-full object-cover"
+      {/* 06. SELECTED CLIENT RESULTS & TRUSTED BRANDS */}
+      <section className="py-16 md:py-24 bg-[#F8F8F4] border-b border-[#DDE3DC]">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
+          <div className="mb-12">
+            <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Selected Client Results</p>
+            <h2 className="font-display font-bold text-3xl md:text-4xl text-[#191D19]">
+              Documented project outcomes
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-16 border-b border-[#DDE3DC]">
+            {[
+              { value: '+42%', label: 'Brand recall lift', client: 'NUX Audio Dynamics — UAE & GCC retail repositioning' },
+              { value: 'AED 45M+', label: 'Qualified investor pipeline', client: 'Garden Ville — Luxury real estate web & CRM integration' },
+              { value: '35+', label: 'Luxury retail placements', client: 'Idukki Gold — Heritage packaging & export launch' },
+            ].map((stat) => (
+              <div key={stat.label} className="bg-white border border-[#DDE3DC] rounded-xl p-8">
+                <div className="font-display font-bold text-4xl md:text-5xl text-[#10251B] mb-2">{stat.value}</div>
+                <div className="font-semibold text-base text-[#191D19] mb-2">{stat.label}</div>
+                <p className="text-sm text-[#616860]">{stat.client}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Trusted Brands Strip */}
+          <div className="pt-12">
+            <p className="text-center text-xs font-mono uppercase tracking-widest text-[#616860] mb-8">
+              {t('trusted', 'Trusted by Global Brands')}
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-10 md:gap-16">
+              <div className="opacity-60 hover:opacity-100 transition-opacity font-serif flex flex-col items-center">
+                <span className="text-2xl font-bold tracking-widest text-[#191D19]">IDUKKI GOLD</span>
+                <span className="text-[10px] tracking-[0.35em] text-[#616860] uppercase">Premium Spices</span>
+              </div>
+              <div className="opacity-60 hover:opacity-100 transition-opacity font-serif flex flex-col items-center">
+                <span className="text-3xl font-light italic tracking-widest text-[#191D19]">OUD</span>
+                <span className="text-[10px] tracking-[0.25em] text-[#616860] uppercase">Fragrances</span>
+              </div>
+              <div className="opacity-60 hover:opacity-100 transition-opacity font-sans flex flex-col items-center text-center">
+                <span className="text-lg font-extrabold text-[#191D19] leading-none">INDIAN PRAVASI</span>
+                <span className="text-sm font-light text-[#616860] leading-none mt-1">MOVEMENT</span>
+              </div>
+              <div className="opacity-60 hover:opacity-100 transition-opacity font-sans flex flex-col items-center">
+                <span className="text-2xl font-bold text-[#191D19]">GARDEN VILLE</span>
+                <span className="text-[10px] tracking-[0.3em] text-[#616860] uppercase">Real Estate</span>
+              </div>
+              <div className="opacity-60 hover:opacity-100 transition-opacity font-sans">
+                <span className="text-2xl font-black text-[#191D19] tracking-tighter">MOSTRADOR</span>
+              </div>
+              <div className="opacity-60 hover:opacity-100 transition-opacity flex items-center justify-center shrink-0">
+                <img
+                  src="/images/indie-summer-logo.png"
+                  alt="Indie Summer"
+                  className="w-8 h-14 md:w-10 md:h-16 shrink-0 object-contain"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 07. MEET THE TEAM */}
+      <section className="py-16 md:py-24 bg-white border-b border-[#DDE3DC]">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Leadership</p>
+              <h2 className="font-display font-bold text-3xl md:text-4xl text-[#191D19]">Meet the team</h2>
+            </div>
+            <Link to="/about" className="text-sm font-semibold text-[#10251B] hover:text-[#42633A] inline-flex items-center gap-2">
+              About Mints Global <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              {
+                name: 'Arya Lakshmi',
+                role: 'Chief Executive Officer',
+                img: '/executives/Arya Lakshmi_ceo.jpg-800w.webp',
+                fallback: '/executives/Arya Lakshmi_ceo.jpg.jpeg',
+              },
+              {
+                name: 'Anand Binu Arjun',
+                role: 'Chief Technical Officer',
+                img: '/executives/anand binu arjun_Cheif technical officer-800w.webp',
+                fallback: '/executives/anand binu arjun_Cheif technical officer.png',
+              },
+              {
+                name: 'Jishnu Das',
+                role: 'Chief Client Officer',
+                img: '/executives/Jishnu Das _Cheif client officer-800w.webp',
+                fallback: '/executives/Jishnu Das _Cheif client officer.png',
+              },
+              {
+                name: 'Razal Basheer',
+                role: 'Creative Director',
+                img: '/executives/Razal Basheer _Creative director.JPG-800w.webp',
+                fallback: '/executives/Razal Basheer _Creative director.JPG.jpeg',
+              },
+            ].map((member) => (
+              <div key={member.name} className="group">
+                <div className="aspect-[4/5] rounded-xl overflow-hidden bg-[#F8F8F4] border border-[#DDE3DC] mb-4">
+                  <SafeImage
+                    src={member.img}
+                    fallbackSrc={member.fallback}
+                    alt={`${member.name} — ${member.role}`}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-top"
                   />
                 </div>
-
-                {/* 2x2 Stats Grid aligned cleanly */}
-                <div className="grid grid-cols-2 gap-4 sm:gap-6 w-full">
-                   <div className="bg-white border border-[#E4E4E4] rounded-2xl p-6 flex flex-col justify-center shadow-xs">
-                      <div className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-olive-500 mb-1 leading-none">
-                        <CountUp end={250} duration={2.5} enableScrollSpy />+
-                      </div>
-                      <div className="font-bold text-xs sm:text-sm text-brand-white uppercase tracking-wider mt-2">Projects Delivered</div>
-                   </div>
-
-                   <div className="bg-white border border-[#E4E4E4] rounded-2xl p-6 flex flex-col justify-center shadow-xs">
-                      <div className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-olive-500 mb-1 leading-none">
-                        <CountUp end={35} duration={2.5} enableScrollSpy />+
-                      </div>
-                      <div className="font-bold text-xs sm:text-sm text-brand-white uppercase tracking-wider mt-2">Enterprise Clients</div>
-                   </div>
-
-                   <div className="bg-white border border-[#E4E4E4] rounded-2xl p-6 flex flex-col justify-center shadow-xs">
-                      <div className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-[#182012] mb-1 leading-none">
-                        <CountUp end={5} duration={2.5} enableScrollSpy />
-                      </div>
-                      <div className="font-bold text-xs sm:text-sm text-brand-white-70 uppercase tracking-wider mt-2">Years Experience</div>
-                   </div>
-
-                   <div className="bg-white border border-[#E4E4E4] rounded-2xl p-6 flex flex-col justify-center shadow-xs">
-                      <div className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-[#182012] mb-1 leading-none">
-                        <CountUp end={99} duration={2.5} enableScrollSpy />%
-                      </div>
-                      <div className="font-bold text-xs sm:text-sm text-brand-white-70 uppercase tracking-wider mt-2">Client Retention</div>
-                   </div>
-                </div>
-             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Client Logos Strip */}
-      <section className="py-24 border-t border-[#E4E4E4] bg-brand-black overflow-hidden relative z-10">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 mb-12">
-          <p className="text-center text-brand-white-70 text-sm font-bold uppercase tracking-widest">{t('trusted')}</p>
-        </div>
-        <div className="relative w-full flex">
-          <div className="absolute inset-y-0 left-0 w-24 md:w-32 bg-gradient-to-r from-brand-black to-transparent z-10 pointer-events-none"></div>
-          <div className="absolute inset-y-0 right-0 w-24 md:w-32 bg-gradient-to-l from-brand-black to-transparent z-10 pointer-events-none"></div>
-          <div className="flex w-max animate-marquee hover:[animation-play-state:paused] items-center">
-             {[...Array(2)].map((_, i) => (
-               <div key={i} className="flex items-center">
-                 <div className="px-10 md:px-16 flex items-center justify-center opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500 hover:scale-110">
-                    <div className="flex flex-col items-center justify-center font-sans tracking-tighter">
-                      <div className="flex items-center text-5xl font-black leading-none bg-white/5 py-2 px-4 rounded-xl border border-[#E4E4E4] group-hover:bg-white transition-colors duration-500">
-                         <span className="text-[#184d28]">H</span>
-                         <span className="text-[#4d7a3c] -mt-1 text-6xl">D</span>
-                         <span className="text-[#184d28]">F</span>
-                      </div>
-                      <div className="flex flex-col text-center mt-2 group-hover:opacity-100 opacity-60 transition-opacity">
-                        <span className="text-[0.6rem] font-bold text-[#182012] tracking-[0.2em] leading-none">BUSINESS</span>
-                        <span className="text-[0.6rem] font-bold text-[#182012] tracking-[0.2em] leading-none mt-1">SERVICES</span>
-                      </div>
-                    </div>
-                 </div>
-                 <div className="px-10 md:px-16 flex items-center justify-center opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500 hover:scale-110">
-                    <div className="flex flex-col items-center justify-center font-serif">
-                      <span className="text-5xl font-medium tracking-wider" style={{ background: 'linear-gradient(to bottom, #FFDF73, #B8860B)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Lavessi</span>
-                      <span className="text-[0.5rem] tracking-[0.25em] text-[#D4AF37] mt-1 whitespace-nowrap font-sans font-medium">LADIES CLOTHES TAILORING</span>
-                    </div>
-                 </div>
-                 <div className="px-10 md:px-16 flex items-center justify-center opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500 hover:scale-110 group">
-                    <div className="flex flex-col items-center justify-center font-sans tracking-tight">
-                      <div className="flex items-center">
-                        <span className="text-4xl font-extrabold text-[#7c3aed]">WISE</span>
-                        <span className="text-4xl font-black text-[#e879f9] ml-1">CAT</span>
-                      </div>
-                      <span className="text-[0.5rem] tracking-[0.3em] text-[#a78bfa] mt-1 whitespace-nowrap font-sans font-medium uppercase font-bold">Business Solutions</span>
-                    </div>
-                 </div>
-                 <div className="px-10 md:px-16 flex items-center justify-center opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500 hover:scale-110 group">
-                    <div className="flex flex-col items-center justify-center font-serif">
-                      <span className="text-5xl font-light italic tracking-widest text-[#fb923c]">Nohemi</span>
-                      <span className="text-[0.5rem] tracking-[0.25em] text-[#fdba74] mt-1 whitespace-nowrap font-sans font-bold uppercase">E-COMMERCE BRAND</span>
-                    </div>
-                 </div>
-                 <div className="px-10 md:px-16 flex items-center justify-center opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500 hover:scale-110 group">
-                    <div className="flex flex-col items-center justify-center font-sans tracking-tight">
-                      <div className="flex items-center">
-                        <span className="text-4xl font-extrabold text-slate-300">GULF</span>
-                        <span className="text-4xl font-black text-slate-500 ml-1">STEEL</span>
-                      </div>
-                      <span className="text-[0.5rem] tracking-[0.4em] text-slate-400 mt-1 whitespace-nowrap font-sans font-medium uppercase font-bold">Industrial Solutions</span>
-                    </div>
-                 </div>
-                 <div className="px-10 md:px-16 flex items-center justify-center opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500 hover:scale-110 group">
-                    <div className="flex flex-col items-center justify-center font-sans tracking-tight">
-                      <div className="flex items-center">
-                        <span className="text-4xl font-extrabold text-[#f43f5e]">N</span>
-                        <span className="text-4xl font-light text-[#fb7185] ml-1">UX</span>
-                      </div>
-                      <span className="text-[0.5rem] tracking-[0.4em] text-[#fda4af] mt-1 whitespace-nowrap font-sans font-medium uppercase font-bold">Branding</span>
-                    </div>
-                 </div>
-                 <div className="px-10 md:px-16 flex items-center justify-center opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500 hover:scale-110 group">
-                    <div className="flex flex-col items-center justify-center font-serif">
-                      <span className="text-4xl font-bold tracking-widest text-[#fbbf24]">IDUKKI GOLD</span>
-                      <span className="text-[0.4rem] tracking-[0.5em] text-[#fcd34d] mt-1 whitespace-nowrap font-sans uppercase">Premium Jewellers</span>
-                    </div>
-                 </div>
-                 <div className="px-10 md:px-16 flex items-center justify-center opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500 hover:scale-110 group">
-                    <div className="flex flex-col items-center justify-center font-serif">
-                      <span className="text-5xl font-light italic tracking-widest text-[#4d7a3c]">OUD</span>
-                      <span className="text-[0.5rem] tracking-[0.25em] text-[#6e9c56] mt-1 whitespace-nowrap font-sans font-bold uppercase">Fragrances</span>
-                    </div>
-                 </div>
-                 <div className="px-10 md:px-16 flex items-center justify-center opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500 hover:scale-110 group text-center">
-                    <div className="flex flex-col items-center justify-center font-sans tracking-tight">
-                      <span className="text-3xl font-black text-[#60a5fa] leading-none mb-1">INDIAN PRAVASI</span>
-                      <span className="text-2xl font-light text-[#93c5fd] leading-none">MOVEMENT</span>
-                      <span className="text-[0.4rem] tracking-[0.3em] text-[#bfdbfe] mt-2 whitespace-nowrap font-bold uppercase">Organization</span>
-                    </div>
-                 </div>
-                 <div className="px-10 md:px-16 flex items-center justify-center opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500 hover:scale-110 group">
-                    <div className="flex flex-col items-center justify-center font-sans tracking-tight">
-                      <div className="flex items-center">
-                        <span className="text-4xl font-bold text-[#34d399]">GARDEN</span>
-                        <span className="text-4xl font-light text-[#6ee7b7] ml-1">VILLE</span>
-                      </div>
-                      <span className="text-[0.5rem] tracking-[0.4em] text-[#a7f3d0] mt-1 whitespace-nowrap uppercase font-bold">Real Estate</span>
-                    </div>
-                 </div>
-                 <div className="px-10 md:px-16 flex items-center justify-center opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500 hover:scale-110 group">
-                    <div className="flex flex-col items-center justify-center font-sans">
-                      <div className="flex items-center">
-                        <span className="text-4xl font-black text-[#182012] tracking-tighter" style={{ fontFamily: 'Impact, sans-serif', transform: 'scale(1, 0.9)' }}>MOSTRADOR</span>
-                      </div>
-                    </div>
-                 </div>
-               </div>
-             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials Section */}
-      <section className="py-16 sm:py-24 lg:py-32 w-full bg-[#F5F7F4] border-t border-[#E4E4E4] relative z-10 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-20 gap-8">
-            <div>
-               <span className="text-olive-500 text-sm font-bold tracking-widest uppercase block mb-4">{t('testimonials.title1')}{t('testimonials.title2')}</span>
-               <h2 className="font-display text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tight">{t('testimonials.title1')} <span className="text-olive-500">{t('testimonials.title2')}</span></h2>
-            </div>
-            <div className="flex items-center gap-4">
-              <button 
-                onClick={handlePrevTestimonial}
-                className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white border border-[#E4E4E4] flex items-center justify-center text-[#182012] hover:bg-olive-500 hover:text-white hover:border-olive-500 transition-colors shadow-xs cursor-pointer"
-                aria-label="Previous Testimonial"
-              >
-                <ChevronLeft className="text-current" />
-              </button>
-              <button 
-                onClick={handleNextTestimonial}
-                className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white border border-[#E4E4E4] flex items-center justify-center text-[#182012] hover:bg-olive-500 hover:text-white hover:border-olive-500 transition-colors shadow-xs cursor-pointer"
-                aria-label="Next Testimonial"
-              >
-                <ChevronRight className="text-current" />
-              </button>
-            </div>
-          </div>
-
-          <div className="relative">
-             <div className="overflow-hidden">
-               <AnimatePresence mode="wait">
-                 <motion.div 
-                   key={activeTestimonial}
-                   initial={{ opacity: 0, x: 20 }}
-                   animate={{ opacity: 1, x: 0 }}
-                   exit={{ opacity: 0, x: -20 }}
-                   transition={{ duration: 0.4 }}
-                   className="bg-white border border-[#E4E4E4] p-6 sm:p-10 md:p-16 rounded-2xl sm:rounded-[3rem]"
-                 >
-                   <div className="flex text-olive-500 mb-6 sm:mb-8">
-                     {[...Array(5)].map((_, i) => (
-                       <svg key={i} className="w-5 h-5 sm:w-6 sm:h-6 fill-current" viewBox="0 0 24 24">
-                         <path d="M12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27Z" />
-                       </svg>
-                     ))}
-                   </div>
-                   <p className="font-display text-xl sm:text-2xl md:text-4xl text-brand-white leading-relaxed mb-8 sm:mb-12">
-                     "{testimonials[activeTestimonial].doc}"
-                   </p>
-                   <div className="flex items-center gap-4 sm:gap-6">
-                     <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-olive-900 border border-[#E4E4E4] flex items-center justify-center shrink-0">
-                       <User className="text-olive-500" size={24} />
-                     </div>
-                     <div>
-                       <h3 className="font-display font-bold text-lg sm:text-xl uppercase tracking-wider">{testimonials[activeTestimonial].name}</h3>
-                       <p className="text-brand-white-70 text-xs sm:text-sm uppercase tracking-widest">{testimonials[activeTestimonial].role}</p>
-                     </div>
-                   </div>
-                 </motion.div>
-               </AnimatePresence>
-             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Blog Preview Section */}
-      <section className="py-16 sm:py-24 lg:py-32 w-full bg-[#F5F7F4] border-t border-[#E4E4E4] relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-20 gap-8">
-            <div>
-              <span className="text-olive-500 text-sm font-bold tracking-widest uppercase block mb-4">Latest Insights</span>
-              <h2 className="font-display text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tight">Journal</h2>
-            </div>
-            <Magnetic>
-              <div className="inline-block">
-                <Link to="/blog" className="shrink-0 flex items-center gap-2 text-brand-white hover:text-olive-500 transition-colors font-bold group pb-2 block">
-                  View All Posts <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform inline" />
-                </Link>
+                <h3 className="font-display font-bold text-lg text-[#191D19]">{member.name}</h3>
+                <p className="text-sm text-[#616860]">{member.role}</p>
               </div>
-            </Magnetic>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {recentPosts.map((post, idx) => (
-               <motion.div
-                 key={post.id}
-                 initial={{ opacity: 0, y: 30 }}
-                 whileInView={{ opacity: 1, y: 0 }}
-                 viewport={{ once: true }}
-                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                 className="group flex flex-col bg-white border border-[#E4E4E4] rounded-2xl sm:rounded-3xl overflow-hidden hover:border-olive-500/30 transition-all duration-300"
-               >
-                 <Link to={`/blog/${post.slug}`} className="block relative aspect-[16/10] overflow-hidden">
-                   <img 
-                     src={post.image} 
-                     alt={post.imageAlt || post.title} 
-                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
-                     loading="lazy"
-                   />
-                 </Link>
-                 <div className="p-6 sm:p-8 flex flex-col flex-1">
-                   <div className="flex items-center gap-4 text-xs font-bold tracking-wider text-olive-500 uppercase mb-4">
-                     <span className="flex items-center gap-1"><Calendar size={14} /> {post.date}</span>
-                   </div>
-                   <Link to={`/blog/${post.slug}`} className="block mb-4">
-                     <h3 className="font-display font-bold text-xl sm:text-2xl group-hover:text-olive-500 transition-colors leading-tight line-clamp-2">{post.title}</h3>
-                   </Link>
-                   <p className="text-brand-white-70 text-sm leading-relaxed line-clamp-3 mb-6 flex-1">
-                     {post.content.replace(/<[^>]*>?/gm, '').substring(0, 120)}...
-                   </p>
-                   <Link to={`/blog/${post.slug}`} className="text-sm font-black uppercase tracking-widest flex items-center gap-2 hover:text-olive-500 transition-colors mt-auto w-max">
-                     Read Article <ArrowRight size={16} />
-                   </Link>
-                 </div>
-               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Global Reach Section */}
-      <section className="py-16 sm:py-24 lg:py-32 w-full bg-[#F0F0F0] border-t border-[#E4E4E4] relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12 sm:mb-20">
-            <span className="text-olive-500 text-sm font-bold tracking-widest uppercase block mb-4">International Capabilities</span>
-            <AnimatedChars text="From Dubai to Europe." className="font-display text-3xl sm:text-5xl lg:text-7xl font-black uppercase tracking-tight" />
+      {/* 08. CLIENT TESTIMONIALS */}
+      <section className="py-16 md:py-24 bg-[#F8F8F4] border-b border-[#DDE3DC]">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+              <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Client Feedback</p>
+              <h2 className="font-display font-bold text-3xl md:text-4xl text-[#191D19]">What clients say</h2>
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={handlePrevTestimonial}
+                aria-label="Previous testimonial"
+                className="w-11 h-11 rounded-lg bg-white border border-[#DDE3DC] flex items-center justify-center text-[#191D19] hover:border-[#42633A] transition-colors cursor-pointer"
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                type="button"
+                onClick={handleNextTestimonial}
+                aria-label="Next testimonial"
+                className="w-11 h-11 rounded-lg bg-white border border-[#DDE3DC] flex items-center justify-center text-[#191D19] hover:border-[#42633A] transition-colors cursor-pointer"
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="bg-white border border-[#E4E4E4] p-6 sm:p-8 lg:p-10 rounded-2xl sm:rounded-[2rem] hover:border-olive-500/20 transition-colors hover:-translate-y-2 duration-300">
-              <h3 className="font-display font-black text-2xl sm:text-3xl uppercase mb-6 flex items-center gap-4">🇦🇪 UAE</h3>
-              <p className="text-brand-white-70 text-sm leading-relaxed mb-8">Dubai HQ. Arabic-first strategy, NESA compliance, and deep local market integration for brands scaling across the Middle East.</p>
-              <ul className="space-y-3 text-sm font-bold tracking-wider text-olive-500 uppercase">
-                <li>✓ NESA & PDPL Compliant</li>
-                <li>✓ Native Arabic Marketing</li>
-                <li>✓ Local Business Integration</li>
-              </ul>
-            </div>
-            <div className="bg-white border border-[#E4E4E4] p-6 sm:p-8 lg:p-10 rounded-2xl sm:rounded-[2rem] hover:border-olive-500/20 transition-colors hover:-translate-y-2 duration-300">
-              <h3 className="font-display font-black text-2xl sm:text-3xl uppercase mb-6 flex items-center gap-4">🇩🇪 DACH</h3>
-              <p className="text-brand-white-70 text-sm leading-relaxed mb-8">GDPR/DSGVO-compliant solutions, precision-engineered software, and B2B localized campaigns for the German market.</p>
-              <ul className="space-y-3 text-sm font-bold tracking-wider text-olive-500 uppercase">
-                <li>✓ DSGVO & GDPR Strict</li>
-                <li>✓ German Localized SEO</li>
-                <li>✓ B2B Growth Engines</li>
-              </ul>
-            </div>
-            <div className="bg-white border border-[#E4E4E4] p-6 sm:p-8 lg:p-10 rounded-2xl sm:rounded-[2rem] hover:border-olive-500/20 transition-colors hover:-translate-y-2 duration-300">
-              <h3 className="font-display font-black text-2xl sm:text-3xl uppercase mb-6 flex items-center gap-4">🇬🇧 UK</h3>
-              <p className="text-brand-white-70 text-sm leading-relaxed mb-8">High-performance English-language campaigns, robust platforms, and competitive organic dominance for the UK market.</p>
-              <ul className="space-y-3 text-sm font-bold tracking-wider text-olive-500 uppercase">
-                <li>✓ High-Competition SEO</li>
-                <li>✓ UK Market Positioning</li>
-                <li>✓ Multi-Currency Processing</li>
-              </ul>
+
+          <div className="bg-white border border-[#DDE3DC] rounded-xl p-8 md:p-12">
+            <blockquote className="font-display text-xl md:text-3xl text-[#191D19] leading-relaxed mb-8">
+              &ldquo;{testimonials[activeTestimonial].doc}&rdquo;
+            </blockquote>
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-full bg-[#E4EBDD] flex items-center justify-center text-[#42633A] shrink-0">
+                <User size={20} />
+              </div>
+              <div>
+                <div className="font-display font-bold text-base text-[#191D19]">{testimonials[activeTestimonial].name}</div>
+                <div className="text-sm text-[#616860]">{testimonials[activeTestimonial].role}</div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Section - Full width olive background */}
-      <section className="py-16 sm:py-24 lg:py-32 w-full bg-olive-500 text-white relative z-10 overflow-hidden">
-         {/* Background pattern */}
-         <div className="absolute inset-0 opacity-[0.03] bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIj48ZmlsdGVyIGlkPSJub2lzZSIgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9IjAuNjUiIG51bU9jdGF2ZXM9IjMiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ0cmFuc3BhcmVudCIgZmlsdGVyPSJ1cmwoI25vaXNlKSIvPjwvc3ZnPg==')] pointer-events-none" />
-         
-         <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-20">
-            <h2 className="font-display text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black mb-8 leading-none tracking-tighter uppercase text-white">
-              Get a Free Consultation With Our Dubai Marketing Experts
-            </h2>
-            <p className="text-white/90 text-lg md:text-xl lg:text-2xl font-medium mb-12 max-w-3xl mx-auto">{t('cta.desc')}</p>
-            <Magnetic>
-              <div className="inline-block">
-                <Link to="/contact" className="inline-flex items-center gap-3 bg-[#F5F7F4] text-[#687838] px-12 py-6 rounded-full font-black uppercase tracking-widest hover:bg-[#182012] hover:text-white transition-all hover:scale-105 shadow-2xl block">
-                  {t('cta.btn')} <ArrowRight size={20} className="inline ml-1" />
-                </Link>
+      {/* 09. INTERNATIONAL PRESENCE */}
+      <section className="py-16 md:py-24 bg-white border-b border-[#DDE3DC]">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
+          <div className="max-w-2xl mb-12">
+            <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Regional Coverage</p>
+            <h2 className="font-display font-bold text-3xl md:text-4xl text-[#191D19] mb-4">International presence</h2>
+            <p className="text-[#616860] text-base">
+              Headquartered in Dubai with dedicated engineering and consulting delivery across the Middle East and Europe.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                region: 'United Arab Emirates',
+                type: 'Headquarters & Physical Office',
+                detail: 'Office #315, 3rd Floor, Bank Street Building, Bur Dubai, Dubai.',
+                tel: '+971 50 294 3916',
+                href: 'tel:+971502943916',
+              },
+              {
+                region: 'GCC Markets',
+                type: 'Client Market & Regional Delivery',
+                detail: 'Serving enterprise and growth-stage clients across Saudi Arabia, Qatar and the wider Gulf.',
+              },
+              {
+                region: 'United Kingdom',
+                type: 'Client Market & UK Contact Line',
+                detail: 'Remote engineering, digital marketing and security advisory for UK organisations.',
+                tel: '+44 7899 727950',
+                href: 'tel:+447899727950',
+              },
+              {
+                region: 'Germany & DACH',
+                type: 'Remote Service Coverage',
+                detail: 'Bespoke software, GDPR-aligned engineering and security consulting.',
+                link: '/europe-services/software-development',
+              },
+            ].map((loc) => (
+              <div key={loc.region} className="border border-[#DDE3DC] rounded-xl p-6 bg-[#F8F8F4]">
+                <div className="text-xs font-mono uppercase tracking-wider text-[#42633A] mb-2">{loc.type}</div>
+                <h3 className="font-display font-bold text-xl text-[#191D19] mb-2">{loc.region}</h3>
+                <p className="text-sm text-[#616860] leading-relaxed mb-4">{loc.detail}</p>
+                {loc.tel && loc.href && (
+                  <a href={loc.href} className="text-sm font-semibold text-[#10251B] hover:text-[#42633A]">
+                    {loc.tel}
+                  </a>
+                )}
+                {loc.link && (
+                  <Link to={loc.link} className="text-sm font-semibold text-[#10251B] hover:text-[#42633A] inline-flex items-center gap-1">
+                    European services <ArrowRight size={14} />
+                  </Link>
+                )}
               </div>
-            </Magnetic>
-         </div>
+            ))}
+          </div>
+        </div>
       </section>
 
-      <JsonLd data={organizationSchema} />
-      <JsonLd data={professionalServiceSchema} />
-      <JsonLd data={localBusinessSchema} />
-      <JsonLd data={faqSchema} />
+      {/* 10. LATEST INSIGHTS */}
+      <section className="py-16 md:py-24 bg-[#F8F8F4] border-b border-[#DDE3DC]">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Insights</p>
+              <h2 className="font-display font-bold text-3xl md:text-4xl text-[#191D19]">Latest articles</h2>
+            </div>
+            <Link to="/blog" className="text-sm font-semibold text-[#10251B] hover:text-[#42633A] inline-flex items-center gap-2">
+              All insights <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {recentPosts.map((post) => (
+              <Link
+                key={post.slug}
+                to={`/blog/${post.slug}`}
+                className="group bg-white border border-[#DDE3DC] rounded-xl overflow-hidden flex flex-col hover:border-[#42633A] transition-colors"
+              >
+                <div className="aspect-[16/10] overflow-hidden bg-[#E4EBDD]">
+                  <img
+                    src={post.image}
+                    alt={post.imageAlt || post.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                  />
+                </div>
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center gap-2 text-xs text-[#616860] mb-3">
+                      <Calendar size={13} className="text-[#42633A]" />
+                      <span>{post.date}</span>
+                    </div>
+                    <h3 className="font-display font-bold text-lg text-[#191D19] mb-2 group-hover:text-[#42633A] transition-colors line-clamp-2">
+                      {post.title}
+                    </h3>
+                    <p className="text-sm text-[#616860] line-clamp-2 mb-4">{post.excerpt}</p>
+                  </div>
+                  <span className="text-sm font-semibold text-[#10251B] inline-flex items-center gap-1.5">
+                    Read article <ArrowRight size={14} />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 11. FINAL CONTACT SECTION */}
+      <section className="py-16 md:py-28 bg-white">
+        <div className="max-w-[1440px] mx-auto px-5 md:px-[5vw]">
+          <div className="bg-[#10251B] text-white rounded-xl p-8 md:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-mono uppercase tracking-widest text-[#A5BD79] mb-3">Get in touch</p>
+              <h2 className="font-display font-bold text-[clamp(2rem,4vw,3.5rem)] leading-[1.08] text-white mb-4">
+                Tell us about your project
+              </h2>
+              <p className="text-[#E4EBDD]/85 text-base md:text-lg max-w-2xl">
+                Speak directly with our Dubai engineering, marketing or cybersecurity team about scope, timelines and next steps.
+              </p>
+            </div>
+            <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
+              <Link
+                to="/contact"
+                className="h-12 px-6 rounded-lg bg-white text-[#10251B] font-semibold text-sm flex items-center justify-center gap-2 hover:bg-[#E4EBDD] transition-colors"
+              >
+                <span>Talk to our team</span>
+                <ArrowRight size={16} />
+              </Link>
+              <div className="grid grid-cols-2 gap-3">
+                <a
+                  href="tel:+971502943916"
+                  className="h-11 px-4 rounded-lg bg-white/10 border border-white/20 text-white text-sm font-medium flex items-center justify-center gap-2 hover:bg-white/15 transition-colors"
+                >
+                  <Phone size={15} /> Call UAE
+                </a>
+                <a
+                  href="https://wa.me/971502943916"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-11 px-4 rounded-lg bg-white/10 border border-white/20 text-white text-sm font-medium flex items-center justify-center gap-2 hover:bg-white/15 transition-colors"
+                >
+                  <MessageCircle size={15} /> WhatsApp
+                </a>
+              </div>
+              <Link
+                to="/cyber-security/emergency-response"
+                className="text-xs text-[#E4EBDD]/80 hover:text-white inline-flex items-center justify-center gap-1.5 pt-2"
+              >
+                <ShieldAlert size={14} className="text-[#A5BD79]" /> Experiencing a security incident? Go to Emergency Response
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

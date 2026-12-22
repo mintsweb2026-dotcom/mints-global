@@ -62,11 +62,11 @@ export function IncidentResponse() {
             <span className="text-olive-500">Response.</span>
           </h1>
           <p className="text-brand-white-70 text-lg md:text-xl max-w-3xl leading-relaxed mb-12">
-            When a breach occurs, every minute matters. Our Digital Forensics and Incident Response (DFIR) team is available 24/7 to contain, eradicate, and recover from cyberattacks.
+            When a security incident occurs, structured triage matters. Our Digital Forensics and Incident Response (DFIR) team supports containment, root-cause investigation, and recovery.
           </p>
           
           <div className="flex flex-wrap gap-4">
-             <Link to="/contact" className="bg-olive-500 text-white px-8 py-4 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-olive-400 transition-colors inline-flex items-center gap-2 relative z-20">
+             <Link to="/cyber-security/emergency-response" className="bg-[#10251B] text-white px-8 py-4 rounded-lg font-semibold text-sm hover:bg-[#42633A] transition-colors inline-flex items-center gap-2 relative z-20">
                Get Emergency Help <ArrowRight size={18} />
              </Link>
           </div>

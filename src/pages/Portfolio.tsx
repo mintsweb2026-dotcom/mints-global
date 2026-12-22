@@ -7,7 +7,7 @@ import { Helmet } from 'react-helmet-async';
 import { SEO } from '../components/SEO';
 import { JsonLd } from '../components/JsonLd';
 import { SEO_DATA } from '../lib/seo-data';
-import { projects as staticProjects, Project } from '../data/projects';
+import { projects as staticProjects, Project, getProjectSlug } from '../data/projects';
 import { useWorks } from '../hooks/useWorks';
 
 
@@ -143,21 +143,28 @@ export function Work() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
-  const FILTERS = [
-    'All',
-    'Branding',
-    'Cyber Security',
-    'Designs',
-    'Digital Marketing',
-    'IT Infrastructure',
-    'Product Photography',
-    'SEO & Branding',
-    'Web Development'
-  ];
+  const dynamicCategories = Array.from(
+    new Set(
+      projects
+        .map(p => p.category?.name?.trim())
+        .filter((name): name is string => Boolean(name))
+    )
+  ).sort((a, b) => a.localeCompare(b));
+
+  const FILTERS = ['All', ...dynamicCategories];
   
   const filteredProjects = projects
     .filter(p => filter === 'All' || p.category.name.toLowerCase() === filter.toLowerCase())
-    .filter(p => p.title.toLowerCase().includes(searchTerm.toLowerCase()));
+    .filter(p => {
+      const q = searchTerm.trim().toLowerCase();
+      if (!q) return true;
+      return (
+        p.title.toLowerCase().includes(q) ||
+        (p.description || '').toLowerCase().includes(q) ||
+        (p.client || '').toLowerCase().includes(q) ||
+        p.tags.some(t => t.toLowerCase().includes(q))
+      );
+    });
 
   const itemListSchema = {
     "@context": "https://schema.org",
@@ -168,7 +175,7 @@ export function Work() {
       "item": {
         "@type": "CreativeWork",
         "name": proj.title,
-        "url": `https://www.mintsglobal.ae/work/${proj._id}`,
+        "url": `https://www.mintsglobal.ae/work/${getProjectSlug(proj)}`,
         "image": proj.titleImage,
         "description": proj.description || `${proj.category.name} project: ${proj.title}`,
         "creator": {
@@ -254,15 +261,16 @@ export function Work() {
                  <div className="w-16 h-16 rounded-full bg-[#182012]/5 flex items-center justify-center mb-4 text-[#182012]/50">
                    <Search size={24} />
                  </div>
-                 <h3 className="text-xl font-display font-bold text-[#182012] mb-2">No projects found</h3>
-                 <p className="text-brand-white-70 text-sm max-w-sm">
-                   We couldn't find any projects matching "{searchTerm}" in the {filter} category.
+                 <h3 className="text-xl font-display font-bold text-[#191D19] mb-2">No projects found</h3>
+                 <p className="text-[#616860] text-sm max-w-sm">
+                   No projects match your search. Try a different keyword or clear the filters.
                  </p>
                  <button
+                   type="button"
                    onClick={() => { setFilter('All'); setSearchTerm(''); }}
-                   className="mt-6 text-olive-500 font-bold uppercase text-xs tracking-widest hover:text-[#182012] transition-colors"
+                   className="mt-6 px-5 py-2.5 rounded-lg bg-[#10251B] text-white font-semibold text-xs uppercase tracking-wider hover:bg-[#42633A] transition-colors cursor-pointer"
                  >
-                   Clear Filters
+                   Clear filters
                  </button>
                </motion.div>
              ) : filteredProjects.map((proj, idx) => (
@@ -277,41 +285,46 @@ export function Work() {
                   className={`group relative flex flex-col h-full ${idx % 3 === 1 ? 'lg:mt-16' : ''} ${idx % 3 === 2 ? 'lg:mt-32' : ''}`}
                 >
                   <Link 
-                    to={`/work/${proj._id}`} 
-                    className="group/card block w-full outline-none focus-visible:ring-2 focus-visible:ring-olive-500 rounded-[2rem] text-left cursor-pointer"
+                    to={`/work/${getProjectSlug(proj)}`} 
+                    className="group/card block w-full outline-none focus-visible:ring-2 focus-visible:ring-[#42633A] rounded-xl text-left cursor-pointer"
                     aria-label={`Read ${proj.title} case study - ${proj.category.name}`}
                   >
-                    <div className="w-full overflow-hidden rounded-[2rem] aspect-[4/3] bg-[#F0F0F0] border border-[#E4E4E4] mb-6 shadow-md relative">
+                    <div className="w-full overflow-hidden rounded-xl aspect-[4/3] bg-[#F8F8F4] border border-[#DDE3DC] mb-6 relative">
                       <img 
                         src={getOptimizedUrl(proj.titleImage, 800)} 
                         srcSet={getSrcSet(proj.titleImage, [400, 800, 1200])}
                         sizes="(max-width: 768px) 100vw, 33vw"
-                        alt={`${proj.title} - ${proj.category.name} Portfolio Project by Mints Global`} 
+                        alt={proj.titleImageAlt || `${proj.title} — ${proj.category.name} project by Mints Global`} 
                         loading="lazy" 
                         decoding="async"
-                        className="w-full h-full object-cover grayscale group-hover/card:grayscale-0 group-hover/card:scale-105 group-hover/card:opacity-90 transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]" 
+                        className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)]" 
                       />
                       
-                      <div className="absolute top-4 right-4 w-12 h-12 rounded-full bg-olive-500 flex items-center justify-center text-white opacity-0 group-hover/card:opacity-100 transition-all duration-500 scale-50 group-hover/card:scale-100 backdrop-blur-md shadow-lg">
-                        <ArrowUpRight size={24} />
+                      <div className="absolute top-4 right-4 w-10 h-10 rounded-lg bg-[#10251B]/90 flex items-center justify-center text-white opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">
+                        <ArrowUpRight size={20} />
                       </div>
                     </div>
                     
-                    <div className="flex flex-col items-start px-2">
-                      <span className="text-olive-500 text-xs font-bold uppercase tracking-widest mb-3 border border-olive-500/30 px-3 py-1 rounded-full group-hover/card:border-olive-500 transition-colors">
+                    <div className="flex flex-col items-start px-1">
+                      <span className="text-[#42633A] text-xs font-semibold uppercase tracking-wider mb-2">
                         {proj.category.name}
                       </span>
-                      <h2 className="font-display font-black text-[clamp(1.25rem,4vw,1.875rem)] text-[#182012] group-hover/card:text-olive-500 transition-colors uppercase tracking-tight mb-4 break-words hyphens-auto">
+                      <h2 className="font-display font-bold text-[clamp(1.25rem,3vw,1.625rem)] text-[#191D19] group-hover/card:text-[#42633A] transition-colors tracking-tight mb-2 break-words">
                         {proj.title}
                       </h2>
+                      {proj.description && (
+                        <p className="text-sm text-[#616860] line-clamp-2 mb-4 leading-relaxed">
+                          {proj.description}
+                        </p>
+                      )}
                       {(proj.duration || proj.kpi) && (
-                        <div className="flex flex-wrap items-center gap-3 mb-4 w-full text-xs font-medium uppercase tracking-wider text-[#182012]">
-                          {proj.duration && <span className="bg-white px-2.5 py-1 rounded-md border border-[#E4E4E4] text-[#5A644D]">⏱ {proj.duration}</span>}
-                          {proj.kpi && <span className="text-olive-500 bg-olive-500/10 px-2.5 py-1 rounded-md border border-olive-500/20 font-bold">🚀 {proj.kpi}</span>}
+                        <div className="flex flex-wrap items-center gap-2.5 mb-4 w-full text-xs font-medium text-[#191D19]">
+                          {proj.duration && <span className="bg-[#F8F8F4] px-2.5 py-1 rounded-md border border-[#DDE3DC] text-[#616860]">{proj.duration}</span>}
+                          {proj.kpi && <span className="text-[#10251B] bg-[#E4EBDD] px-2.5 py-1 rounded-md border border-[#DDE3DC] font-semibold">{proj.kpi}</span>}
                         </div>
                       )}
-                      <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-olive-500 group-hover/card:text-olive-400 transition-colors mb-2">
-                        View Case Study <ArrowRight size={14} className="group-hover/card:translate-x-1 transition-transform" />
+                      <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#42633A] group-hover/card:text-[#10251B] transition-colors mb-2">
+                        View case study <ArrowRight size={14} className="group-hover/card:translate-x-1 transition-transform" />
                       </div>
                     </div>
                   </Link>

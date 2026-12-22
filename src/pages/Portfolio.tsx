@@ -297,6 +297,7 @@ export function Work() {
                         alt={proj.titleImageAlt || `${proj.title} — ${proj.category.name} project by Mints Global`} 
                         loading="lazy" 
                         decoding="async"
+                        style={proj.focalPoint ? { objectPosition: proj.focalPoint } : undefined}
                         className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)]" 
                       />
                       
@@ -347,9 +348,10 @@ export function Work() {
                             src={getOptimizedUrl(url, 400)} 
                             srcSet={getSrcSet(url, [200, 400, 600])}
                             sizes="(max-width: 640px) 33vw, 10vw"
-                            alt={`${proj.title} interface screenshot ${mediaIdx + 1}`} 
+                            alt={`${proj.title} — ${proj.category.name} deliverable ${mediaIdx + 1}`} 
                             loading="lazy"
                             decoding="async"
+                            style={proj.focalPoint ? { objectPosition: proj.focalPoint } : undefined}
                             className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" 
                           />
                         </button>

@@ -18,6 +18,7 @@ export interface Project {
   duration?: string;
   featured?: boolean;
   titleImageAlt?: string;
+  focalPoint?: string;
   client?: string;
   industry?: string;
   location?: string;
@@ -62,6 +63,7 @@ export const projects: Project[] = [
     "results": "Delivered a cohesive seasonal collection showcase that elevated brand positioning and increased lookbook engagement across digital channels.",
     "titleImage": "/images/indie-summer-1.jpg",
     "titleImageAlt": "Indie Summer editorial fashion lookbook and studio photography by Mints Global",
+    "focalPoint": "50% 15%",
     "type": "image",
     "kpi": "Seasonal Lookbook",
     "duration": "3 Weeks",
@@ -72,7 +74,7 @@ export const projects: Project[] = [
     ],
     "category": {
       "_id": "69c63930575c7d188ed20585",
-      "name": "PRODUCT PHOTOGRAPHY",
+      "name": "Product Photography",
       "description": "Commercial studio, e-commerce, and editorial product photography"
     },
     "tags": ["Fashion Photography", "Lookbook Production", "Editorial Studio", "Apparel"],
@@ -160,6 +162,7 @@ export const projects: Project[] = [
     "results": "Drove a 64% reduction in return inquiries due to color/fabric discrepancy and increased average checkout conversion rates by 28% across the GCC.",
     "titleImage": "https://res.cloudinary.com/dvzbjweuk/image/upload/v1776162324/projects/ut6lrqfyrulc8uz5ulyi.jpg",
     "titleImageAlt": "Cloths fashion product photography and lookbook studio production",
+    "focalPoint": "50% 15%",
     "type": "image",
     "kpi": "+28% Conversion Rate",
     "duration": "4 Weeks",
@@ -170,7 +173,7 @@ export const projects: Project[] = [
     ],
     "category": {
       "_id": "69c63930575c7d188ed20585",
-      "name": "PRODUCT PHOTOGRAPHY",
+      "name": "Product Photography",
       "description": "Commercial studio, e-commerce, and editorial product photography"
     },
     "tags": ["Product Photography", "E-Commerce", "Lookbook Production", "Fashion Studio"],
@@ -203,7 +206,7 @@ export const projects: Project[] = [
     ],
     "category": {
       "_id": "69c63930575c7d188ed20585",
-      "name": "PRODUCT PHOTOGRAPHY",
+      "name": "Product Photography",
       "description": "Commercial studio, e-commerce, and editorial product photography"
     },
     "tags": ["Commercial Photography", "Luxury Fragrance", "Studio Lighting", "Art Direction"],
@@ -302,7 +305,7 @@ export const projects: Project[] = [
     ],
     "category": {
       "_id": "69c63930575c7d188ed20585",
-      "name": "PRODUCT PHOTOGRAPHY",
+      "name": "Product Photography",
       "description": "Commercial studio, e-commerce, and editorial product photography"
     },
     "tags": ["Luxury Perfumery", "Macro Photography", "Collector Series", "Visual Media"],
@@ -370,7 +373,7 @@ export const projects: Project[] = [
     ],
     "category": {
       "_id": "69be31dc048c8703b25a8a98",
-      "name": "DIGITAL MARKETING",
+      "name": "Digital Marketing",
       "description": "Integrated digital marketing, performance advertising, and creative campaigns"
     },
     "tags": ["Advertising Design", "DOOH", "Billboard Creative", "Visual Hierarchy"],

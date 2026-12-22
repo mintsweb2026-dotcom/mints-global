@@ -99,8 +99,12 @@ function AnimatedOutlet() {
 
               <Route path="products" element={<Products />} />
               <Route path="products/mints-erp" element={<MintsERP />} />
+              <Route path="products/mints-erp/request-demo" element={<Contact initialEnquiryType="Mints ERP Demo" />} />
               <Route path="products/shielddesk" element={<ShieldDesk />} />
+              <Route path="products/shielddesk/early-access" element={<Contact initialEnquiryType="ShieldDesk Early Access" />} />
+              <Route path="products/shielddesk/request-demo" element={<Contact initialEnquiryType="ShieldDesk Demo" />} />
               <Route path="trust" element={<TrustCentre />} />
+              <Route path="security" element={<TrustCentre />} />
 
               <Route path="europe-services/software-development" element={<SoftwareDevelopmentEurope />} />
               <Route path="europe-services/digital-marketing" element={<DigitalMarketingEurope />} />

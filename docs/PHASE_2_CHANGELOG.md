@@ -1,0 +1,9 @@
+# Phase 2 Changelog
+
+- **Product Enquiry Context (`src/lib/enquiry.ts`, `src/pages/Contact.tsx`, `src/App.tsx`)**: Added canonical routes (`/products/mints-erp/request-demo`, `/products/shielddesk/early-access`, `/products/shielddesk/request-demo`) and backwards-compatible query parameter resolution (`?service=Mints+ERP+Demo`, `?service=ShieldDesk+Early+Access`) with safe fallback to `General Enquiry`.
+- **Contact Page Redesign (`src/pages/Contact.tsx`, `src/lib/company.ts`)**: Replaced the 3-step wizard with a 2-column editorial layout, centralised contact data, separate `tel:` and `wa.me` actions, expandable optional project brief, honeypot spam guard, and emergency escalation link.
+- **SEO & Titles (`index.html`, `src/lib/seo-data.ts`)**: Updated homepage title to `Mints Global | Software, Cybersecurity & Marketing Dubai` and removed legacy superlatives.
+- **Hero & Floating UI (`src/pages/Home.tsx`, `src/components/layout/FloatingButtons.tsx`)**: Split hero `<h1>` into 3 controlled lines; added `IntersectionObserver` suppression on `FloatingButtons` when `[data-primary-cta]` or `footer` is visible.
+- **Portfolio & Focal Points (`src/data/projects.ts`, `src/pages/Home.tsx`, `src/pages/Portfolio.tsx`)**: Rebalanced homepage showcase (`Garden Ville`, `NUX`, `Indian Pravasi Movement`, `Indie Summer`), added `focalPoint` (`50% 15%`) for portrait photography, standardised category casing, and corrected image alt text.
+- **Product Pages (`src/pages/MintsERP.tsx`, `src/pages/ShieldDesk.tsx`)**: Added operational workflows, remediation lifecycle, enlargeable screenshot previews, FAQs, and canonical enquiry CTAs.
+- **Security & Analytics (`public/.well-known/security.txt`, `src/App.tsx`, `src/lib/analytics.ts`)**: Added RFC 9116 `security.txt`, `/security` route alias, and consent-aware product/CTA conversion events.

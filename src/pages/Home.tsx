@@ -34,8 +34,17 @@ export function Home() {
   };
 
   const { works } = useWorks();
-  const featuredWorks = works.filter((w) => w.featured);
-  const selectedWorks = (featuredWorks.length >= 4 ? featuredWorks : works).slice(0, 4);
+  // Balanced homepage showcase across Web Development, Branding, and Photography
+  const BALANCED_SLUGS = [
+    'garden-ville-real-estate',
+    'nux-brand-identity',
+    'indian-pravasi-movement-portal',
+    'indie-summer-lookbook',
+  ];
+  const balanced = BALANCED_SLUGS
+    .map((slug) => works.find((w) => getProjectSlug(w) === slug))
+    .filter((w): w is NonNullable<typeof w> => Boolean(w));
+  const selectedWorks = (balanced.length >= 4 ? balanced : works).slice(0, 4);
 
   const [recentPosts, setRecentPosts] = useState<BlogPost[]>(() => STATIC_POSTS.slice(0, 3));
   useEffect(() => {
@@ -80,13 +89,15 @@ export function Home() {
             <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#E4EBDD] mb-4">
               Dubai, UAE · Technology &amp; Digital Services
             </p>
-            <h1 className="font-display font-bold text-white text-[clamp(2.35rem,5.4vw,5.25rem)] leading-[1.03] tracking-[-0.025em] mb-5">
-              We build software. Grow brands. Secure businesses.
+            <h1 className="font-display font-bold text-white text-[clamp(2.25rem,5.1vw,5.25rem)] leading-[1.04] tracking-[-0.03em] mb-5">
+              <span className="block sm:whitespace-nowrap">We build software.</span>
+              <span className="block sm:whitespace-nowrap">Grow brands.</span>
+              <span className="block sm:whitespace-nowrap">Secure businesses.</span>
             </h1>
-            <p className="text-[#E4EBDD]/90 text-base md:text-lg leading-relaxed max-w-2xl mb-8">
+            <p className="text-[#E4EBDD]/90 text-base md:text-lg leading-relaxed max-w-[600px] mb-8">
               Mints Global brings software engineers, cybersecurity specialists and creative teams together to help businesses across the UAE and international markets.
             </p>
-            <div className="flex flex-wrap items-center gap-4">
+            <div data-primary-cta className="flex flex-wrap items-center gap-4">
               <Link
                 to="/work"
                 className="inline-flex items-center gap-2.5 px-7 h-12 md:h-14 rounded-lg bg-[#42633A] text-white font-semibold text-sm md:text-base hover:bg-[#687A3B] transition-colors"
@@ -133,6 +144,7 @@ export function Home() {
                       src={getOptimizedUrl(selectedWorks[0].titleImage, 1200)}
                       alt={selectedWorks[0].titleImageAlt || selectedWorks[0].title}
                       loading="lazy"
+                      style={selectedWorks[0].focalPoint ? { objectPosition: selectedWorks[0].focalPoint } : undefined}
                       className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                     />
                   </div>
@@ -171,6 +183,7 @@ export function Home() {
                         src={getOptimizedUrl(proj.titleImage, 900)}
                         alt={proj.titleImageAlt || proj.title}
                         loading="lazy"
+                        style={proj.focalPoint ? { objectPosition: proj.focalPoint } : undefined}
                         className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                       />
                     </div>
@@ -219,6 +232,7 @@ export function Home() {
                       src={getOptimizedUrl(selectedWorks[3].titleImage, 1200)}
                       alt={selectedWorks[3].titleImageAlt || selectedWorks[3].title}
                       loading="lazy"
+                      style={selectedWorks[3].focalPoint ? { objectPosition: selectedWorks[3].focalPoint } : undefined}
                       className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                     />
                   </div>
@@ -245,7 +259,7 @@ export function Home() {
           <div className="max-w-2xl mb-14 md:mb-20">
             <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Our expertise</p>
             <h2 className="font-display font-bold text-[clamp(2rem,4vw,3.5rem)] leading-[1.08] text-[#191D19]">
-              Three disciplines under one roof
+              What we do
             </h2>
           </div>
 
@@ -404,7 +418,7 @@ export function Home() {
                   Explore Mints ERP <ArrowRight size={15} />
                 </Link>
                 <Link
-                  to="/contact?service=Mints+ERP+Demo"
+                  to="/products/mints-erp/request-demo"
                   className="inline-flex items-center gap-2 px-6 h-11 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] font-semibold text-sm hover:border-[#42633A] transition-colors"
                 >
                   Request demonstration
@@ -440,7 +454,7 @@ export function Home() {
                   Explore ShieldDesk <ArrowRight size={15} />
                 </Link>
                 <Link
-                  to="/contact?service=ShieldDesk+Early+Access"
+                  to="/products/shielddesk/early-access"
                   className="inline-flex items-center gap-2 px-6 h-11 rounded-lg border border-[#DDE3DC] bg-[#F8F8F4] text-[#191D19] font-semibold text-sm hover:border-[#42633A] transition-colors"
                 >
                   Request early access
@@ -458,7 +472,7 @@ export function Home() {
             <div className="lg:col-span-5">
               <p className="text-xs font-mono uppercase tracking-widest text-[#A5BD79] mb-3">Why Mints Global</p>
               <h2 className="font-display font-bold text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] text-white mb-5">
-                Accountable delivery from strategy through security
+                One team responsible for your project
               </h2>
               <p className="text-[#E4EBDD]/80 text-base leading-relaxed">
                 Most organisations split creative agencies, software vendors and security consultants across disconnected contracts. We align all three under shared technical standards.
@@ -467,16 +481,16 @@ export function Home() {
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8">
               {[
                 {
-                  title: 'Integrated engineering & creative',
+                  title: 'Designers and engineers working together',
                   body: 'Designers, developers and security analysts work in the same delivery cycle so campaigns and platforms ship together without handoff gaps.',
                 },
                 {
                   title: 'Security built into delivery',
-                  body: 'Applications and cloud deployments follow defensive architecture reviews, least-privilege access and structured verification.',
+                  body: 'Applications and cloud deployments follow defensive architecture reviews, least-privilege access and verification.',
                 },
                 {
-                  title: 'Commercial clarity',
-                  body: 'We scope deliverables, timelines and reporting metrics upfront rather than hiding behind vanity impressions.',
+                  title: 'Clear scope and pricing',
+                  body: 'We define deliverables, timelines and reporting metrics upfront rather than hiding behind vanity impressions.',
                 },
                 {
                   title: 'Regional & international reach',
@@ -499,21 +513,28 @@ export function Home() {
           <div className="mb-12">
             <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">Selected Client Results</p>
             <h2 className="font-display font-bold text-3xl md:text-4xl text-[#191D19]">
-              Documented project outcomes
+              Client results
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-16 border-b border-[#DDE3DC]">
             {[
-              { value: '+42%', label: 'Brand recall lift', client: 'NUX Audio Dynamics — UAE & GCC retail repositioning' },
-              { value: 'AED 45M+', label: 'Qualified investor pipeline', client: 'Garden Ville — Luxury real estate web & CRM integration' },
-              { value: '35+', label: 'Luxury retail placements', client: 'Idukki Gold — Heritage packaging & export launch' },
+              { value: '+42%', label: 'Brand recall lift', client: 'NUX Audio Dynamics — UAE & GCC retail repositioning', slug: 'nux-brand-identity' },
+              { value: 'AED 45M+', label: 'Qualified investor pipeline', client: 'Garden Ville — Luxury real estate web & CRM integration', slug: 'garden-ville-real-estate' },
+              { value: '35+', label: 'Luxury retail placements', client: 'Idukki Gold — Heritage packaging & export launch', slug: 'idukki-gold-branding' },
             ].map((stat) => (
-              <div key={stat.label} className="bg-white border border-[#DDE3DC] rounded-xl p-8">
+              <Link
+                key={stat.label}
+                to={`/work/${stat.slug}`}
+                className="group bg-white border border-[#DDE3DC] rounded-xl p-8 hover:border-[#42633A] transition-colors block"
+              >
                 <div className="font-display font-bold text-4xl md:text-5xl text-[#10251B] mb-2">{stat.value}</div>
-                <div className="font-semibold text-base text-[#191D19] mb-2">{stat.label}</div>
-                <p className="text-sm text-[#616860]">{stat.client}</p>
-              </div>
+                <div className="font-semibold text-base text-[#191D19] mb-2 group-hover:text-[#42633A] transition-colors">{stat.label}</div>
+                <p className="text-sm text-[#616860] mb-3">{stat.client}</p>
+                <span className="text-xs font-semibold text-[#42633A] inline-flex items-center gap-1">
+                  Read case study <ArrowRight size={13} />
+                </span>
+              </Link>
             ))}
           </div>
 

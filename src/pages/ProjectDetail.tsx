@@ -1,8 +1,8 @@
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowLeft, CheckCircle2, TrendingUp, Calendar, Building2, Layers } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, TrendingUp, Calendar, Building2, Layers, MapPin } from 'lucide-react';
 import { useWorks } from '../hooks/useWorks';
-import { projects as staticProjects } from '../data/projects';
+import { projects as staticProjects, getProjectSlug } from '../data/projects';
 import { SEO } from '../components/SEO';
 import { JsonLd } from '../components/JsonLd';
 import { getOptimizedUrl, getSrcSet } from './Portfolio';
@@ -17,29 +17,36 @@ export function ProjectDetail() {
   const allProjects = dynamicWorks.length > 0 ? dynamicWorks : staticProjects;
   const project = allProjects.find(p => 
     p._id === id || 
+    getProjectSlug(p).toLowerCase() === normalizedId ||
     slugify(p.title) === normalizedId ||
     p.title.toLowerCase() === normalizedId
   ) || staticProjects.find(p => 
     p._id === id || 
+    getProjectSlug(p).toLowerCase() === normalizedId ||
     slugify(p.title) === normalizedId ||
     p.title.toLowerCase() === normalizedId
   );
 
   if (!project) {
     if (loading) {
-      return <div className="w-full min-h-[60vh] flex items-center justify-center pt-32 text-olive-500 font-bold tracking-widest uppercase">Loading Case Study...</div>;
+      return <div className="w-full min-h-[60vh] flex items-center justify-center pt-32 text-olive-500 font-semibold tracking-wider uppercase">Loading case study...</div>;
     }
     return (
       <div className="w-full flex flex-col items-center justify-center min-h-[60vh] pt-32">
-        <h2 className="text-4xl font-black text-[#182012] mb-6 uppercase">Project Not Found</h2>
-        <Link to="/work" className="text-olive-500 hover:text-olive-500 transition-colors flex items-center gap-2 font-bold tracking-wider uppercase text-sm">
-          <ArrowLeft size={16} /> Back to Work
+        <h1 className="text-4xl font-bold text-[#191D19] mb-6">Project not found</h1>
+        <Link to="/work" className="text-[#42633A] hover:text-[#10251B] transition-colors flex items-center gap-2 font-semibold tracking-wider uppercase text-sm">
+          <ArrowLeft size={16} /> Back to work
         </Link>
       </div>
     );
   }
 
-  const canonicalUrl = `https://www.mintsglobal.ae/work/${project._id}`;
+  const canonicalSlug = getProjectSlug(project);
+  if (id && id === project._id && canonicalSlug !== project._id) {
+    return <Navigate to={`/work/${canonicalSlug}`} replace />;
+  }
+
+  const canonicalUrl = `https://www.mintsglobal.ae/work/${canonicalSlug}`;
   const seoTitle = `${project.title} Case Study | ${project.category.name} | Mints Global`;
   const seoDescription = project.description || `${project.title} - ${project.category.name} case study by Mints Global Dubai. Discover our creative approach, technical strategy, and business impact.`;
 
@@ -79,7 +86,7 @@ export function ProjectDetail() {
         rawTitle={true}
         description={seoDescription}
         keywords={[...project.tags, "case study", "digital agency dubai", "mints global portfolio", project.category.name]} 
-        canonical={`/work/${project._id}`}
+        canonical={`/work/${canonicalSlug}`}
         ogTitle={seoTitle}
         ogDescription={seoDescription}
         ogImage={project.titleImage}
@@ -108,49 +115,50 @@ export function ProjectDetail() {
             )}
           </div>
 
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-black mb-8 uppercase leading-[0.92] text-[#182012]">
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold mb-6 leading-[1.05] text-[#191D19]">
             {project.title}
           </h1>
 
-          <p className="text-brand-white-70 text-lg md:text-xl max-w-4xl leading-relaxed mb-12 font-medium">
+          <p className="text-[#616860] text-lg md:text-xl max-w-4xl leading-relaxed mb-10">
             {project.description}
           </p>
 
           {/* Project Details Matrix */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 p-6 md:p-8 bg-white border border-[#E4E4E4] rounded-3xl shadow-sm mb-12">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 p-6 md:p-8 bg-white border border-[#DDE3DC] rounded-xl mb-12">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold text-brand-white-40 uppercase tracking-widest mb-1.5">
-                <Building2 size={14} className="text-olive-500" /> Client
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#616860] uppercase tracking-wider mb-1.5">
+                <Building2 size={14} className="text-[#42633A]" /> Client
               </div>
-              <div className="text-[#182012] font-display font-bold text-base md:text-lg">
+              <div className="text-[#191D19] font-display font-semibold text-base md:text-lg">
                 {project.client || project.title}
               </div>
             </div>
 
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold text-brand-white-40 uppercase tracking-widest mb-1.5">
-                <Layers size={14} className="text-olive-500" /> Vertical
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#616860] uppercase tracking-wider mb-1.5">
+                <Layers size={14} className="text-[#42633A]" /> {project.industry ? 'Industry' : 'Service'}
               </div>
-              <div className="text-[#182012] font-display font-bold text-base md:text-lg">
-                {project.category.name}
-              </div>
-            </div>
-
-            <div>
-              <div className="flex items-center gap-2 text-xs font-bold text-brand-white-40 uppercase tracking-widest mb-1.5">
-                <Calendar size={14} className="text-olive-500" /> Timeline
-              </div>
-              <div className="text-[#182012] font-display font-bold text-base md:text-lg">
-                {project.duration || 'Completed'}
+              <div className="text-[#191D19] font-display font-semibold text-base md:text-lg">
+                {project.industry || project.category.name}
               </div>
             </div>
 
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold text-brand-white-40 uppercase tracking-widest mb-1.5">
-                <TrendingUp size={14} className="text-olive-500" /> Primary Impact
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#616860] uppercase tracking-wider mb-1.5">
+                {project.location ? <MapPin size={14} className="text-[#42633A]" /> : <Calendar size={14} className="text-[#42633A]" />}
+                {project.location ? 'Location' : 'Timeline'}
               </div>
-              <div className="text-olive-500 font-display font-black text-base md:text-lg">
-                {project.kpi || 'High Impact'}
+              <div className="text-[#191D19] font-display font-semibold text-base md:text-lg">
+                {project.location || project.duration || 'Completed'}
+              </div>
+            </div>
+
+            <div>
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#616860] uppercase tracking-wider mb-1.5">
+                <TrendingUp size={14} className="text-[#42633A]" /> Outcome
+              </div>
+              <div className="text-[#10251B] font-display font-bold text-base md:text-lg">
+                {project.kpi || 'Delivered'}
               </div>
             </div>
           </div>
@@ -275,17 +283,12 @@ export function ProjectDetail() {
             return candidates
               .slice(0, 3)
               .map(p => (
-                <Link to={`/work/${p._id}`} key={p._id} className="group block focus:outline-none">
-                  <div className="rounded-3xl overflow-hidden bg-[#F0F0F0] border border-[#E4E4E4] aspect-video mb-6 relative">
-                     <div className="absolute inset-0 bg-brand-black/0 group-hover:bg-brand-black/40 transition-colors z-10 duration-500 flex items-center justify-center opacity-0 group-hover:opacity-100">
-                       <span className="bg-olive-500 text-white w-14 h-14 rounded-full flex items-center justify-center translate-y-4 group-hover:translate-y-0 transition-all duration-300">
-                         <ArrowLeft size={24} className="rotate-180" />
-                       </span>
-                     </div>
-                     <img src={getOptimizedUrl(p.titleImage, 800)} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+                <Link to={`/work/${getProjectSlug(p)}`} key={p._id} className="group block focus:outline-none">
+                  <div className="rounded-xl overflow-hidden bg-[#F8F8F4] border border-[#DDE3DC] aspect-video mb-4 relative">
+                     <img src={getOptimizedUrl(p.titleImage, 800)} alt={p.titleImageAlt || p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
                   </div>
-                  <h3 className="font-display font-bold text-xl uppercase text-[#182012] group-hover:text-olive-500 transition-colors mb-2 line-clamp-1">{p.title}</h3>
-                  <p className="text-brand-white-70 text-sm">{p.category.name}</p>
+                  <h3 className="font-display font-bold text-xl text-[#191D19] group-hover:text-[#42633A] transition-colors mb-1 line-clamp-1">{p.title}</h3>
+                  <p className="text-[#616860] text-sm">{p.category.name}</p>
                 </Link>
               ));
           })()}
@@ -293,13 +296,13 @@ export function ProjectDetail() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 bg-[#F0F0F0] border-t border-[#E4E4E4] text-center">
-         <h2 className="font-display text-4xl lg:text-5xl font-black uppercase mb-6 text-[#182012] leading-tight">Ready to Elevate Your Brand?</h2>
-         <p className="text-brand-white-70 text-lg max-w-2xl mx-auto mb-10">
-           Partner with Mints Global in Dubai for bespoke brand strategy, enterprise engineering, and cyber protection.
+      <section className="py-24 bg-[#F8F8F4] border-t border-[#DDE3DC] text-center px-6">
+         <h2 className="font-display text-3xl lg:text-5xl font-bold mb-4 text-[#191D19] leading-tight">Tell us about your project</h2>
+         <p className="text-[#616860] text-lg max-w-2xl mx-auto mb-8">
+           Partner with Mints Global in Dubai for brand strategy, software engineering and cybersecurity.
          </p>
-         <Link to="/contact" className="bg-olive-500 text-white px-10 py-5 rounded-full font-black uppercase tracking-widest hover:bg-olive-400 transition-colors inline-flex items-center gap-3">
-           Start A Project <ArrowLeft size={20} className="rotate-180" />
+         <Link to="/contact" className="bg-[#10251B] text-white px-8 py-4 rounded-lg font-semibold text-sm hover:bg-[#42633A] transition-colors inline-flex items-center gap-3">
+           Talk to our team <ArrowLeft size={18} className="rotate-180" />
          </Link>
       </section>
     </div>

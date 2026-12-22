@@ -97,7 +97,7 @@ export function CyberSecurityEurope() {
             <div className="bg-white border border-[#E4E4E4] p-8 sm:p-10 rounded-3xl hover:border-olive-500/30 transition-all shadow-sm hover:shadow-md">
               <CheckCircle2 className="text-olive-500 mb-6" size={32} />
               <h3 className="font-display font-bold text-xl uppercase mb-4 text-[#182012]">Compliance / GRC</h3>
-              <p className="text-brand-white-70 text-sm leading-relaxed">Navigating European regulatory requirements effortlessly. We help you achieve and maintain compliance with GDPR, NIS2, and ISO 27001.</p>
+              <p className="text-brand-white-70 text-sm leading-relaxed">Structured governance, gap assessments and technical controls to support GDPR, NIS2 and ISO 27001 alignment.</p>
             </div>
             <div className="bg-white border border-[#E4E4E4] p-8 sm:p-10 rounded-3xl hover:border-olive-500/30 transition-all shadow-sm hover:shadow-md">
               <CheckCircle2 className="text-olive-500 mb-6" size={32} />

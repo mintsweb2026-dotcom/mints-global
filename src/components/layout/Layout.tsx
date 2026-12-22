@@ -22,8 +22,6 @@ import { Breadcrumbs } from '../Breadcrumbs';
 import { CookieBanner } from '../CookieBanner';
 import { JsonLd } from '../JsonLd';
 import CrispChat from '../CrispChat';
-import { Preloader } from '../Preloader';
-import { SmoothScroll } from '../SmoothScroll';
 
 const sitewideSchema = {
   '@context': 'https://schema.org',
@@ -136,32 +134,39 @@ export function Layout() {
   }, [location.pathname]);
 
   return (
-    <SmoothScroll>
-      <div className="min-h-screen relative flex flex-col selection:bg-olive-500 selection:text-white">
-        <Preloader />
-        <JsonLd data={sitewideSchema} />
+    <div className="min-h-screen relative flex flex-col selection:bg-olive-500 selection:text-white">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#10251B] focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
+      <JsonLd data={sitewideSchema} />
 
-        <Navbar mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
+      <Navbar mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
 
-        {/* Main content — blurred when mobile menu is open */}
-        <div
-          className={cn(
-            'flex-1 flex flex-col w-full relative transition-all duration-500',
-            mobileMenuOpen ? 'opacity-30 blur-sm pointer-events-none select-none' : 'opacity-100',
-          )}
+      {/* Main content — blurred when mobile menu is open */}
+      <div
+        className={cn(
+          'flex-1 flex flex-col w-full relative transition-opacity duration-300',
+          mobileMenuOpen ? 'opacity-30 blur-sm pointer-events-none select-none' : 'opacity-100',
+        )}
+      >
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className={cn('flex-1 flex flex-col w-full relative z-10 focus:outline-none', location.pathname !== '/' && 'pt-[88px] md:pt-[104px]')}
         >
-          <main className={cn('flex-1 flex flex-col w-full relative z-10', location.pathname !== '/' && 'pt-[96px] md:pt-[116px]')}>
-            <Breadcrumbs />
-            <Outlet />
-          </main>
+          <Breadcrumbs />
+          <Outlet />
+        </main>
 
-          <Footer />
-        </div>
-
-        <FloatingButtons hidden={mobileMenuOpen} />
-        <CrispChat />
-        <CookieBanner />
+        <Footer />
       </div>
-    </SmoothScroll>
+
+      <FloatingButtons hidden={mobileMenuOpen} />
+      <CrispChat />
+      <CookieBanner />
+    </div>
   );
 }

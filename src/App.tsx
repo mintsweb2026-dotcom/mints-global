@@ -45,6 +45,11 @@ import { Terms } from './pages/Terms';
 import { Impressum } from './pages/Impressum';
 import { ProjectDetail } from './pages/ProjectDetail';
 import { NotFound } from './pages/NotFound';
+import { Products } from './pages/Products';
+import { MintsERP } from './pages/MintsERP';
+import { ShieldDesk } from './pages/ShieldDesk';
+import { TrustCentre } from './pages/TrustCentre';
+import { EmergencyResponse } from './pages/EmergencyResponse';
 
 const AdminPanel = lazy(() => import('./pages/AdminPanel').then(m => ({ default: m.AdminPanel })));
 
@@ -90,6 +95,12 @@ function AnimatedOutlet() {
               <Route path="cyber-security/compliance-grc" element={<ComplianceGRC />} />
               <Route path="cyber-security/cloud-security" element={<CloudSecurity />} />
               <Route path="cyber-security/ot-iot-security" element={<OTIoTSecurity />} />
+              <Route path="cyber-security/emergency-response" element={<EmergencyResponse />} />
+
+              <Route path="products" element={<Products />} />
+              <Route path="products/mints-erp" element={<MintsERP />} />
+              <Route path="products/shielddesk" element={<ShieldDesk />} />
+              <Route path="trust" element={<TrustCentre />} />
 
               <Route path="europe-services/software-development" element={<SoftwareDevelopmentEurope />} />
               <Route path="europe-services/digital-marketing" element={<DigitalMarketingEurope />} />

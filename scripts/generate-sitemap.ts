@@ -11,7 +11,7 @@ import { collection, getDocs } from 'firebase/firestore';
 // Dynamically import local modules after dotenv has loaded env variables
 const { db } = await import('../src/lib/firebase');
 const { getPosts } = await import('../src/data/posts');
-const { projects: staticProjects } = await import('../src/data/projects');
+const { projects: staticProjects, getProjectSlug } = await import('../src/data/projects');
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -42,6 +42,11 @@ const staticRoutes = [
   { url: '/cyber-security/compliance-grc', changefreq: 'monthly', priority: 0.7 },
   { url: '/cyber-security/cloud-security', changefreq: 'monthly', priority: 0.7 },
   { url: '/cyber-security/ot-iot-security', changefreq: 'monthly', priority: 0.7 },
+  { url: '/cyber-security/emergency-response', changefreq: 'monthly', priority: 0.7 },
+  { url: '/products', changefreq: 'monthly', priority: 0.8 },
+  { url: '/products/mints-erp', changefreq: 'monthly', priority: 0.8 },
+  { url: '/products/shielddesk', changefreq: 'monthly', priority: 0.8 },
+  { url: '/trust', changefreq: 'monthly', priority: 0.6 },
   { url: '/europe-services/software-development', changefreq: 'monthly', priority: 0.7 },
   { url: '/europe-services/digital-marketing', changefreq: 'monthly', priority: 0.7 },
   { url: '/europe-services/cyber-security', changefreq: 'monthly', priority: 0.7 },
@@ -63,6 +68,9 @@ async function generateSitemap() {
       const data = doc.data();
       return {
         _id: doc.id,
+        slug: data.slug,
+        title: data.title,
+        client: data.client,
         updatedAt: data.updatedAt ? new Date(data.updatedAt.toDate()).toISOString() : new Date().toISOString()
       };
     });
@@ -129,7 +137,7 @@ async function generateSitemap() {
     } catch { }
 
     xml += `  <url>
-    <loc>${DOMAIN}/work/${proj._id}</loc>
+    <loc>${DOMAIN}/work/${getProjectSlug(proj)}</loc>
     ${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

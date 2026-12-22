@@ -1,6 +1,16 @@
 import fs from 'fs';
 import path from 'path';
+import { execSync } from 'child_process';
 import { fileURLToPath, pathToFileURL } from 'url';
+
+function resolveBuildSha() {
+  if (process.env.VERCEL_GIT_COMMIT_SHA) return process.env.VERCEL_GIT_COMMIT_SHA.slice(0, 7);
+  try {
+    return execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+  } catch {
+    return 'local';
+  }
+}
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -90,7 +100,8 @@ async function runPrerender() {
         }
       }
 
-      const headContent = [...extractedHeadTags, helmet || ''].filter(Boolean).join('\n');
+      const buildSha = resolveBuildSha();
+      const headContent = [...extractedHeadTags, helmet || '', `<meta name="x-build-sha" content="${buildSha}" />`].filter(Boolean).join('\n');
 
       // Replace app-html placeholder
       let pageHtml = template.includes('<!--app-html-->')

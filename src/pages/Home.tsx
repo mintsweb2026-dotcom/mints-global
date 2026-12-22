@@ -84,7 +84,7 @@ export function Home() {
           <div className="absolute inset-x-0 bottom-0 h-[62%] md:h-[56%] bg-gradient-to-t from-[#0B100D] via-[#0B100D]/85 to-transparent pointer-events-none" />
         </div>
 
-        <div className="hero-content-responsive relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-5 md:px-[5vw] pb-6 sm:pb-12 md:pb-16 pt-20 sm:pt-28">
+        <div className="hero-content-responsive relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-5 md:px-[5vw] pb-[calc(1.25rem+var(--cookie-banner-height,0px))] md:pb-16 pt-20 sm:pt-28">
           <div className="max-w-3xl">
             <p className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] text-[#E4EBDD] mb-2 sm:mb-4">
               {t('hero.eyebrow', 'Dubai, UAE · Technology & Digital Services')}
@@ -207,11 +207,11 @@ export function Home() {
                 ))}
               </div>
 
-              {/* Full-Width Project Feature */}
+              {/* Full-Width Project Feature (desktop & tablet only to keep mobile compact) */}
               {selectedWorks[3] && (
                 <Link
                   to={`/work/${getProjectSlug(selectedWorks[3])}`}
-                  className="group grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border border-[#DDE3DC] rounded-xl overflow-hidden bg-[#F8F8F4] hover:border-[#42633A] transition-colors"
+                  className="hidden md:grid group grid-cols-1 lg:grid-cols-12 gap-8 items-center border border-[#DDE3DC] rounded-xl overflow-hidden bg-[#F8F8F4] hover:border-[#42633A] transition-colors"
                 >
                   <div className="lg:col-span-5 p-6 md:p-10 order-2 lg:order-1">
                     <span className="text-xs font-mono uppercase tracking-wider text-[#42633A] block mb-3">
@@ -263,10 +263,10 @@ export function Home() {
             </h2>
           </div>
 
-          <div className="space-y-16 md:space-y-24">
+          <div className="space-y-10 md:space-y-20">
             {/* Digital Marketing & Creative */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-              <div className="lg:col-span-6 aspect-[16/11] rounded-xl overflow-hidden border border-[#DDE3DC] bg-white">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-center">
+              <div className="lg:col-span-6 aspect-[16/9] md:aspect-[16/11] rounded-xl overflow-hidden border border-[#DDE3DC] bg-white">
                 <img
                   src="/images/indie-summer-1.jpg"
                   alt="Editorial fashion lookbook photography produced by Mints Global"
@@ -298,7 +298,7 @@ export function Home() {
             </div>
 
             {/* Software Engineering */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center pt-12 border-t border-[#DDE3DC]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-center pt-8 md:pt-12 border-t border-[#DDE3DC]">
               <div className="lg:col-span-6 order-2 lg:order-1">
                 <span className="text-xs font-mono uppercase tracking-wider text-[#42633A] block mb-3">02 · Platforms &amp; Infrastructure</span>
                 <h3 className="font-display font-bold text-3xl md:text-4xl text-[#191D19] mb-4">
@@ -320,7 +320,7 @@ export function Home() {
                   Explore software development <ArrowRight size={16} />
                 </Link>
               </div>
-              <div className="lg:col-span-6 aspect-[16/11] rounded-xl overflow-hidden border border-[#DDE3DC] bg-[#0B100D] order-1 lg:order-2">
+              <div className="lg:col-span-6 aspect-[16/9] md:aspect-[16/11] rounded-xl overflow-hidden border border-[#DDE3DC] bg-[#0B100D] order-1 lg:order-2">
                 <img
                   src="/images/mints-erp-finance-hub.jpg"
                   alt="Mints ERP Finance Hub interface built by Mints Global"
@@ -331,8 +331,8 @@ export function Home() {
             </div>
 
             {/* Cybersecurity */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center pt-12 border-t border-[#DDE3DC]">
-              <div className="lg:col-span-6 aspect-[16/11] rounded-xl overflow-hidden border border-[#DDE3DC] bg-[#0B100D]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-14 items-center pt-8 md:pt-12 border-t border-[#DDE3DC]">
+              <div className="lg:col-span-6 aspect-[16/9] md:aspect-[16/11] rounded-xl overflow-hidden border border-[#DDE3DC] bg-[#0B100D]">
                 <img
                   src="/images/shielddesk-security-ops.jpg"
                   alt="ShieldDesk security operations workspace by Mints Global"
@@ -588,7 +588,7 @@ export function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
             {[
               {
                 name: 'Arya Lakshmi',
@@ -750,12 +750,12 @@ export function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {recentPosts.map((post) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+            {recentPosts.map((post, idx) => (
               <Link
                 key={post.slug}
                 to={`/blog/${post.slug}`}
-                className="group bg-white border border-[#DDE3DC] rounded-xl overflow-hidden flex flex-col hover:border-[#42633A] transition-colors"
+                className={`${idx === 2 ? 'hidden md:flex' : 'flex'} group bg-white border border-[#DDE3DC] rounded-xl overflow-hidden flex-col hover:border-[#42633A] transition-colors`}
               >
                 <div className="aspect-[16/10] overflow-hidden bg-[#E4EBDD]">
                   <img

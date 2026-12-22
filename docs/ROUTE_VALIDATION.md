@@ -6,7 +6,7 @@ Total routes checked: **55** | Failures: **0**
 | --- | --- | --- | --- | --- | --- |
 | `/` | 200 | 200 | Mints Global \| Software, Cybersecurity &amp; Marketing Dubai | PASS | PASS |
 | `/about` | 200 | 200 | About Mints Global \| Digital Agency in Dubai, UAE | PASS | PASS |
-| `/contact` | 200 | 200 | Contact Mints Global \| Dubai, UAE | PASS | PASS |
+| `/contact` | 200 | 200 | Contact Mints Global \| Technology &amp; Digital Services UAE | PASS | PASS |
 | `/services` | 200 | 200 | Services \| Software, Cybersecurity &amp; Marketing \| Mints Global | PASS | PASS |
 | `/work` | 200 | 200 | Client Projects &amp; Case Studies \| Mints Global | PASS | PASS |
 | `/blog` | 200 | 200 | Digital Marketing &amp; Technology Insights Blog \| MINTS Global UAE | PASS | PASS |
@@ -16,10 +16,10 @@ Total routes checked: **55** | Failures: **0**
 | `/terms-of-service` | 200 | 200 | Terms of Service \| Mints Global | PASS | PASS |
 | `/impressum` | 200 | 200 | Impressum \| Mints Global | PASS | PASS |
 | `/products/mints-erp` | 200 | 200 | Mints ERP \| Business Management Software | PASS | PASS |
-| `/products/mints-erp/request-demo` | 200 | 200 | Request a Mints ERP demo \| Mints Global | PASS | PASS |
+| `/products/mints-erp/request-demo` | 200 | 200 | Request a Mints ERP Demo \| Mints Global | PASS | PASS |
 | `/products/shielddesk` | 200 | 200 | ShieldDesk \| AI-Assisted SOC &amp; Security Remediation | PASS | PASS |
-| `/products/shielddesk/early-access` | 200 | 200 | Request ShieldDesk early access \| Mints Global | PASS | PASS |
-| `/products/shielddesk/request-demo` | 200 | 200 | Request a ShieldDesk demo \| Mints Global | PASS | PASS |
+| `/products/shielddesk/early-access` | 200 | 200 | Join ShieldDesk Early Access \| Mints Global | PASS | PASS |
+| `/products/shielddesk/request-demo` | 200 | 200 | Request a ShieldDesk Demo \| Mints Global | PASS | PASS |
 | `/digital-marketing` | 200 | 200 | Digital Marketing Services in Dubai, UAE \| Mints Global | PASS | PASS |
 | `/digital-marketing/seo` | 200 | 200 | SEO Services in Dubai &amp; UAE \| Top-Ranked SEO Agency | PASS | PASS |
 | `/digital-marketing/performance-marketing` | 200 | 200 | Performance Marketing Agency in Dubai &amp; UAE \| Mints Global | PASS | PASS |

@@ -1,6 +1,6 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import LanguageDetector from 'i18next-browser-languagedetector';
+import { phase7Translations } from './locales/phase7';
 
 /**
  * Testimonial content is language-agnostic (English only).
@@ -445,6 +445,10 @@ const resources = {
     }
   }
 };
+
+Object.assign(resources.en.translation, phase7Translations.en);
+Object.assign(resources.ar.translation, phase7Translations.ar);
+Object.assign(resources.de.translation, phase7Translations.de);
 
 // Always initialise deterministically in 'en' so SSR HTML and client hydrateRoot() match 1:1.
 // URL ?lang= and persisted language preferences are applied post-hydration in Layout.tsx.

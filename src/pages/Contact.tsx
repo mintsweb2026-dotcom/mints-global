@@ -56,7 +56,7 @@ const contactPageSchema = {
 
 export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryType }) {
   const [searchParams] = useSearchParams();
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const lang = (i18n.language as 'en' | 'ar' | 'de') || 'en';
   const meta = SEO_DATA.contact[lang] || SEO_DATA.contact.en;
 
@@ -118,23 +118,23 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
     }
 
     if (!name.trim() || name.trim().length < 2) {
-      setError('Please enter your full name.');
+      setError(t('contactPage.errName', 'Please enter your full name.'));
       return;
     }
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError('Please enter a valid business email address.');
+      setError(t('contactPage.errEmail', 'Please enter a valid business email address.'));
       return;
     }
     if (config.isProductEnquiry && !company.trim()) {
-      setError('Please enter your company name.');
+      setError(t('contactPage.errCompany', 'Please enter your company name.'));
       return;
     }
     if (!config.isProductEnquiry && (!message.trim() || message.trim().length < 10)) {
-      setError('Please provide a short description of your project (at least 10 characters).');
+      setError(t('contactPage.errMessage', 'Please provide a short description of your project (at least 10 characters).'));
       return;
     }
     if (!privacyAccepted) {
-      setError('Please acknowledge the Privacy Policy before submitting.');
+      setError(t('contactPage.errPrivacy', 'Please acknowledge the Privacy Policy before submitting.'));
       return;
     }
 
@@ -172,15 +172,47 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
       }
     } catch {
       trackEvent('contact_form_error');
-      setError('Unable to send your request right now. Please contact us directly at info@mintsglobal.ae or +971 50 294 3916.');
+      setError(t('contactPage.errDelivery', 'Unable to send your request right now. Please contact us directly at info@mintsglobal.ae or +971 50 294 3916.'));
     } finally {
       setSubmitting(false);
     }
   };
 
-  const pageTitle = config.isProductEnquiry
-    ? `${config.heading} | Mints Global`
-    : meta.title;
+  const displayHeading =
+    config.type === 'Mints ERP Demo'
+      ? t('erpPage.requestDemo', config.heading)
+      : config.type === 'ShieldDesk Early Access'
+        ? t('shielddeskPage.earlyAccess', config.heading)
+        : config.type === 'ShieldDesk Demo'
+          ? t('shielddeskPage.requestDemo', config.heading)
+          : config.type === 'General Enquiry'
+            ? t('contactPage.eyebrowContact', config.heading)
+            : config.heading;
+
+  const displaySubheading =
+    config.type === 'Mints ERP Demo'
+      ? t('erpPage.subtitle', config.subheading)
+      : config.type === 'ShieldDesk Early Access' || config.type === 'ShieldDesk Demo'
+        ? t('shielddeskPage.subtitle', config.subheading)
+        : config.subheading;
+
+  const pageTitle =
+    config.type === 'Mints ERP Demo'
+      ? 'Request a Mints ERP Demo | Mints Global'
+      : config.type === 'ShieldDesk Demo'
+        ? 'Request a ShieldDesk Demo | Mints Global'
+        : config.type === 'ShieldDesk Early Access'
+          ? 'Join ShieldDesk Early Access | Mints Global'
+          : 'Contact Mints Global | Technology & Digital Services UAE';
+
+  const pageDescription =
+    config.type === 'Mints ERP Demo'
+      ? 'Book a personalised Mints ERP demo and explore how your team can manage HR, sales, finance, projects and business operations together.'
+      : config.type === 'ShieldDesk Demo'
+        ? 'Explore ShieldDesk through a personalised demo covering vulnerability prioritisation, remediation workflows and security verification.'
+        : config.type === 'ShieldDesk Early Access'
+          ? 'Request early access to ShieldDesk and explore evidence-driven vulnerability remediation, security prioritisation and verification.'
+          : 'Contact Mints Global to discuss software development, cybersecurity, ERP solutions and digital marketing services for your business.';
 
   const canonicalPath =
     config.type === 'Mints ERP Demo'
@@ -195,7 +227,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
     <div className="w-full bg-[#F8F8F4] text-[#191D19]">
       <SEO
         title={pageTitle}
-        description={meta.description}
+        description={pageDescription}
         canonical={canonicalPath}
         rawTitle={true}
       />
@@ -206,13 +238,13 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
           {/* Intro (Single semantic H1 — top on both mobile and desktop left column) */}
           <div className="lg:col-span-5 lg:col-start-1">
             <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-2 md:mb-3">
-              {config.isProductEnquiry ? 'Product Enquiry' : 'Contact Mints Global'}
+              {config.isProductEnquiry ? t('contactPage.eyebrowProduct', 'Product Enquiry') : t('contactPage.eyebrowContact', 'Contact Mints Global')}
             </p>
             <h1 className="font-display font-bold text-3xl md:text-5xl text-[#191D19] tracking-tight leading-[1.06] mb-3 md:mb-4">
-              {config.heading}
+              {displayHeading}
             </h1>
             <p className="text-[#616860] text-sm md:text-lg leading-relaxed">
-              {config.subheading}
+              {displaySubheading}
             </p>
             <div className="grid grid-cols-2 gap-2.5 mt-4 lg:hidden">
               <a
@@ -220,7 +252,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                 onClick={() => trackEvent('telephone_click', { region: 'uae' })}
                 className="flex items-center justify-center gap-2 px-3 min-h-[44px] rounded-lg bg-white border border-[#DDE3DC] text-[#191D19] text-xs font-semibold"
               >
-                <Phone size={14} className="text-[#42633A]" /> Call UAE
+                <Phone size={14} className="text-[#42633A]" /> {t('contactPage.callUae', 'Call UAE')}
               </a>
               <a
                 href={COMPANY_INFO.whatsappHref}
@@ -229,7 +261,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                 onClick={() => trackEvent('whatsapp_click', { source: 'contact_page' })}
                 className="flex items-center justify-center gap-2 px-3 min-h-[44px] rounded-lg bg-[#E4EBDD] border border-[#DDE3DC] text-[#10251B] text-xs font-semibold"
               >
-                <MessageCircle size={14} className="text-[#42633A]" /> WhatsApp
+                <MessageCircle size={14} className="text-[#42633A]" /> {t('contactPage.whatsappShort', 'WhatsApp')}
               </a>
             </div>
           </div>
@@ -241,7 +273,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
               <div className="flex items-start gap-3">
                 <MapPin size={18} className="text-[#42633A] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-semibold text-[#191D19]">Dubai Office</div>
+                  <div className="font-semibold text-[#191D19]">{t('contactPage.dubaiOffice', 'Dubai Office')}</div>
                   <div className="text-[#616860] mt-0.5">{COMPANY_INFO.dubaiAddress}</div>
                   <div className="text-xs text-[#616860] mt-1">{COMPANY_INFO.businessHours}</div>
                 </div>
@@ -253,16 +285,16 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                   onClick={() => trackEvent('telephone_click', { region: 'uae' })}
                   className="flex items-center gap-2.5 px-4 h-11 rounded-lg bg-white border border-[#DDE3DC] text-[#191D19] font-medium hover:border-[#42633A] transition-colors"
                 >
-                  <Phone size={15} className="text-[#42633A]" />
-                  <span>Call UAE: {COMPANY_INFO.uaePhoneDisplay}</span>
+                  <Phone size={15} className="text-[#42633A] shrink-0" />
+                  <span>{t('contactPage.callUae', 'Call UAE')}: <span dir="ltr" className="inline-block">{COMPANY_INFO.uaePhoneDisplay}</span></span>
                 </a>
                 <a
                   href={COMPANY_INFO.ukPhoneHref}
                   onClick={() => trackEvent('telephone_click', { region: 'uk' })}
                   className="flex items-center gap-2.5 px-4 h-11 rounded-lg bg-white border border-[#DDE3DC] text-[#191D19] font-medium hover:border-[#42633A] transition-colors"
                 >
-                  <Phone size={15} className="text-[#42633A]" />
-                  <span>Call UK: {COMPANY_INFO.ukPhoneDisplay}</span>
+                  <Phone size={15} className="text-[#42633A] shrink-0" />
+                  <span>{t('contactPage.callUk', 'Call UK')}: <span dir="ltr" className="inline-block">{COMPANY_INFO.ukPhoneDisplay}</span></span>
                 </a>
               </div>
 
@@ -274,16 +306,16 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                   onClick={() => trackEvent('whatsapp_click', { source: 'contact_page' })}
                   className="flex items-center gap-2.5 px-4 h-11 rounded-lg bg-[#E4EBDD] border border-[#DDE3DC] text-[#10251B] font-semibold hover:bg-[#DDE3DC] transition-colors"
                 >
-                  <MessageCircle size={15} className="text-[#42633A]" />
-                  <span>WhatsApp UAE</span>
+                  <MessageCircle size={15} className="text-[#42633A] shrink-0" />
+                  <span>{t('contactPage.whatsappUae', 'WhatsApp UAE')}</span>
                 </a>
                 <a
                   href={`mailto:${COMPANY_INFO.email}`}
                   onClick={() => trackEvent('email_click')}
                   className="flex items-center gap-2.5 px-4 h-11 rounded-lg bg-white border border-[#DDE3DC] text-[#191D19] font-medium hover:border-[#42633A] transition-colors"
                 >
-                  <Mail size={15} className="text-[#42633A]" />
-                  <span>{COMPANY_INFO.email}</span>
+                  <Mail size={15} className="text-[#42633A] shrink-0" />
+                  <span dir="ltr" className="inline-block">{COMPANY_INFO.email}</span>
                 </a>
               </div>
             </div>
@@ -291,12 +323,12 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
             <div className="p-5 rounded-xl bg-white border border-[#DDE3DC] flex items-start gap-3">
               <ShieldAlert size={18} className="text-[#42633A] shrink-0 mt-0.5" />
               <div className="text-sm">
-                <div className="font-semibold text-[#191D19] mb-1">Active security incident?</div>
+                <div className="font-semibold text-[#191D19] mb-1">{t('contactPage.incidentTitle', 'Active security incident?')}</div>
                 <p className="text-[#616860] mb-2">
-                  Do not submit security incidents through the general sales form.
+                  {t('contactPage.incidentDesc', 'Do not submit security incidents through the general sales form.')}
                 </p>
                 <Link to="/cyber-security/emergency-response" className="font-semibold text-[#10251B] hover:text-[#42633A] inline-flex items-center gap-1">
-                  Go to Emergency Response <ArrowRight size={14} />
+                  {t('contactPage.incidentLink', 'Go to Emergency Response')} <ArrowRight size={14} className="rtl:rotate-180" />
                 </Link>
               </div>
             </div>
@@ -362,7 +394,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                   ) : (
                     <div>
                       <label htmlFor="c-type" className="block text-sm font-medium text-[#191D19] mb-1.5">
-                        Enquiry type <span className="text-red-600">*</span>
+                        {t('contactPage.enquiryType', 'Enquiry type')} <span className="text-red-600">*</span>
                       </label>
                       <select
                         id="c-type"
@@ -380,7 +412,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div>
                       <label htmlFor="c-name" className="block text-sm font-medium text-[#191D19] mb-1.5">
-                        Full name <span className="text-red-600">*</span>
+                        {t('contactPage.fullName', 'Full name')} <span className="text-red-600">*</span>
                       </label>
                       <input
                         id="c-name"
@@ -393,7 +425,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                     </div>
                     <div>
                       <label htmlFor="c-email" className="block text-sm font-medium text-[#191D19] mb-1.5">
-                        Business email <span className="text-red-600">*</span>
+                        {t('contactPage.businessEmail', 'Business email')} <span className="text-red-600">*</span>
                       </label>
                       <input
                         id="c-email"
@@ -584,11 +616,11 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                       className="mt-1 rounded border-[#DDE3DC] text-[#42633A] focus:ring-[#42633A]"
                     />
                     <span>
-                      I acknowledge the{' '}
+                      {t('contactPage.privacyPrefix', 'I acknowledge the')}{' '}
                       <Link to="/privacy-policy" className="underline text-[#191D19] hover:text-[#42633A]">
-                        Privacy Policy
+                        {t('contactPage.privacyLink', 'Privacy Policy')}
                       </Link>{' '}
-                      and consent to Mints Global using these details to respond to my enquiry.
+                      {t('contactPage.privacySuffix', 'and consent to Mints Global using these details to respond to my enquiry.')}
                     </span>
                   </label>
 
@@ -598,7 +630,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                     className="w-full sm:w-auto px-8 h-12 rounded-lg bg-[#10251B] text-white font-semibold text-sm hover:bg-[#42633A] transition-colors disabled:opacity-50 inline-flex items-center justify-center gap-2 cursor-pointer"
                   >
                     {submitting && <Loader2 size={16} className="animate-spin" />}
-                    <span>{submitting ? 'Sending...' : config.isProductEnquiry ? config.heading : 'Send enquiry'}</span>
+                    <span>{submitting ? t('contactPage.sending', 'Sending...') : config.isProductEnquiry ? displayHeading : t('contactPage.sendEnquiry', 'Send enquiry')}</span>
                   </button>
                 </form>
               )}

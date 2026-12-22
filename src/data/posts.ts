@@ -389,7 +389,8 @@ export const STATIC_POSTS: BlogPost[] = [
 ];
 
 export const getPosts = async (): Promise<BlogPost[]> => {
-  if (!import.meta.env.VITE_FIREBASE_API_KEY) {
+  const apiKey = import.meta.env?.VITE_FIREBASE_API_KEY || (typeof process !== 'undefined' ? process.env?.VITE_FIREBASE_API_KEY : undefined);
+  if (!apiKey) {
     return STATIC_POSTS;
   }
   try {

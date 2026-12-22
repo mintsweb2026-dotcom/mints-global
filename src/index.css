@@ -83,6 +83,20 @@
       scroll-behavior: auto !important;
     }
   }
+
+  /* Landscape mobile & short-height hero adaptation */
+  @media (max-height: 520px) and (max-width: 960px) {
+    .hero-section-responsive {
+      height: auto !important;
+      min-height: 100dvh !important;
+      max-height: none !important;
+      padding-top: 4.5rem !important;
+      padding-bottom: 2rem !important;
+    }
+    .hero-img-responsive {
+      object-position: 78% 22% !important;
+    }
+  }
 }
 
 @layer utilities {

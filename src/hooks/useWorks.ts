@@ -7,6 +7,7 @@ export function useWorks() {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    if (!import.meta.env.VITE_FIREBASE_API_KEY) return;
     async function fetchWorks() {
       try {
         const { collection, getDocs, orderBy, query } = await import('firebase/firestore');

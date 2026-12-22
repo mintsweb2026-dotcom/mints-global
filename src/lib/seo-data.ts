@@ -25,7 +25,7 @@ export const SEO_DATA = {
     de: { title: 'Blog für Digital Marketing & Technologie | Mints Global', description: 'Expertenwissen zu digitalem Marketing, Softwareentwicklung und Cybersicherheit für global agierende Unternehmen.', keywords: 'digital marketing blog, cybersicherheit, softwareentwicklung blog' },
   },
   about: {
-    en: { title: 'About Mints Global | Technology & Creative Company Dubai', description: 'Learn about Mints Global — a Dubai-based technology, cybersecurity and digital marketing company serving the UAE, GCC, UK and Europe.' },
+    en: { title: 'About Mints Global | Software, Marketing & Cybersecurity', description: 'Learn about Mints Global — a Dubai-based technology, cybersecurity and digital marketing company serving the UAE, GCC, UK and Europe.' },
     ar: { title: 'عن مينتس جلوبال | وكالة رقمية متميزة في دبي', description: 'تعرف على مينتس جلوبال - وكالة رقمية مقرها دبي تخدم الإمارات والخليج وألمانيا والمملكة المتحدة.' },
     de: { title: 'Über Mints Global | Premium Digitalagentur Dubai', description: 'Erfahren Sie mehr über Mints Global — eine in Dubai ansässige Digitalagentur, die UAE, GCC, Deutschland und Großbritannien betreut.' },
   },

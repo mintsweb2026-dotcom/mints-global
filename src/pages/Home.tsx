@@ -66,7 +66,7 @@ export function Home() {
       <JsonLd data={professionalServiceSchema} />
 
       {/* 01. ASTRONAUT HERO (Preserved Original Artwork & Green Atmosphere) */}
-      <section className="relative w-full min-h-[640px] h-[100svh] max-h-[960px] overflow-hidden bg-[#0B100D] flex items-end">
+      <section className="hero-section-responsive relative w-full min-h-[540px] sm:min-h-[640px] h-[100dvh] max-h-[920px] overflow-hidden bg-[#0B100D] flex items-end">
         <div className="absolute inset-0 z-0">
           <SafeImage
             src="/web-1.webp"
@@ -78,36 +78,36 @@ export function Home() {
             loading="eager"
             decoding="async"
             fetchPriority="high"
-            className="w-full h-full object-cover object-[50%_25%] md:object-center pointer-events-none"
+            className="hero-img-responsive w-full h-full object-cover object-[58%_14%] sm:object-[54%_20%] md:object-center pointer-events-none"
           />
-          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#0B100D]/70 to-transparent pointer-events-none" />
-          <div className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-[#0B100D] via-[#0B100D]/75 to-transparent pointer-events-none" />
+          <div className="absolute inset-x-0 top-0 h-24 md:h-28 bg-gradient-to-b from-[#0B100D]/75 to-transparent pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-[66%] md:h-[56%] bg-gradient-to-t from-[#0B100D] via-[#0B100D]/80 to-transparent pointer-events-none" />
         </div>
 
-        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-5 md:px-[5vw] pb-12 md:pb-16 pt-28">
+        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-5 md:px-[5vw] pb-8 sm:pb-12 md:pb-16 pt-20 sm:pt-28">
           <div className="max-w-3xl">
-            <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#E4EBDD] mb-4">
+            <p className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] text-[#E4EBDD] mb-2.5 sm:mb-4">
               Dubai, UAE · Technology &amp; Digital Services
             </p>
-            <h1 className="font-display font-bold text-white text-[clamp(2.25rem,5.1vw,5.25rem)] leading-[1.04] tracking-[-0.03em] mb-5">
+            <h1 className="font-display font-bold text-white text-[clamp(1.75rem,5.2vw,5.25rem)] leading-[1.06] tracking-[-0.025em] mb-3 sm:mb-5">
               <span className="block sm:whitespace-nowrap">We build software.</span>
               <span className="block sm:whitespace-nowrap">Grow brands.</span>
               <span className="block sm:whitespace-nowrap">Secure businesses.</span>
             </h1>
-            <p className="text-[#E4EBDD]/90 text-base md:text-lg leading-relaxed max-w-[600px] mb-8">
+            <p className="text-[#E4EBDD]/90 text-[15px] sm:text-base md:text-lg leading-relaxed max-w-[600px] mb-5 sm:mb-8">
               Mints Global brings software engineers, cybersecurity specialists and creative teams together to help businesses across the UAE and international markets.
             </p>
-            <div data-primary-cta className="flex flex-wrap items-center gap-4">
+            <div data-primary-cta className="grid grid-cols-1 min-[400px]:flex min-[400px]:flex-wrap items-center gap-3 sm:gap-4">
               <Link
                 to="/work"
-                className="inline-flex items-center gap-2.5 px-7 h-12 md:h-14 rounded-lg bg-[#42633A] text-white font-semibold text-sm md:text-base hover:bg-[#687A3B] transition-colors"
+                className="w-full min-[400px]:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 min-h-[48px] md:h-14 rounded-lg bg-[#42633A] text-white font-semibold text-sm md:text-base hover:bg-[#687A3B] transition-colors whitespace-nowrap"
               >
                 <span>Explore our work</span>
                 <ArrowRight size={17} />
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2.5 px-7 h-12 md:h-14 rounded-lg bg-white/10 backdrop-blur-sm border border-white/25 text-white font-semibold text-sm md:text-base hover:bg-white hover:text-[#10251B] transition-colors"
+                className="w-full min-[400px]:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 min-h-[48px] md:h-14 rounded-lg bg-white/10 backdrop-blur-sm border border-white/25 text-white font-semibold text-sm md:text-base hover:bg-white hover:text-[#10251B] transition-colors whitespace-nowrap"
               >
                 <span>Talk to our team</span>
               </Link>
@@ -399,10 +399,10 @@ export function Home() {
                 </div>
                 <h3 className="font-display font-bold text-2xl md:text-3xl text-[#191D19] mb-3">Mints ERP</h3>
                 <p className="text-[#616860] text-base leading-relaxed mb-6">
-                  An enterprise resource planning command centre bringing HR &amp; attendance, CRM pipelines, Gantt project tracking, finance treasury, workflow automation and RBAC governance into one workspace.
+                  Manage HR, sales, finance, projects and support from one integrated business management platform. Mints ERP connects your teams and automates everyday operations.
                 </p>
                 <ul className="grid grid-cols-2 gap-2.5 text-sm text-[#191D19] mb-8">
-                  {['HR & timesheet matrix', 'CRM pipeline Kanban', 'Finance & PDF invoicing', 'Projects & Gantt charts', 'Workflow automation', 'Helpdesk & Cloud Drive'].map((feat) => (
+                  {['HR and timesheets', 'Sales pipeline management', 'Finance management', 'Projects and Gantt charts', 'Workflow automation', 'Role-based access control'].map((feat) => (
                     <li key={feat} className="flex items-center gap-2">
                       <Check size={15} className="text-[#42633A] shrink-0" />
                       <span>{feat}</span>

@@ -141,6 +141,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
     setSubmitting(true);
     try {
       const details = [
+        `Enquiry Code: ${config.code}`,
         `Department Routing: ${config.department}`,
         config.productId ? `Product ID: ${config.productId}` : null,
         phone.trim() ? `Telephone: ${phone.trim()}` : null,
@@ -200,21 +201,41 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
       />
       <JsonLd data={contactPageSchema} />
 
-      <section className="max-w-[1440px] mx-auto px-5 md:px-[5vw] py-14 md:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column (~40%) */}
-          <div className="lg:col-span-5 space-y-8">
-            <div>
-              <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-3">
-                {config.isProductEnquiry ? 'Product Enquiry' : 'Contact Mints Global'}
-              </p>
-              <h1 className="font-display font-bold text-4xl md:text-5xl text-[#191D19] tracking-tight leading-[1.06] mb-4">
-                {config.heading}
-              </h1>
-              <p className="text-[#616860] text-base md:text-lg leading-relaxed">
-                {config.subheading}
-              </p>
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-5 md:px-[5vw] py-8 md:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-x-16 lg:gap-y-8 items-start">
+          {/* Intro (Single semantic H1 — top on both mobile and desktop left column) */}
+          <div className="lg:col-span-5 lg:col-start-1">
+            <p className="text-xs font-mono uppercase tracking-widest text-[#42633A] mb-2 md:mb-3">
+              {config.isProductEnquiry ? 'Product Enquiry' : 'Contact Mints Global'}
+            </p>
+            <h1 className="font-display font-bold text-3xl md:text-5xl text-[#191D19] tracking-tight leading-[1.06] mb-3 md:mb-4">
+              {config.heading}
+            </h1>
+            <p className="text-[#616860] text-sm md:text-lg leading-relaxed">
+              {config.subheading}
+            </p>
+            <div className="grid grid-cols-2 gap-2.5 mt-4 lg:hidden">
+              <a
+                href={COMPANY_INFO.uaePhoneHref}
+                onClick={() => trackEvent('telephone_click', { region: 'uae' })}
+                className="flex items-center justify-center gap-2 px-3 min-h-[44px] rounded-lg bg-white border border-[#DDE3DC] text-[#191D19] text-xs font-semibold"
+              >
+                <Phone size={14} className="text-[#42633A]" /> Call UAE
+              </a>
+              <a
+                href={COMPANY_INFO.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('whatsapp_click', { source: 'contact_page' })}
+                className="flex items-center justify-center gap-2 px-3 min-h-[44px] rounded-lg bg-[#E4EBDD] border border-[#DDE3DC] text-[#10251B] text-xs font-semibold"
+              >
+                <MessageCircle size={14} className="text-[#42633A]" /> WhatsApp
+              </a>
             </div>
+          </div>
+
+          {/* Office Details & Contacts — after Form on mobile, below Intro on desktop */}
+          <div className="lg:col-span-5 lg:col-start-1 space-y-6 order-3 lg:order-none">
 
             <div className="border-t border-[#DDE3DC] pt-8 space-y-5 text-sm">
               <div className="flex items-start gap-3">
@@ -281,8 +302,8 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
             </div>
           </div>
 
-          {/* Right Column (~60%) */}
-          <div className="lg:col-span-7">
+          {/* Enquiry Form — right after Intro on mobile, right column spanning 2 rows on desktop */}
+          <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 order-2 lg:order-none">
             <div className="bg-white border border-[#DDE3DC] rounded-xl p-6 sm:p-10">
               {submitted ? (
                 <div className="py-12 text-center">
@@ -331,7 +352,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                       <div>
                         <div className="text-xs font-mono uppercase tracking-wider text-[#42633A]">Selected Product</div>
                         <div className="font-semibold text-sm text-[#10251B]">
-                          {config.productId === 'mints-erp' ? 'Mints ERP' : 'ShieldDesk'} — {config.type}
+                          {config.productId === 'mints-erp' ? 'Mints ERP' : 'ShieldDesk'} — {config.label}
                         </div>
                       </div>
                       <Link to="/contact" className="text-xs font-medium text-[#616860] hover:text-[#191D19] underline">
@@ -347,7 +368,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                         id="c-type"
                         value={enquiryType}
                         onChange={(e) => setEnquiryType(e.target.value as EnquiryType)}
-                        className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                        className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
                       >
                         {SERVICE_OPTIONS.map((opt) => (
                           <option key={opt} value={opt}>{opt}</option>
@@ -367,7 +388,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                        className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
                       />
                     </div>
                     <div>
@@ -380,7 +401,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                        className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
                       />
                     </div>
                   </div>
@@ -398,7 +419,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                             required
                             value={company}
                             onChange={(e) => setCompany(e.target.value)}
-                            className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                            className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
                           />
                         </div>
                         <div>
@@ -411,7 +432,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                             value={country}
                             onChange={(e) => setCountry(e.target.value)}
                             placeholder="e.g. United Arab Emirates"
-                            className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                            className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
                           />
                         </div>
                       </div>
@@ -426,7 +447,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                             type="tel"
                             value={phone}
                             onChange={(e) => setPhone(e.target.value)}
-                            className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                            className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
                           />
                         </div>
                         {config.showOrganisationSize && (
@@ -438,7 +459,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                               id="c-orgsize"
                               value={orgSize}
                               onChange={(e) => setOrgSize(e.target.value)}
-                              className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                              className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
                             >
                               <option value="">Select size</option>
                               <option value="1-10">1–10 employees</option>
@@ -460,7 +481,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                             type="date"
                             value={preferredDate}
                             onChange={(e) => setPreferredDate(e.target.value)}
-                            className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                            className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
                           />
                         </div>
                       )}
@@ -483,7 +504,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                           ? 'Share team size, workflows or questions for the walkthrough.'
                           : 'Briefly describe what you are looking to build, grow or secure.'
                       }
-                      className="w-full p-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
+                      className="w-full p-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
                     />
                   </div>
 

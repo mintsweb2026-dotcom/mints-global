@@ -106,14 +106,37 @@ function main() {
     }
 
     let jsonLdValid = true;
+    const seenIds = new Set();
+    let orgCount = 0;
+    let localBizCount = 0;
     for (const block of jsonLdMatches) {
       const inner = block.replace(/<script[^>]*>|<\/script>/gi, '').trim();
+      if (/Best Digital Marketing Agency/i.test(inner)) {
+        errors.push('PromotionalNameInJsonLd');
+      }
       try {
-        JSON.parse(inner);
+        const parsed = JSON.parse(inner);
+        const nodes = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+        for (const node of nodes) {
+          if (!node || typeof node !== 'object') continue;
+          const id = node['@id'];
+          if (id) {
+            if (seenIds.has(id)) errors.push(`DuplicateJsonLdId=${id}`);
+            seenIds.add(id);
+          }
+          const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
+          if (types.includes('Organization') && node['@id'] === 'https://www.mintsglobal.ae/#organization') orgCount++;
+          if (types.includes('LocalBusiness') && node['@id'] === 'https://www.mintsglobal.ae/#localbusiness') localBizCount++;
+        }
       } catch {
         jsonLdValid = false;
         errors.push('Invalid JSON-LD');
       }
+    }
+    if (orgCount > 1) errors.push(`DuplicateOrganization=${orgCount}`);
+    if (localBizCount > 1) errors.push(`DuplicateLocalBusiness=${localBizCount}`);
+    if (/rel="preload"[^>]*hero-digital-agency-dubai/i.test(html)) {
+      errors.push('UnusedLegacyHeroPreload');
     }
 
     const ok = errors.length === 0;

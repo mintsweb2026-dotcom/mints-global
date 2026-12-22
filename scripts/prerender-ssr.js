@@ -114,7 +114,7 @@ async function runPrerender() {
         /<title[^>]*>[\s\S]*?<\/title>/gi,
         /<meta[^>]*name="(?:description|keywords|robots|twitter:[^"]+)"[^>]*\/?>/gi,
         /<meta[^>]*property="og:[^"]+"[^>]*\/?>/gi,
-        /<link[^>]*rel="(?:canonical|alternate)"[^>]*\/?>/gi,
+        /<link[^>]*rel="(?:canonical|alternate|preload)"[^>]*\/?>/gi,
       ];
 
       for (const pattern of headTagPatterns) {
@@ -126,7 +126,10 @@ async function runPrerender() {
       }
 
       const buildSha = resolveBuildSha();
-      const headContent = [...extractedHeadTags, helmet || '', `<meta name="x-build-sha" content="${buildSha}" />`].filter(Boolean).join('\n');
+      const headTagSet = new Set(extractedHeadTags);
+      const helmetLines = (helmet || '').split('\n').map((s) => s.trim()).filter(Boolean);
+      for (const line of helmetLines) headTagSet.add(line);
+      const headContent = [...headTagSet, `<meta name="x-build-sha" content="${buildSha}" />`].filter(Boolean).join('\n');
 
       // Replace app-html placeholder
       let pageHtml = template.includes('<!--app-html-->')
@@ -182,6 +185,19 @@ async function runPrerender() {
       console.error(`  ❌ Error pre-rendering ${route}:`, err.message);
     }
   }
+
+  // Emit safe version.json for deployment verification (commit SHA, build timestamp, app version)
+  const buildSha = resolveBuildSha();
+  let appVersion = '0.0.0';
+  try {
+    const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../package.json'), 'utf8'));
+    appVersion = pkg.version || '0.0.0';
+  } catch { /* ignore */ }
+  fs.writeFileSync(
+    path.join(distClientPath, 'version.json'),
+    JSON.stringify({ commit: buildSha, timestamp: new Date().toISOString(), version: appVersion }, null, 2),
+    'utf8'
+  );
 
   console.log(`🎉 Successfully pre-rendered ${renderedCount}/${routes.length} routes into static HTML!`);
 }

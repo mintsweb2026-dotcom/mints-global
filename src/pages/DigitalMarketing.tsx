@@ -2,7 +2,7 @@ import { ArrowRight, Search, TrendingUp, Share2, Target, Video, Image as ImageIc
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SEO } from '../components/SEO';
-import { buildFaqSchema, organizationSchema } from '../lib/schema-helpers';
+import { buildFaqSchema } from '../lib/schema-helpers';
 import { SEO_DATA } from '../lib/seo-data';
 import { JsonLd } from '../components/JsonLd';
 import { ServicesAccordion } from '../components/ServicesAccordion';
@@ -26,7 +26,6 @@ const faqs = [
 const digitalMarketingSchema = {
   "@context": "https://schema.org",
   "@graph": [
-    organizationSchema,
     {
       "@type": "Service",
       "@id": "https://www.mintsglobal.ae/digital-marketing#service",
@@ -87,7 +86,7 @@ export function DigitalMarketing() {
         <p className="text-brand-white-70 max-w-2xl text-lg md:text-xl font-medium leading-relaxed mb-10">
           Data-driven strategies that amplify your brand resonance, capture high-intent audiences, and deliver measurable ROI.
         </p>
-        <Link to="/contact" className="inline-flex bg-olive-500 text-white px-8 py-4 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-olive-400 transition-colors items-center gap-2">
+        <Link to="/contact?service=Digital+Marketing" className="inline-flex bg-olive-500 text-white px-8 py-4 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-olive-400 transition-colors items-center gap-2">
           Get a Free Audit <ArrowRight size={18} />
         </Link>
       </section>

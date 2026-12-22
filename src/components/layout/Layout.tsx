@@ -40,8 +40,8 @@ const sitewideSchema = {
         width: 1000,
         height: 1000,
       },
-      image: 'https://www.mintsglobal.ae/images/hero-digital-agency-dubai.webp',
-      description: 'Premium digital marketing agency, enterprise software development firm, and cybersecurity consultancy serving Dubai, UAE, GCC, UK, and Germany.',
+      image: 'https://www.mintsglobal.ae/images/og-mintsglobal-1200x630.jpg',
+      description: 'Technology, custom software engineering, cybersecurity and digital marketing company serving Dubai, UAE, GCC, UK and Europe.',
       contactPoint: [
         {
           '@type': 'ContactPoint',
@@ -78,8 +78,8 @@ const sitewideSchema = {
       name: 'Mints Global',
       url: 'https://www.mintsglobal.ae/',
       logo: 'https://www.mintsglobal.ae/logo-07.webp',
-      image: 'https://www.mintsglobal.ae/images/hero-digital-agency-dubai.webp',
-      description: 'Premier digital marketing agency, custom software development company, and cybersecurity consultancy in Dubai, UAE.',
+      image: 'https://www.mintsglobal.ae/images/og-mintsglobal-1200x630.jpg',
+      description: 'Custom software development, cybersecurity services and digital marketing company in Dubai, UAE.',
       parentOrganization: {
         '@id': 'https://www.mintsglobal.ae/#organization',
       },
@@ -112,6 +112,16 @@ const sitewideSchema = {
         'https://www.instagram.com/mints.creative/',
         'https://www.facebook.com/mintsglobal',
       ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://www.mintsglobal.ae/#website',
+      url: 'https://www.mintsglobal.ae/',
+      name: 'Mints Global',
+      publisher: {
+        '@id': 'https://www.mintsglobal.ae/#organization',
+      },
+      inLanguage: ['en', 'ar', 'de'],
     },
   ],
 };

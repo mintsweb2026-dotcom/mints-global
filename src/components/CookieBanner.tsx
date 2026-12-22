@@ -40,18 +40,21 @@ export function CookieBanner() {
 
   const acceptAll = () => {
     localStorage.setItem('cookie-consent', JSON.stringify({ necessary: true, analytics: true, marketing: true, chat: true }));
+    window.dispatchEvent(new Event('cookie-consent-updated'));
     setIsVisible(false);
     setShowPreferences(false);
   };
 
   const acceptNecessary = () => {
     localStorage.setItem('cookie-consent', JSON.stringify({ necessary: true, analytics: false, marketing: false, chat: false }));
+    window.dispatchEvent(new Event('cookie-consent-updated'));
     setIsVisible(false);
     setShowPreferences(false);
   };
 
   const savePreferences = () => {
     localStorage.setItem('cookie-consent', JSON.stringify({ necessary: true, ...preferences }));
+    window.dispatchEvent(new Event('cookie-consent-updated'));
     setIsVisible(false);
     setShowPreferences(false);
   };

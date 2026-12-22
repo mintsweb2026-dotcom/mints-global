@@ -252,8 +252,8 @@ export function SoftwareDevelopment() {
             <p className="text-brand-white-70 max-w-2xl text-lg md:text-xl font-medium leading-relaxed mb-10">
               Custom web applications, mobile platforms and enterprise software engineered for reliability, security and long-term maintainability.
             </p>
-            <Link to="/contact" className="inline-flex bg-olive-500 text-white px-8 py-4 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-olive-400 transition-colors items-center gap-2">
-              Discuss Your Specs <ArrowRight size={18} />
+            <Link to="/contact?service=Software+Development" className="inline-flex bg-olive-500 text-white px-8 py-4 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-olive-400 transition-colors items-center gap-2">
+              Discuss Your Software Project <ArrowRight size={18} />
             </Link>
           </div>
           <div className="relative w-full aspect-[16/9] md:aspect-[16/10] rounded-[2rem] overflow-hidden border border-[#E4E4E4] shadow-2xl">

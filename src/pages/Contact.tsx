@@ -30,26 +30,12 @@ const contactPageSchema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': ['LocalBusiness', 'ProfessionalService'],
-      '@id': 'https://www.mintsglobal.ae/#localbusiness',
-      name: 'Mints Global',
-      url: COMPANY_INFO.website,
-      telephone: '+971502943916',
-      email: COMPANY_INFO.email,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Office #315, 3rd Floor, Bank Street Building',
-        addressLocality: 'Bur Dubai',
-        addressRegion: 'Dubai',
-        addressCountry: 'AE',
-      },
-    },
-    {
       '@type': 'ContactPage',
       '@id': 'https://www.mintsglobal.ae/contact#webpage',
       url: 'https://www.mintsglobal.ae/contact',
       name: 'Contact Mints Global | Dubai, UAE',
       isPartOf: { '@id': 'https://www.mintsglobal.ae/#website' },
+      mainEntity: { '@id': 'https://www.mintsglobal.ae/#localbusiness' },
     },
   ],
 };

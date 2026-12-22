@@ -1,16 +1,16 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Calendar, User, Phone, MessageCircle, ShieldAlert, Check } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { SEO_DATA } from '../lib/seo-data';
-import { JsonLd } from '../components/JsonLd';
 import { SafeImage } from '../components/SafeImage';
 import { useWorks } from '../hooks/useWorks';
 import { getProjectSlug } from '../data/projects';
 import { getPosts, BlogPost, STATIC_POSTS } from '../data/posts';
 import { getOptimizedUrl } from './Portfolio';
-import { organizationSchema, professionalServiceSchema, localBusinessSchema } from '../lib/schema-helpers';
+import { trackEvent } from '../lib/analytics';
 
 export function Home() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
@@ -61,9 +61,9 @@ export function Home() {
         ogImage={lang === 'en' ? 'https://www.mintsglobal.ae/images/og-mintsglobal-1200x630.jpg' : undefined}
         twitterImage={lang === 'en' ? 'https://www.mintsglobal.ae/images/twitter-mintsglobal-1200x628.jpg' : undefined}
       />
-      <JsonLd data={organizationSchema} />
-      <JsonLd data={localBusinessSchema} />
-      <JsonLd data={professionalServiceSchema} />
+      <Helmet>
+        <link rel="preload" as="image" href="/web-1.webp" fetchPriority="high" />
+      </Helmet>
 
       {/* 01. ASTRONAUT HERO (Preserved Original Artwork & Green Atmosphere) */}
       <section className="hero-section-responsive relative w-full min-h-[540px] sm:min-h-[640px] h-[100dvh] max-h-[920px] overflow-hidden bg-[#0B100D] flex items-end">
@@ -100,6 +100,7 @@ export function Home() {
             <div data-primary-cta className="grid grid-cols-1 min-[400px]:flex min-[400px]:flex-wrap items-center gap-3 sm:gap-4">
               <Link
                 to="/work"
+                onClick={() => trackEvent('hero_primary_cta_clicked', { cta: 'explore_work', lang })}
                 className="w-full min-[400px]:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 min-h-[48px] md:h-14 rounded-lg bg-[#42633A] text-white font-semibold text-sm md:text-base hover:bg-[#687A3B] transition-colors whitespace-nowrap"
               >
                 <span>{t('hero.exploreWork', 'Explore our work')}</span>
@@ -107,6 +108,7 @@ export function Home() {
               </Link>
               <Link
                 to="/contact"
+                onClick={() => trackEvent('hero_secondary_cta_clicked', { cta: 'talk_to_team', lang })}
                 className="w-full min-[400px]:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 min-h-[48px] md:h-14 rounded-lg bg-white/10 backdrop-blur-sm border border-white/25 text-white font-semibold text-sm md:text-base hover:bg-white hover:text-[#10251B] transition-colors whitespace-nowrap"
               >
                 <span>{t('hero.talkToTeam', 'Talk to our team')}</span>

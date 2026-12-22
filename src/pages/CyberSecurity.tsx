@@ -134,7 +134,7 @@ export function CyberSecurity() {
         title={meta.title}
         description={meta.description}
         keywords={["cyber security agency Dubai", "Zero Trust implementation", "managed security services", "threat hunting", "offensive testing"]}
-        canonical="/cyber-security/"
+        canonical="/cyber-security"
         ogImage="https://www.mintsglobal.ae/images/hero-cyber-security.webp"
         ogTitle={lang === 'en' ? "Cyber Security Services in Dubai | Mints Global" : undefined}
         ogDescription={lang === 'en' ? "Mints Global delivers enterprise-grade Cyber Security solutions in Dubai — threat detection, network protection & compliance. Get a free security audit today!" : undefined}
@@ -158,17 +158,17 @@ export function CyberSecurity() {
               Request an Audit <ArrowRight size={18} />
             </Link>
           </div>
-          <div className="relative w-full aspect-[16/9] md:aspect-[16/10] lg:aspect-square rounded-[2rem] overflow-hidden border border-[#E4E4E4] shadow-2xl">
+          <div className="relative w-full aspect-[16/9] md:aspect-[16/10] rounded-[2rem] overflow-hidden border border-[#E4E4E4] shadow-2xl">
             <div className="absolute inset-0 bg-gradient-to-t from-olive-950 via-transparent to-transparent z-10 pointer-events-none opacity-40" />
             <SafeImage
-              src="/images/hero-cyber-security.webp"
-              fallbackSrc="/zero-trust-security.webp"
-              alt="Cyber security operations center and network monitoring"
+              src="/images/shielddesk-security-ops.jpg"
+              fallbackSrc="/images/hero-cyber-security.webp"
+              alt="ShieldDesk security operations center and incident response workspace"
               title="Enterprise Cyber Security Solutions UAE"
-              width="1280"
-              height="720"
-              loading="lazy"
-              className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
+              width="1440"
+              height="900"
+              loading="eager"
+              className="w-full h-full object-cover object-left-top hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
             />
           </div>
         </div>

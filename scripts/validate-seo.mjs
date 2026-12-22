@@ -95,11 +95,13 @@ function main() {
 
     const canonicalHrefMatch = canonicals[0]?.match(/href="([^"]+)"/i);
     const canonicalHref = canonicalHrefMatch ? canonicalHrefMatch[1] : '';
-    const expectedCanonical = route === '/' ? 'https://www.mintsglobal.ae' : `https://www.mintsglobal.ae${route}`;
-    if (canonicalHref && canonicalHref !== expectedCanonical && route !== '/products/mints-erp/request-demo' && route !== '/products/shielddesk/early-access' && route !== '/products/shielddesk/request-demo') {
+    const expectedCanonical = route === '/' ? 'https://www.mintsglobal.ae/' : `https://www.mintsglobal.ae${route}`;
+    if (route !== '/' && canonicalHref && canonicalHref !== expectedCanonical && route !== '/products/mints-erp/request-demo' && route !== '/products/shielddesk/early-access' && route !== '/products/shielddesk/request-demo') {
       // Check canonical does not accidentally point to homepage on internal routes
       if (canonicalHref === 'https://www.mintsglobal.ae' || canonicalHref === 'https://www.mintsglobal.ae/') {
         errors.push(`canonicalPointsToHome=${canonicalHref}`);
+      } else {
+        errors.push(`canonicalMismatch=${canonicalHref} (expected ${expectedCanonical})`);
       }
     }
 

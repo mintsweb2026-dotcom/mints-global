@@ -196,14 +196,30 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
         ? t('shielddeskPage.subtitle', config.subheading)
         : config.subheading;
 
+  const contactMeta = SEO_DATA.contact[lang] || SEO_DATA.contact.en;
+
   const pageTitle =
     config.type === 'Mints ERP Demo'
-      ? 'Request a Mints ERP Demo | Mints Global'
+      ? lang === 'ar'
+        ? 'طلب عرض توضيحي لـ Mints ERP | مينتس جلوبال'
+        : lang === 'de'
+          ? 'Mints ERP Demo anfordern | Mints Global'
+          : 'Request a Mints ERP Demo | Mints Global'
       : config.type === 'ShieldDesk Demo'
-        ? 'Request a ShieldDesk Demo | Mints Global'
+        ? lang === 'ar'
+          ? 'طلب عرض توضيحي لـ ShieldDesk | مينتس جلوبال'
+          : lang === 'de'
+            ? 'ShieldDesk Demo anfordern | Mints Global'
+            : 'Request a ShieldDesk Demo | Mints Global'
         : config.type === 'ShieldDesk Early Access'
-          ? 'Join ShieldDesk Early Access | Mints Global'
-          : 'Contact Mints Global | Technology & Digital Services UAE';
+          ? lang === 'ar'
+            ? 'طلب الوصول المبكر لـ ShieldDesk | مينتس جلوبال'
+            : lang === 'de'
+              ? 'ShieldDesk Early Access anfordern | Mints Global'
+              : 'Join ShieldDesk Early Access | Mints Global'
+          : lang === 'en'
+            ? 'Contact Mints Global | Technology & Digital Services UAE'
+            : contactMeta.title;
 
   const pageDescription =
     config.type === 'Mints ERP Demo'
@@ -212,7 +228,9 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
         ? 'Explore ShieldDesk through a personalised demo covering vulnerability prioritisation, remediation workflows and security verification.'
         : config.type === 'ShieldDesk Early Access'
           ? 'Request early access to ShieldDesk and explore evidence-driven vulnerability remediation, security prioritisation and verification.'
-          : 'Contact Mints Global to discuss software development, cybersecurity, ERP solutions and digital marketing services for your business.';
+          : lang === 'en'
+            ? 'Contact Mints Global to discuss software development, cybersecurity, ERP solutions and digital marketing services for your business.'
+            : contactMeta.description;
 
   const canonicalPath =
     config.type === 'Mints ERP Demo'
@@ -356,7 +374,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                     }}
                     className="text-sm font-semibold text-[#42633A] hover:text-[#10251B] cursor-pointer"
                   >
-                    Send another enquiry
+                    {t('contactPage.sendAnother', 'Send another enquiry')}
                   </button>
                 </div>
               ) : (
@@ -382,13 +400,13 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                   {config.isProductEnquiry ? (
                     <div className="p-4 rounded-lg bg-[#E4EBDD]/60 border border-[#DDE3DC] flex items-center justify-between gap-4">
                       <div>
-                        <div className="text-xs font-mono uppercase tracking-wider text-[#42633A]">Selected Product</div>
+                        <div className="text-xs font-mono uppercase tracking-wider text-[#42633A]">{t('contactPage.selectedProduct', 'Selected Product')}</div>
                         <div className="font-semibold text-sm text-[#10251B]">
-                          {config.productId === 'mints-erp' ? 'Mints ERP' : 'ShieldDesk'} — {config.label}
+                          {config.productId === 'mints-erp' ? 'Mints ERP' : 'ShieldDesk'} — {t(`enquiryOptions.${config.type}`, config.label)}
                         </div>
                       </div>
                       <Link to="/contact" className="text-xs font-medium text-[#616860] hover:text-[#191D19] underline">
-                        Change enquiry type
+                        {t('contactPage.changeEnquiry', 'Change enquiry type')}
                       </Link>
                     </div>
                   ) : (
@@ -403,7 +421,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                         className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
                       >
                         {SERVICE_OPTIONS.map((opt) => (
-                          <option key={opt} value={opt}>{opt}</option>
+                          <option key={opt} value={opt}>{t(`enquiryOptions.${opt}`, opt)}</option>
                         ))}
                       </select>
                     </div>
@@ -443,7 +461,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div>
                           <label htmlFor="c-company" className="block text-sm font-medium text-[#191D19] mb-1.5">
-                            Company name <span className="text-red-600">*</span>
+                            {t('contactPage.companyName', 'Company name')} <span className="text-red-600">*</span>
                           </label>
                           <input
                             id="c-company"
@@ -456,14 +474,14 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                         </div>
                         <div>
                           <label htmlFor="c-country" className="block text-sm font-medium text-[#191D19] mb-1.5">
-                            Country
+                            {t('contactPage.country', 'Country')}
                           </label>
                           <input
                             id="c-country"
                             type="text"
                             value={country}
                             onChange={(e) => setCountry(e.target.value)}
-                            placeholder="e.g. United Arab Emirates"
+                            placeholder={t('contactPage.countryPlaceholder', 'e.g. United Arab Emirates')}
                             className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
                           />
                         </div>
@@ -472,7 +490,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div>
                           <label htmlFor="c-phone" className="block text-sm font-medium text-[#191D19] mb-1.5">
-                            Telephone number (optional)
+                            {t('contactPage.phoneOptional', 'Telephone number (optional)')}
                           </label>
                           <input
                             id="c-phone"
@@ -485,7 +503,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                         {config.showOrganisationSize && (
                           <div>
                             <label htmlFor="c-orgsize" className="block text-sm font-medium text-[#191D19] mb-1.5">
-                              Organisation size (optional)
+                              {t('contactPage.orgSizeOptional', 'Organisation size (optional)')}
                             </label>
                             <select
                               id="c-orgsize"
@@ -493,7 +511,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                               onChange={(e) => setOrgSize(e.target.value)}
                               className="w-full h-12 px-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
                             >
-                              <option value="">Select size</option>
+                              <option value="">{t('contactPage.selectSize', 'Select size')}</option>
                               <option value="1-10">1–10 employees</option>
                               <option value="11-50">11–50 employees</option>
                               <option value="51-250">51–250 employees</option>
@@ -506,7 +524,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                       {config.showPreferredDemoDate && (
                         <div>
                           <label htmlFor="c-date" className="block text-sm font-medium text-[#191D19] mb-1.5">
-                            Preferred demonstration date (optional)
+                            {t('contactPage.demoDateOptional', 'Preferred demonstration date (optional)')}
                           </label>
                           <input
                             id="c-date"
@@ -522,7 +540,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
 
                   <div>
                     <label htmlFor="c-message" className="block text-sm font-medium text-[#191D19] mb-1.5">
-                      {config.isProductEnquiry ? 'Additional requirements (optional)' : 'Message'}{' '}
+                      {config.isProductEnquiry ? t('contactPage.additionalReq', 'Additional requirements (optional)') : t('contactPage.messageLabel', 'Message')}{' '}
                       {!config.isProductEnquiry && <span className="text-red-600">*</span>}
                     </label>
                     <textarea
@@ -533,8 +551,8 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder={
                         config.isProductEnquiry
-                          ? 'Share team size, workflows or questions for the walkthrough.'
-                          : 'Briefly describe what you are looking to build, grow or secure.'
+                          ? t('contactPage.messagePlaceholderProduct', 'Share team size, workflows or questions for the walkthrough.')
+                          : t('contactPage.messagePlaceholderGeneral', 'Briefly describe what you are looking to build, grow or secure.')
                       }
                       className="w-full p-4 rounded-lg border border-[#DDE3DC] bg-white text-[#191D19] text-base md:text-sm focus:outline-none focus:border-[#42633A] focus:ring-2 focus:ring-[#42633A]/20"
                     />
@@ -549,13 +567,13 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                         aria-expanded={showOptionalBrief}
                         className="w-full px-4 py-3 flex items-center justify-between text-sm font-medium text-[#191D19] hover:bg-[#F8F8F4] transition-colors cursor-pointer"
                       >
-                        <span>Optional project details (company, telephone, budget, timeline)</span>
+                        <span>{t('contactPage.optionalDetailsToggle', 'Optional project details (company, telephone, budget, timeline)')}</span>
                         {showOptionalBrief ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                       </button>
                       {showOptionalBrief && (
                         <div className="p-4 pt-2 border-t border-[#DDE3DC] grid grid-cols-1 md:grid-cols-2 gap-4">
                           <div>
-                            <label htmlFor="c-opt-phone" className="block text-xs font-medium text-[#616860] mb-1">Telephone</label>
+                            <label htmlFor="c-opt-phone" className="block text-xs font-medium text-[#616860] mb-1">{t('contactPage.phoneLabel', 'Telephone')}</label>
                             <input
                               id="c-opt-phone"
                               type="tel"
@@ -565,7 +583,7 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                             />
                           </div>
                           <div>
-                            <label htmlFor="c-opt-company" className="block text-xs font-medium text-[#616860] mb-1">Company</label>
+                            <label htmlFor="c-opt-company" className="block text-xs font-medium text-[#616860] mb-1">{t('contactPage.companyLabel', 'Company')}</label>
                             <input
                               id="c-opt-company"
                               type="text"
@@ -575,14 +593,14 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                             />
                           </div>
                           <div>
-                            <label htmlFor="c-opt-budget" className="block text-xs font-medium text-[#616860] mb-1">Estimated budget</label>
+                            <label htmlFor="c-opt-budget" className="block text-xs font-medium text-[#616860] mb-1">{t('contactPage.budgetLabel', 'Estimated budget')}</label>
                             <select
                               id="c-opt-budget"
                               value={budget}
                               onChange={(e) => setBudget(e.target.value)}
                               className="w-full h-11 px-3 rounded-lg border border-[#DDE3DC] bg-white text-sm"
                             >
-                              <option value="">Select range</option>
+                              <option value="">{t('contactPage.selectRange', 'Select range')}</option>
                               <option value="Under AED 25,000">Under AED 25,000</option>
                               <option value="AED 25,000 - 75,000">AED 25,000 – 75,000</option>
                               <option value="AED 75,000 - 200,000">AED 75,000 – 200,000</option>
@@ -590,14 +608,14 @@ export function Contact({ initialEnquiryType }: { initialEnquiryType?: EnquiryTy
                             </select>
                           </div>
                           <div>
-                            <label htmlFor="c-opt-timeline" className="block text-xs font-medium text-[#616860] mb-1">Preferred timeline</label>
+                            <label htmlFor="c-opt-timeline" className="block text-xs font-medium text-[#616860] mb-1">{t('contactPage.timelineLabel', 'Preferred timeline')}</label>
                             <select
                               id="c-opt-timeline"
                               value={timeline}
                               onChange={(e) => setTimeline(e.target.value)}
                               className="w-full h-11 px-3 rounded-lg border border-[#DDE3DC] bg-white text-sm"
                             >
-                              <option value="">Select timeline</option>
+                              <option value="">{t('contactPage.selectTimeline', 'Select timeline')}</option>
                               <option value="Immediate (1-2 weeks)">Immediate (1–2 weeks)</option>
                               <option value="1-2 months">1–2 months</option>
                               <option value="Quarter / Flexible">This quarter / flexible</option>

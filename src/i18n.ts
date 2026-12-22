@@ -1,6 +1,7 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { phase7Translations } from './locales/phase7';
+import { phase8Translations } from './locales/phase8';
 
 /**
  * Testimonial content is language-agnostic (English only).
@@ -446,17 +447,26 @@ const resources = {
   }
 };
 
-Object.assign(resources.en.translation, phase7Translations.en);
-Object.assign(resources.ar.translation, phase7Translations.ar);
-Object.assign(resources.de.translation, phase7Translations.de);
+Object.assign(resources.en.translation, phase7Translations.en, phase8Translations.en);
+Object.assign(resources.ar.translation, phase7Translations.ar, phase8Translations.ar);
+Object.assign(resources.de.translation, phase7Translations.de, phase8Translations.de);
 
-// Always initialise deterministically in 'en' so SSR HTML and client hydrateRoot() match 1:1.
-// URL ?lang= and persisted language preferences are applied post-hydration in Layout.tsx.
+// Detect /ar or /de path prefix synchronously on client so hydrateRoot() matches pre-rendered HTML 1:1.
+// Legacy ?lang=ar / ?lang=de and localStorage preferences are applied post-hydration in Layout.tsx.
+const initialClientLang =
+  typeof window !== 'undefined'
+    ? window.location.pathname === '/ar' || window.location.pathname.startsWith('/ar/')
+      ? 'ar'
+      : window.location.pathname === '/de' || window.location.pathname.startsWith('/de/')
+        ? 'de'
+        : 'en'
+    : 'en';
+
 i18n
   .use(initReactI18next)
   .init({
     resources,
-    lng: "en",
+    lng: initialClientLang,
     fallbackLng: "en",
     supportedLngs: ['en', 'de', 'ar'],
     load: 'languageOnly',

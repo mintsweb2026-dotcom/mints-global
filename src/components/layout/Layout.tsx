@@ -15,6 +15,7 @@ import { useState, useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { cn } from '../../lib/utils';
+import { extractLangFromPath, stripLanguagePrefix } from '../../lib/url-normalizer';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { FloatingButtons } from './FloatingButtons';
@@ -30,6 +31,7 @@ const sitewideSchema = {
       '@type': 'Organization',
       '@id': 'https://www.mintsglobal.ae/#organization',
       name: 'Mints Global',
+      legalName: 'MINTS IT & ADVERTISEMENT FZC LLC',
       alternateName: 'Mints Global Digital Agency',
       url: 'https://www.mintsglobal.ae/',
       logo: {
@@ -115,12 +117,19 @@ const sitewideSchema = {
 };
 
 export function Layout() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Resolve language preference deterministically post-hydration (prevents React #418 on ?lang=ar / ?lang=de)
+  // Resolve language preference deterministically post-hydration (path prefix > ?lang= > localStorage)
   useEffect(() => {
+    const pathLang = extractLangFromPath(location.pathname);
+    if (pathLang !== 'en') {
+      if (i18n.language !== pathLang) {
+        i18n.changeLanguage(pathLang);
+      }
+      return;
+    }
     const params = new URLSearchParams(location.search);
     const urlLang = params.get('lang');
     let storedLang: string | null = null;
@@ -138,7 +147,7 @@ export function Layout() {
     if (target && target !== i18n.language) {
       i18n.changeLanguage(target);
     }
-  }, [location.search, i18n]);
+  }, [location.pathname, location.search, i18n]);
 
   // RTL / LTR direction based on language
   useEffect(() => {
@@ -165,7 +174,7 @@ export function Layout() {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#10251B] focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
       >
-        Skip to main content
+        {t('common.skipToContent', 'Skip to main content')}
       </a>
       <JsonLd data={sitewideSchema} />
 
@@ -181,7 +190,7 @@ export function Layout() {
         <main
           id="main-content"
           tabIndex={-1}
-          className={cn('flex-1 flex flex-col w-full relative z-10 focus:outline-none', location.pathname !== '/' && 'pt-[88px] md:pt-[104px]')}
+          className={cn('flex-1 flex flex-col w-full relative z-10 focus:outline-none', stripLanguagePrefix(location.pathname) !== '/' && 'pt-[88px] md:pt-[104px]')}
         >
           <Breadcrumbs />
           <Outlet />

@@ -6,11 +6,19 @@
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router';
 import { HelmetProvider, HelmetServerState } from 'react-helmet-async';
-import './i18n';
+import i18n from './i18n';
 import { AppRoutes } from './App';
+import { extractLangFromPath, SupportedLang } from './lib/url-normalizer';
 
-export function render(url: string): { html: string; helmet: string } {
+export function render(url: string): { html: string; helmet: string; lang: SupportedLang } {
   const helmetContext: { helmet?: HelmetServerState } = {};
+  const pathLang = extractLangFromPath(url);
+  const queryLangMatch = url.match(/[?&]lang=(en|ar|de)(?:&|$)/);
+  const lang: SupportedLang = (queryLangMatch ? queryLangMatch[1] : pathLang) as SupportedLang;
+
+  if (i18n.language !== lang) {
+    i18n.changeLanguage(lang);
+  }
 
   const html = renderToString(
     <HelmetProvider context={helmetContext}>
@@ -31,5 +39,5 @@ export function render(url: string): { html: string; helmet: string } {
       ].join('')
     : '';
 
-  return { html, helmet: helmetStr };
+  return { html, helmet: helmetStr, lang };
 }

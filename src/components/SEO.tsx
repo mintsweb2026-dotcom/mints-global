@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
+import { BASE_URL, normalizeCanonicalUrl, stripLanguagePrefix, SupportedLang } from '../lib/url-normalizer';
 
 interface SEOProps {
   title: string;
@@ -27,7 +28,6 @@ interface SEOProps {
   rawTitle?: boolean;
 }
 
-const BASE_URL = 'https://www.mintsglobal.ae';
 const DEFAULT_OG_IMAGE = `${BASE_URL}/images/og-mintsglobal-1200x630.jpg`;
 
 export function SEO({
@@ -51,23 +51,14 @@ export function SEO({
 }: SEOProps) {
   const { i18n } = useTranslation();
   const { pathname } = useLocation();
-  const lang = i18n.language; // 'en' | 'ar' | 'de'
+  const lang = ((['en', 'ar', 'de'].includes(i18n.language) ? i18n.language : 'en') as SupportedLang);
 
   const effectiveCanonical = canonical !== undefined ? canonical : pathname;
-  let cleanCanonical = '';
-  if (effectiveCanonical && effectiveCanonical !== '/') {
-    if (effectiveCanonical.startsWith('http://') || effectiveCanonical.startsWith('https://')) {
-      try {
-        cleanCanonical = new URL(effectiveCanonical).pathname;
-      } catch {
-        cleanCanonical = effectiveCanonical.replace(/^https?:\/\/[^\/]+/, '');
-      }
-    } else {
-      cleanCanonical = effectiveCanonical.startsWith('/') ? effectiveCanonical : `/${effectiveCanonical}`;
-    }
-  }
-  const langQuery = lang && lang !== 'en' ? `?lang=${lang}` : '';
-  const canonicalUrl = `${BASE_URL}${cleanCanonical}${langQuery}`;
+  const baseRoute = stripLanguagePrefix(effectiveCanonical);
+  const canonicalUrl = normalizeCanonicalUrl(baseRoute, lang);
+  const enUrl = normalizeCanonicalUrl(baseRoute, 'en');
+  const arUrl = normalizeCanonicalUrl(baseRoute, 'ar');
+  const deUrl = normalizeCanonicalUrl(baseRoute, 'de');
 
   const fullTitle = rawTitle
     ? title
@@ -87,11 +78,11 @@ export function SEO({
       <link rel="canonical" href={canonicalUrl} />
       {noindex && <meta name="robots" content="noindex,nofollow" />}
 
-      {/* ── hreflang — tells Google which language version to show ── */}
-      <link rel="alternate" hrefLang="en" href={`${BASE_URL}${cleanCanonical}`} />
-      <link rel="alternate" hrefLang="ar" href={`${BASE_URL}${cleanCanonical}?lang=ar`} />
-      <link rel="alternate" hrefLang="de" href={`${BASE_URL}${cleanCanonical}?lang=de`} />
-      <link rel="alternate" hrefLang="x-default" href={`${BASE_URL}${cleanCanonical}`} />
+      {/* ── hreflang — reciprocal clean multilingual URLs ── */}
+      <link rel="alternate" hrefLang="en" href={enUrl} />
+      <link rel="alternate" hrefLang="ar" href={arUrl} />
+      <link rel="alternate" hrefLang="de" href={deUrl} />
+      <link rel="alternate" hrefLang="x-default" href={enUrl} />
 
       {/* ── Open Graph ── */}
       <meta property="og:title" content={ogTitle || fullTitle} />

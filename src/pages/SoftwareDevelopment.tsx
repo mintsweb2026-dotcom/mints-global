@@ -231,7 +231,7 @@ export function SoftwareDevelopment() {
         title={meta.title}
         description={meta.description}
         keywords={["software engineering Dubai", "enterprise software development", "scalable web applications", "mobile app ecosystem", "custom software solutions"]}
-        canonical="/software-development/"
+        canonical="/software-development"
         ogTitle={lang === 'en' ? "Software Development Company in Dubai | Custom Solutions – Mints Global" : undefined}
         ogDescription={lang === 'en' ? "Custom software, web & mobile apps, ERP and CRM solutions built for UAE businesses. Mints Global — Dubai's trusted tech development partner." : undefined}
         ogImage="https://www.mintsglobal.ae/images/software-development-dubai-mints-global.jpg"
@@ -250,24 +250,24 @@ export function SoftwareDevelopment() {
               SOFTWARE <br/><span className="text-olive-500">DEVELOPMENT.</span>
             </h1>
             <p className="text-brand-white-70 max-w-2xl text-lg md:text-xl font-medium leading-relaxed mb-10">
-              Scalable, resilient web, mobile, and enterprise applications that drive operational excellence and future-proof your business.
+              Custom web applications, mobile platforms and enterprise software engineered for reliability, security and long-term maintainability.
             </p>
             <Link to="/contact" className="inline-flex bg-olive-500 text-white px-8 py-4 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-olive-400 transition-colors items-center gap-2">
               Discuss Your Specs <ArrowRight size={18} />
             </Link>
           </div>
-          <div className="relative w-full aspect-[16/9] md:aspect-[16/10] lg:aspect-square rounded-[2rem] overflow-hidden border border-[#E4E4E4] shadow-2xl">
+          <div className="relative w-full aspect-[16/9] md:aspect-[16/10] rounded-[2rem] overflow-hidden border border-[#E4E4E4] shadow-2xl">
             <div className="absolute inset-0 bg-gradient-to-t from-olive-950 via-transparent to-transparent z-10 pointer-events-none opacity-40" />
             <SafeImage
-              src="/images/software-development-company-dubai.webp"
-              fallbackSrc="/crm-blog-image.webp"
-              alt="Software engineering and cloud architecture overview"
+              src="/images/mints-erp-finance-hub.jpg"
+              fallbackSrc="/images/erp-solutions-hero.webp"
+              alt="Mints ERP Finance Hub and enterprise software engineering dashboard"
               title="Software Development Company Dubai – Mints Global"
-              width="1920"
-              height="800"
+              width="1440"
+              height="900"
               loading="eager"
               decoding="async"
-              className="w-full h-full object-cover hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
+              className="w-full h-full object-cover object-left-top hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
             />
           </div>
         </div>

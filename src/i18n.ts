@@ -19,19 +19,44 @@ const resources = {
     translation: {
       nav: {
         services: "Services",
+        products: "Products",
         work: "Work",
+        company: "Company",
         about: "About",
-        blog: "Blog",
+        blog: "Insights",
         contact: "Contact",
-        cta: "Let's Talk →"
+        cta: "Let's Talk →",
+        letsTalk: "Let's Talk"
       },
       hero: {
         badge: "Premium Digital Agency",
+        eyebrow: "Dubai, UAE · Technology & Digital Services",
+        h1Line1: "We build software.",
+        h1Line2: "Grow brands.",
+        h1Line3: "Secure businesses.",
+        subtitle: "Mints Global brings software engineers, cybersecurity specialists and creative teams together to help businesses across the UAE and international markets.",
+        exploreWork: "Explore our work",
+        talkToTeam: "Talk to our team",
         line1: "WE BUILD BRANDS",
         line2: "THE INTERNET CAN'T IGNORE.",
         desc: "Marketing, tech, and design for brands that refuse to be background noise.",
         startProject: "Start a Project",
         viewWork: "See the Project"
+      },
+      home: {
+        selectedWork: "Selected work",
+        selectedWorkDesc: "A selection of branding, software and digital projects delivered by our team.",
+        viewAllWork: "View all work",
+        whatWeDo: "What we do",
+        productsTitle: "Products built by Mints Global",
+        whyTitle: "One team responsible for your project",
+        resultsTitle: "Client results",
+        teamTitle: "Meet the team",
+        testimonialsTitle: "What clients say",
+        presenceTitle: "International presence",
+        insightsTitle: "Latest articles",
+        contactTitle: "Tell us about your project",
+        contactSubtitle: "Speak directly with our Dubai engineering, marketing or cybersecurity team about scope, timelines and next steps."
       },
       marquee: ["Software Development", "Cyber Security", "Digital Marketing", "Brand Strategy", "UX/UI Design", "Performance Marketing", "SEO Optimization", "Web Apps"],
       capabilities: {
@@ -137,19 +162,44 @@ const resources = {
     translation: {
       nav: {
         services: "خدماتنا",
+        products: "المنتجات",
         work: "أعمالنا",
+        company: "الشركة",
         about: "من نحن",
-        blog: "المدونة",
+        blog: "المقالات",
         contact: "اتصل بنا",
-        cta: "تحدث معنا ←"
+        cta: "تحدث معنا ←",
+        letsTalk: "تحدّث معنا"
       },
       hero: {
         badge: "وكالة رقمية متميزة",
+        eyebrow: "دبي، الإمارات · التقنية والخدمات الرقمية",
+        h1Line1: "نطوّر البرمجيات.",
+        h1Line2: "ننمّي العلامات التجارية.",
+        h1Line3: "نحمي أعمالكم.",
+        subtitle: "نجمع بين هندسة البرمجيات والأمن السيبراني والتسويق الرقمي لمساعدة الشركات في الإمارات والأسواق العالمية على النمو.",
+        exploreWork: "استكشف أعمالنا",
+        talkToTeam: "تحدّث مع فريقنا",
         line1: "نبني علامات تجارية",
         line2: "لا يمكن للإنترنت تجاهلها.",
         desc: "نبني مواقع عالية الأداء وبرمجيات مخصصة وحملات تسويقية قائمة على البيانات تحقق عوائد حقيقية للشركات في الإمارات وأوروبا.",
         startProject: "ابدأ مشروعاً",
         viewWork: "شاهد أعمالنا"
+      },
+      home: {
+        selectedWork: "أعمال مختارة",
+        selectedWorkDesc: "مختارات من مشاريع العلامات التجارية والبرمجيات والحلول الرقمية التي نفذها فريقنا.",
+        viewAllWork: "عرض جميع الأعمال",
+        whatWeDo: "ما نعمل به",
+        productsTitle: "منتجات طوّرتها مينتس جلوبال",
+        whyTitle: "فريق واحد مسؤول عن مشروعك",
+        resultsTitle: "نتائج العملاء",
+        teamTitle: "تعرّف على الفريق",
+        testimonialsTitle: "آراء العملاء",
+        presenceTitle: "الحضور الدولي",
+        insightsTitle: "أحدث المقالات",
+        contactTitle: "أخبرنا عن مشروعك",
+        contactSubtitle: "تحدث مباشرة مع فريق الهندسة أو التسويق أو الأمن السيبراني في دبي حول النطاق والجدول الزمني."
       },
       marquee: ["تطوير البرمجيات", "الأمن السيبراني", "التسويق الرقمي", "استراتيجية العلامة التجارية", "تصميم واجهة وتجربة المستخدم", "التسويق بالأداء", "تحسين محركات البحث", "تطبيقات الويب"],
       capabilities: {
@@ -254,20 +304,45 @@ const resources = {
   de: {
     translation: {
       nav: {
-        services: "Dienstleistungen",
-        work: "Unsere Arbeit",
+        services: "Leistungen",
+        products: "Produkte",
+        work: "Projekte",
+        company: "Unternehmen",
         about: "Über uns",
-        blog: "Blog",
+        blog: "Insights",
         contact: "Kontakt",
-        cta: "Lass uns reden →"
+        cta: "Lass uns reden →",
+        letsTalk: "Kontakt"
       },
       hero: {
         badge: "Premium Digitalagentur",
+        eyebrow: "Dubai, VAE · Technologie & Digitale Services",
+        h1Line1: "Wir entwickeln Software.",
+        h1Line2: "Wir stärken Marken.",
+        h1Line3: "Wir schützen Unternehmen.",
+        subtitle: "Mints Global verbindet Softwareentwicklung, Cybersicherheit und digitales Marketing für Unternehmen in den Vereinigten Arabischen Emiraten und internationalen Märkten.",
+        exploreWork: "Unsere Projekte ansehen",
+        talkToTeam: "Kontakt aufnehmen",
         line1: "WIR BAUEN MARKEN,",
         line2: "DIE DAS INTERNET NICHT IGNORIEREN KANN.",
         desc: "Wir entwickeln leistungsstarke Websites, maßgeschneiderte Software und datenbasierte Marketingkampagnen, die echten Umsatz für Unternehmen in den VAE und Europa generieren.",
         startProject: "Projekt starten",
         viewWork: "Unsere Arbeit"
+      },
+      home: {
+        selectedWork: "Ausgewählte Projekte",
+        selectedWorkDesc: "Eine Auswahl an Marken-, Software- und Digitalprojekten unseres Teams.",
+        viewAllWork: "Alle Projekte ansehen",
+        whatWeDo: "Was wir tun",
+        productsTitle: "Produkte von Mints Global",
+        whyTitle: "Ein Team für Ihr gesamtes Projekt",
+        resultsTitle: "Kundenergebnisse",
+        teamTitle: "Unser Führungsteam",
+        testimonialsTitle: "Kundenstimmen",
+        presenceTitle: "Internationale Präsenz",
+        insightsTitle: "Aktuelle Beiträge",
+        contactTitle: "Erzählen Sie uns von Ihrem Projekt",
+        contactSubtitle: "Sprechen Sie direkt mit unserem Team in Dubai über Projektumfang, Zeitplan und nächste Schritte."
       },
       marquee: ["Softwareentwicklung", "Cybersicherheit", "Digitales Marketing", "Markenstrategie", "UX/UI Design", "Performance-Marketing", "SEO-Optimierung", "Web-Apps"],
       capabilities: {
@@ -371,12 +446,10 @@ const resources = {
   }
 };
 
-if (typeof window !== 'undefined') {
-  i18n.use(LanguageDetector);
-}
-
+// Always initialise deterministically in 'en' so SSR HTML and client hydrateRoot() match 1:1.
+// URL ?lang= and persisted language preferences are applied post-hydration in Layout.tsx.
 i18n
-  .use(initReactI18next) // passes i18n down to react-i18next
+  .use(initReactI18next)
   .init({
     resources,
     lng: "en",
@@ -384,18 +457,11 @@ i18n
     supportedLngs: ['en', 'de', 'ar'],
     load: 'languageOnly',
     interpolation: {
-      escapeValue: false // react already safes from xss
+      escapeValue: false
     },
     react: {
       useSuspense: false
     }
   });
-
-if (typeof window !== 'undefined') {
-  const urlLang = new URLSearchParams(window.location.search).get('lang');
-  if (urlLang && ['en', 'de', 'ar'].includes(urlLang)) {
-    i18n.changeLanguage(urlLang);
-  }
-}
 
 export default i18n;

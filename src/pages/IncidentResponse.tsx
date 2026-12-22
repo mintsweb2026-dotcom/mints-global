@@ -46,6 +46,7 @@ export function IncidentResponse() {
         title="Incident Response & DFIR | Mints Global" 
         description="When a breach occurs, every minute matters. Our Digital Forensics and Incident Response (DFIR) team is available 24/7 to contain, eradicate, and recover from cyberattacks."
         keywords={["incident response services", "cyber breach remediation", "digital forensics", "emergency cyber response Dubai", "active threat containment"]}
+        canonical="/cyber-security/incident-response"
       />
       {/* Hero Section */}
       <section className="relative w-full max-w-7xl mx-auto px-6 lg:px-8 pt-32 pb-20 lg:pt-40 lg:pb-32">

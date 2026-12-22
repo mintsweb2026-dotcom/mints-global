@@ -31,3 +31,6 @@ jobs:
 
       - name: Validate all public routes in dist/client
         run: npx tsx scripts/validate-public-routes.mjs
+
+      - name: Validate SEO metadata, canonicals, and JSON-LD
+        run: npx tsx scripts/validate-seo.mjs

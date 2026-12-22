@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'motion/react';
 import {
   Menu, X, Leaf, Code2, ShieldAlert, ChevronDown, Globe, ExternalLink, ArrowUpRight, Phone, MessageCircle,
@@ -85,6 +85,7 @@ export function Navbar({
 }) {
   const { t, i18n } = useTranslation();
   const location = useLocation();
+  const navigate = useNavigate();
   const isHome = location.pathname === '/';
   const [isScrolled, setIsScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<'services' | 'products' | 'company' | 'lang' | null>(null);
@@ -122,6 +123,19 @@ export function Navbar({
 
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng);
+    try {
+      localStorage.setItem('i18nextLng', lng);
+    } catch {
+      // ignore storage errors
+    }
+    const params = new URLSearchParams(location.search);
+    if (lng === 'en') {
+      params.delete('lang');
+    } else {
+      params.set('lang', lng);
+    }
+    const qs = params.toString();
+    navigate(`${location.pathname}${qs ? `?${qs}` : ''}`, { replace: true });
     setOpenMenu(null);
   };
 
@@ -275,7 +289,7 @@ export function Navbar({
                 aria-expanded={openMenu === 'products'}
                 className={({ isActive }) => cn(navLinkClass({ isActive }), 'inline-flex items-center gap-1')}
               >
-                <span>Products</span>
+                <span>{t('nav.products', 'Products')}</span>
                 <ChevronDown size={14} className={cn('transition-transform duration-200', openMenu === 'products' && 'rotate-180')} />
               </NavLink>
               <div
@@ -325,7 +339,7 @@ export function Navbar({
                 aria-expanded={openMenu === 'company'}
                 className={({ isActive }) => cn(navLinkClass({ isActive }), 'inline-flex items-center gap-1')}
               >
-                <span>Company</span>
+                <span>{t('nav.company', 'Company')}</span>
                 <ChevronDown size={14} className={cn('transition-transform duration-200', openMenu === 'company' && 'rotate-180')} />
               </NavLink>
               <div
@@ -421,7 +435,7 @@ export function Navbar({
                   : 'bg-[#10251B] text-white hover:bg-[#42633A]'
               )}
             >
-              <span>Let&apos;s Talk</span>
+              <span>{t('nav.letsTalk', "Let's Talk")}</span>
             </Link>
 
             {/* Mobile menu button */}

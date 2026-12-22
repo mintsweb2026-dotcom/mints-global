@@ -90,11 +90,29 @@
       height: auto !important;
       min-height: 100dvh !important;
       max-height: none !important;
-      padding-top: 4.5rem !important;
-      padding-bottom: 2rem !important;
+      padding-top: 3.75rem !important;
+      padding-bottom: 1.25rem !important;
+      align-items: center !important;
     }
     .hero-img-responsive {
-      object-position: 78% 22% !important;
+      object-position: 82% 20% !important;
+    }
+    .hero-content-responsive {
+      max-width: 58% !important;
+      padding-top: 0.5rem !important;
+      padding-bottom: 0.5rem !important;
+    }
+    .hero-h1-responsive {
+      font-size: clamp(1.35rem, 3.6vw, 2rem) !important;
+      margin-bottom: 0.5rem !important;
+    }
+    .hero-subtitle-responsive {
+      font-size: 0.8125rem !important;
+      margin-bottom: 0.75rem !important;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
   }
 }

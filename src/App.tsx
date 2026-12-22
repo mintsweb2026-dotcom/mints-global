@@ -40,6 +40,7 @@ import { OTIoTSecurity } from './pages/OTIoTSecurity';
 import { SoftwareDevelopmentEurope } from './pages/europe/SoftwareDevelopment';
 import { DigitalMarketingEurope } from './pages/europe/DigitalMarketing';
 import { CyberSecurityEurope } from './pages/europe/CyberSecurity';
+import { EuropeServices } from './pages/EuropeServices';
 import { PrivacyPolicy } from './pages/PrivacyPolicy';
 import { Terms } from './pages/Terms';
 import { Impressum } from './pages/Impressum';
@@ -106,6 +107,7 @@ function AnimatedOutlet() {
               <Route path="trust" element={<TrustCentre />} />
               <Route path="security" element={<TrustCentre />} />
 
+              <Route path="europe-services" element={<EuropeServices />} />
               <Route path="europe-services/software-development" element={<SoftwareDevelopmentEurope />} />
               <Route path="europe-services/digital-marketing" element={<DigitalMarketingEurope />} />
               <Route path="europe-services/cyber-security" element={<CyberSecurityEurope />} />

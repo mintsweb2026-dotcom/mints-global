@@ -26,6 +26,7 @@ export function Terms() {
         title="Terms of Service | Mints Global" 
         description="The terms, rules, and guidelines governing the use of Mints Global services, website, and digital products."
         keywords={["terms and conditions", "terms of service", "Mints Global terms", "website usage terms", "legal terms"]} 
+        canonical="/terms-of-service" 
       />
       <div className="max-w-4xl mx-auto px-6 lg:px-8">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>

@@ -26,6 +26,7 @@ export function PrivacyPolicy() {
         title="Privacy Policy | Mints Global" 
         description="Learn how Mints Global collects, uses, and protects your personal data in compliance with global privacy regulations."
         keywords={["privacy policy", "data protection policy", "Mints Global privacy", "GDPR data privacy", "information security policy"]} 
+        canonical="/privacy-policy" 
       />
       <div className="max-w-4xl mx-auto px-6 lg:px-8">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>

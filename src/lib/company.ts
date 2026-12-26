@@ -37,13 +37,6 @@ export const LEADERSHIP_TEAM: LeadershipMember[] = [
     fallbackImage: '/executives/Arya Lakshmi_ceo.jpg.jpeg',
   },
   {
-    id: 'anand-binu-arjun',
-    name: 'Anand Binu Arjun',
-    designation: 'Chief Technical Officer',
-    image: '/executives/anand binu arjun_Cheif technical officer-800w.webp',
-    fallbackImage: '/executives/anand binu arjun_Cheif technical officer.png',
-  },
-  {
     id: 'jishnu-das',
     name: 'Jishnu Das',
     designation: 'Chief Client Officer',

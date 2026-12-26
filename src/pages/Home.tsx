@@ -590,19 +590,13 @@ export function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8">
             {[
               {
                 name: 'Arya Lakshmi',
                 role: 'Chief Executive Officer',
                 img: '/executives/Arya Lakshmi_ceo.jpg-800w.webp',
                 fallback: '/executives/Arya Lakshmi_ceo.jpg.jpeg',
-              },
-              {
-                name: 'Anand Binu Arjun',
-                role: 'Chief Technical Officer',
-                img: '/executives/anand binu arjun_Cheif technical officer-800w.webp',
-                fallback: '/executives/anand binu arjun_Cheif technical officer.png',
               },
               {
                 name: 'Jishnu Das',

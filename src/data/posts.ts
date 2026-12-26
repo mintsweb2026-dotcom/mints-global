@@ -273,7 +273,7 @@ For consumer-facing platforms and enterprise portals, Next.js remains the gold s
 With AWS opening its Middle East (UAE) Region in the UAE, local data residency requirements can now be met natively. Containerizing applications with Docker and Kubernetes or deploying serverless edge functions on Vercel and Cloudflare ensures sub-50ms latency for users across Dubai, Abu Dhabi, Riyadh, and Doha.
 
 Looking to architect or modernize your software platform? Speak with Mints Global's engineering team today.`,
-  author: 'Anand Binu Arjun (CTO, Mints Global)',
+  author: 'Mints Global',
   image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=1200',
   imageAlt: 'Modern software engineering tech stack architecture and cloud deployment',
   seoTitle: 'Choosing the Right Tech Stack in Dubai | Mints Global',
@@ -369,7 +369,7 @@ Instead of attempting an incremental patch on an unstable monolith, we designed 
 Enterprise digital transformation in the UAE does not require multi-year timelines. With modern headless architecture, rigorous milestone gating, and clean component systems, ambitious engineering projects can be delivered with velocity and uncompromising quality.
 
 Have an enterprise software or web application project you need delivered with precision? Talk to Mints Global's senior engineering team today.`,
-  author: 'Anand Binu Arjun (CTO, Mints Global)',
+  author: 'Mints Global',
   image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1200',
   imageAlt: 'Enterprise software development project retrospective and performance metrics',
   seoTitle: 'Enterprise Software Project Retrospective Dubai | Mints Global',

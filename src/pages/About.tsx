@@ -9,7 +9,6 @@ const team = [
   { name: 'Arya Lakshmi', roleKey: 'about.roles.ceo', img: '/executives/Arya Lakshmi_ceo.jpg-800w.webp', linkedin: 'https://www.linkedin.com/in/arya-lakshmi-a79326416/' },
   { name: 'Jishnu Das', roleKey: 'about.roles.md', img: '/executives/Jishnu Das _Cheif client officer-800w.webp', linkedin: 'https://www.linkedin.com/in/jishnu-das-/' },
   { name: 'Razal Basheer', roleKey: 'about.roles.cd', img: '/executives/Razal Basheer _Creative director.JPG-800w.webp', linkedin: 'https://www.linkedin.com/in/razal-basheer-893882256/' },
-  { name: 'Anand Binu Arjun', roleKey: 'about.roles.cto', img: '/executives/anand binu arjun_Cheif technical officer-800w.webp', linkedin: 'https://www.linkedin.com/in/anand-b-arjun/' },
   { name: 'Febin Sani', roleKey: 'about.roles.advisor', img: '/executives/febin sani_Advisor.JPG-400w.webp', linkedin: 'https://www.linkedin.com/in/febinnsani/' },
 ];
 
@@ -155,7 +154,7 @@ export function About() {
             {t('about.team.title1')}<span className="text-olive-500">{t('about.team.title2')}</span>
           </h2>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {team.map((member, i) => (
             <div key={i} className="group cursor-pointer">
               <div className="relative aspect-[3/4] overflow-hidden rounded-2xl mb-4 bg-olive-900 border border-[#E4E4E4]">
